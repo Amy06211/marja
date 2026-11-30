@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>مرجع مهندسی</title>
-<meta name="description" content="مرجع شخصی مهندسی کامپیوتر: درس‌های دانشگاهی (سیستم‌های نهفته، VHDL، کامپایلر) و فرهنگ‌نامه‌ی تعاملی سخت‌افزار با شبیه‌ساز.">
+<title>مرجع آموزشی مهندسی کامپیوتر</title>
+<meta name="description" content="مرجع آموزشی مهندسی کامپیوتر: درس‌های دانشگاهی (سیستم‌های نهفته، VHDL، کامپایلر) و دانشنامه‌ی تعاملی سخت‌افزار با شبیه‌ساز.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
 <style>
 
 /* Layout: a term shelf — two course cards side by side, each a cover band in the course's own colour over a lesson index. */
@@ -786,53 +786,153 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .c-cmp .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 @media (prefers-reduced-motion:reduce){.c-cmp *{transition:none!important}}
 
-/* ===== site home: neutral, quiet shell around the coloured course covers ===== */
-:root{--cbg:#f6f5f2;--csurf:#ffffff;--cink:#17171a;--cmuted:#6b6a72;--cline:#e5e3de;--mark:#ffe066;--hw:#e8251a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cbg:#121214;--csurf:#1b1b1f;--cink:#ececef;--cmuted:#9c9ba4;--cline:#2b2b31;--mark:#6b5600}}
-:root[data-theme="dark"]{--cbg:#121214;--csurf:#1b1b1f;--cink:#ececef;--cmuted:#9c9ba4;--cline:#2b2b31;--mark:#6b5600}
-.cat{padding-block:0 80px}
-.site-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--cbg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--cline);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
-.site-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 16px;line-height:1.6}
-.site-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;color:var(--cink);flex:none}
-.site-brand i{width:22px;height:22px;border-radius:6px;background:var(--cink);position:relative}.site-brand i::after{content:"";position:absolute;inset:6px;border-radius:2px;background:var(--cbg)}
-.site-nav{display:flex;gap:2px;flex:none}.site-nav a{text-decoration:none;color:var(--cmuted);font-size:15px;padding:8px 12px;border-radius:8px}.site-nav a:hover{color:var(--cink);background:var(--csurf)}
-.gs{position:relative;flex:1;max-width:420px;margin-inline-start:auto}
-.gs input{width:100%;height:42px;border-radius:10px;border:1px solid var(--cline);background:var(--csurf);color:var(--cink);font:inherit;font-size:16px;padding:0 14px}
-.gs input:focus{outline:2px solid var(--cink);outline-offset:1px}
-.gs-res{position:absolute;top:48px;inset-inline:0;background:var(--csurf);border:1px solid var(--cline);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.14);max-height:65vh;overflow-y:auto;display:none;z-index:50}
+/* ===== academic redesign: one scholarly system across home, courses and fields ===== */
+:root{--cbg:#fbfaf6;--csurf:#ffffff;--cpanel:#f4f2ec;--cink:#1a1f2e;--cnavy:#1b2a4a;--cmuted:#5b6473;--cline:#e3e0d8;--cgold:#b99a4e;--cred:#8c1d2f;--credsoft:#f6e9eb;--mark:#f3e3b5;
+  --avr:#8c1d2f;--avr-band:#8c1d2f;--avr-ink:#fff;--vhdl:#8a6400;--vhdl-band:#c9a24a;--vhdl-ink:#1a1f2e;--cmp:#2f3a7a;--cmp-band:#2f3a7a;--cmp-ink:#fff;--hw:#1b2a4a;--warn:#8c1d2f;
+  --serif:'Noto Naskh Arabic','Vazirmatn',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cbg:#10141d;--csurf:#171c27;--cpanel:#1c2230;--cink:#e8e6df;--cnavy:#c9d6f0;--cmuted:#9aa3b2;--cline:#2a3140;--cgold:#8f7a45;--cred:#e2667a;--credsoft:#35202a;--mark:#4a3d18;
+  --avr:#e2667a;--avr-band:#6e1726;--vhdl:#e0b04a;--vhdl-band:#8f6d1e;--vhdl-ink:#fff;--cmp:#9fa6f0;--cmp-band:#2a3370;--hw:#24365e;--warn:#e2667a}}
+:root[data-theme="dark"]{--cbg:#10141d;--csurf:#171c27;--cpanel:#1c2230;--cink:#e8e6df;--cnavy:#c9d6f0;--cmuted:#9aa3b2;--cline:#2a3140;--cgold:#8f7a45;--cred:#e2667a;--credsoft:#35202a;--mark:#4a3d18;
+  --avr:#e2667a;--avr-band:#6e1726;--vhdl:#e0b04a;--vhdl-band:#8f6d1e;--vhdl-ink:#fff;--cmp:#9fa6f0;--cmp-band:#2a3370;--hw:#24365e;--warn:#e2667a}
+/* home */
+.cat{padding:0 0 0;line-height:1.85}
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--csurf);border-bottom:1px solid var(--cline);border-top:3px solid var(--cred)}
+.mast-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(16px,4vw)}
+.seal{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cnavy);flex:none}
+.seal svg{width:40px;height:40px;flex:none}
+.seal b{display:block;font-family:var(--serif);font-size:21px;line-height:1.2}.seal small{display:block;font-size:12px;color:var(--cmuted);line-height:1.3}
+.mnav{display:flex;gap:2px;flex:none}.mnav a{text-decoration:none;color:var(--cmuted);font-size:14.5px;padding:8px 11px;border-radius:6px}.mnav a:hover{color:var(--cnavy);background:var(--cpanel)}
+.mast .gs{position:relative;flex:1;max-width:400px;margin-inline-start:auto}
+.mast .gs input{width:100%;height:42px;border-radius:8px;border:1px solid var(--cline);background:var(--cbg);color:var(--cink);font:inherit;font-size:16px;padding:0 14px}
+.mast .gs input:focus{outline:2px solid var(--cred);outline-offset:1px}
+.gs-res{position:absolute;top:48px;inset-inline:0;background:var(--csurf);border:1px solid var(--cline);border-radius:10px;box-shadow:0 16px 40px rgba(20,25,40,.16);max-height:65vh;overflow-y:auto;display:none;z-index:50}
 .gs-res.open{display:block}
 .gs-res a{display:flex;gap:10px;align-items:baseline;padding:9px 14px;text-decoration:none;color:var(--cink);border-bottom:1px solid var(--cline);font-size:15px;line-height:1.6}
-.gs-res a:last-child{border-bottom:0}.gs-res a.act,.gs-res a:hover{background:var(--cbg)}
-.gs-res a i{font-style:normal;font-size:12px;color:var(--cmuted);flex:none;border:1px solid var(--cline);border-radius:99px;padding:0 8px}
+.gs-res a:last-child{border-bottom:0}.gs-res a.act,.gs-res a:hover{background:var(--cpanel)}
+.gs-res a i{font-style:normal;font-size:12px;color:var(--cmuted);flex:none;margin-inline-start:auto}
 .gs-res a i::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dot,var(--cmuted));margin-inline-end:5px}
 .gs-res .empty{padding:14px;color:var(--cmuted);font-size:14.5px}
-@media (max-width:640px){.site-nav{display:none}.gs{max-width:none}}
-.cat-in{gap:44px;padding-top:40px}
-.cat-head{max-width:none;gap:10px}
-.cat-head h1{font-size:clamp(32px,5vw,48px)}
-.cat-head>p{max-width:600px}
-.cat-stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin:12px 0 0}
-.cat-stats div{display:grid}.cat-stats dt{font-size:13px;color:var(--cmuted);order:2}.cat-stats dd{margin:0;font-size:26px;font-weight:900;line-height:1.3}
-.shelf{display:grid;gap:16px;scroll-margin-top:80px}
-.shelf-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--cline);padding-bottom:10px}
-.shelf-h h2{margin:0;font-size:24px;font-weight:900}.shelf-h span{font-size:14px;color:var(--cmuted)}
-.shelf-h b{margin-inline-start:auto;font-size:13px;color:var(--cmuted);font-weight:500}
-.cat-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-.cc{border-radius:16px;transition:border-color .15s}.cc:hover{border-color:color-mix(in srgb,var(--cink) 25%,var(--cline))}
-.cc-cover{height:120px}
-.cc h2{font-size:22px}
-.cc-ls{grid-template-columns:1fr}
+@media (max-width:760px){.mnav{display:none}.seal small{display:none}.gs{max-width:none}}
+.wrapc{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.ahero{padding-block:clamp(34px,5vw,64px) clamp(26px,3vw,40px)}
+.ahero .wrapc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.ahero .eye{font-size:13.5px;color:var(--cmuted);margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap}.ahero .eye b{color:var(--cred)}
+.ahero h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,52px);line-height:1.3;color:var(--cnavy);text-wrap:balance}
+.ahero p.lede{margin:14px 0 0;font-size:17.5px;max-width:34em}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--cnavy);border-bottom:1px solid var(--cline)}
+.kp div{padding:12px 14px;border-inline-start:1px solid var(--cline)}.kp div:first-child{border-inline-start:0}
+.kp dt{font-size:13px;color:var(--cmuted)}.kp dd{margin:0;font-family:var(--serif);font-size:30px;color:var(--cnavy);line-height:1.3}
+@media (max-width:820px){.ahero .wrapc{grid-template-columns:1fr}}
+.method{border-block:1px solid var(--cline);background:var(--csurf)}
+.method ol{list-style:none;margin:0 auto;padding:18px max(16px,4vw);max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:m}
+.method li{counter-increment:m;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:14.5px;color:var(--cmuted);line-height:1.7}
+.method li::before{content:counter(m,persian);grid-row:span 2;width:30px;height:30px;border:1.5px solid var(--cred);color:var(--cred);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.method b{color:var(--cnavy);font-size:15.5px}
+@media (max-width:820px){.method ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.method ol{grid-template-columns:1fr}}
+.cat-in{max-width:1180px;margin:0 auto;padding:clamp(30px,4vw,52px) max(16px,4vw) 70px;display:grid;gap:48px}
+.shelf{display:grid;gap:14px;scroll-margin-top:80px}
+.shelf-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--cnavy);padding-bottom:8px}
+.shelf-h h2{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.6vw,30px);color:var(--cnavy)}
+.shelf-h span{font-size:14px;color:var(--cmuted)}.shelf-h b{margin-inline-start:auto;font-size:13px;color:var(--cmuted);font-weight:500}
+.cat-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.cc{display:grid;grid-template-columns:250px minmax(0,1fr);border-radius:4px;border:1px solid var(--cline);background:var(--csurf);overflow:hidden}
+.cc:hover{border-color:color-mix(in srgb,var(--cnavy) 30%,var(--cline))}
+.cc-cover{height:auto;min-height:170px}
+.cc-cover svg{inset:50% 0 auto;height:auto;transform:translateY(-50%)}
+.cc-body{padding:18px 22px 18px;gap:10px}
+.cc-tag{font-size:13px;color:var(--cmuted)}
+.cc h2{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--cnavy)}
+.cc-desc{font-size:15.5px;color:var(--cink)}
+.cc-meta span{border-radius:4px;font-size:12.5px;background:var(--cpanel);border-color:var(--cline)}
+.cc-meta span.hot{background:var(--credsoft);border-color:transparent;color:var(--cred)}
+.cc-prog .tr{height:5px}
+.cc-btn{border-radius:6px;font-size:14.5px;padding:7px 16px}
+.cc-btn.ghost{border-radius:6px}
+.cc-ls{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .cc-ls a{font-size:14px;padding:3px 6px}
-.cc-more{border:0}.cc-more summary{cursor:pointer;font-size:13px;color:var(--cmuted);border-top:1px solid var(--cline);padding-top:12px;list-style:none}
-.cc-more summary::-webkit-details-marker{display:none}.cc-more summary::after{content:" ▾"}.cc-more[open] summary::after{content:" ▴"}
+.cc-ls li.mid{color:var(--cred)}.cc-ls li.mid::before,.cc-ls li.mid::after{border-color:var(--cred)}
+.cc-more{border:0}.cc-more summary{cursor:pointer;font-size:13.5px;color:var(--cnavy);font-weight:700;border-top:1px solid var(--cline);padding-top:10px;list-style:none}
+.cc-more summary::-webkit-details-marker{display:none}.cc-more summary::after{content:" ▾";color:var(--cmuted)}.cc-more[open] summary::after{content:" ▴"}
 .cc-more[open] summary{margin-bottom:6px}
-.cc-hw .cc-cover{background:#0f1215;color:#fff}
+.cc-hw .cc-cover{background:#132219;color:#fff}
 .cc-hw .cc-btn:not(.ghost){background:var(--hw);color:#fff}
 .cc-hw .cc-ls .ck{color:var(--cmuted);font-family:var(--cf-mono)}
-.cc-rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--cmuted)}
-.cc-rel a{color:var(--cink);text-decoration:none;border:1px solid var(--cline);border-radius:99px;padding:1px 10px;font-size:13px}.cc-rel a:hover{border-color:var(--cink)}
-.cc-soon{border:1px dashed var(--cline);border-radius:16px;padding:22px;display:grid;gap:6px;align-content:center;color:var(--cmuted);font-size:14.5px;min-height:180px}
-.cc-soon b{color:var(--cink);font-size:17px}
+.cc-rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--cmuted);margin:0}
+.cc-rel a{color:var(--cnavy);text-decoration:none;border:1px solid var(--cline);border-radius:4px;padding:0 9px;font-size:13px}.cc-rel a:hover{border-color:var(--cred);color:var(--cred)}
+.cc-soon{border:1px dashed var(--cline);border-radius:4px;padding:16px 22px;color:var(--cmuted);font-size:14.5px}.cc-soon b{color:var(--cnavy);font-family:var(--serif);font-size:17px;margin-inline-end:8px}
+@media (max-width:760px){.cc{grid-template-columns:1fr}.cc-cover{min-height:120px;height:120px}}
+.colophon{border-top:3px double var(--cline);padding-top:18px;font-size:13.5px;color:var(--cmuted);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px}
+.colophon b{display:block;color:var(--cnavy);font-family:var(--serif);font-size:15px}
+.colophon p{margin:0}
+
+/* courses: shared academic tokens (each keeps one accent) */
+.c-avr,.c-cmp{--bg:#fbfaf6;--surface:#fff;--surface2:#f4f2ec;--ink:#1a1f2e;--muted:#5b6473;--line:#e3e0d8;--note:#fbf5df;--note-ink:#4a3a10;--note-line:#e6d9a8;--code-bg:#1b2a4a;--code-ink:#eef2fa}
+.c-avr{--accent:#8c1d2f;--accent-ink:#fff;--accent-soft:#f6e9eb;--code-cm:#f0c96a;--code-hi:#2a3c63}
+.c-cmp{--accent:#2f3a7a;--accent-ink:#fff;--accent-soft:#e8eaf6;--pink:#8c1d2f;--pink-soft:#f6e9eb;--mark:#f3e3b5}
+.c-vhdl{--bg:#fbfaf6;--surface:#fff;--ink:#1a1f2e;--muted:#5b6473;--line:#e3e0d8;--accent:#8a6400;--accent-soft:#f7efd9;--hi:#b98a1e;--lo:#8c1d2f;--code-bg:#f6f2e6;--code-ink:#1a1f2e;--kw:#8c1d2f;--ty:#2f3a7a;--warn-bg:#fbf5df;--warn-line:#e6d9a8}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .c-avr,:root:not([data-theme="light"]) .c-cmp{--bg:#10141d;--surface:#171c27;--surface2:#1c2230;--ink:#e8e6df;--muted:#9aa3b2;--line:#2a3140;--note:#2a2614;--note-ink:#f0dc9a;--note-line:#4a4220;--code-bg:#0b0f17;--code-ink:#e8e6df}
+:root:not([data-theme="light"]) .c-avr{--accent:#e2667a;--accent-ink:#10141d;--accent-soft:#35202a;--code-hi:#1f2a44}
+:root:not([data-theme="light"]) .c-cmp{--accent:#9fa6f0;--accent-ink:#10141d;--accent-soft:#252a4a;--pink:#e2667a;--pink-soft:#35202a;--mark:#4a3d18}
+:root:not([data-theme="light"]) .c-vhdl{--bg:#10141d;--surface:#171c27;--ink:#e8e6df;--muted:#9aa3b2;--line:#2a3140;--accent:#e0b04a;--accent-soft:#2e2715;--hi:#e0b04a;--lo:#e2667a;--code-bg:#0b0f17;--code-ink:#e8e6df;--kw:#e2667a;--ty:#9fa6f0;--warn-bg:#2a2614;--warn-line:#4a4220}}
+:root[data-theme="dark"] .c-avr,:root[data-theme="dark"] .c-cmp{--bg:#10141d;--surface:#171c27;--surface2:#1c2230;--ink:#e8e6df;--muted:#9aa3b2;--line:#2a3140;--note:#2a2614;--note-ink:#f0dc9a;--note-line:#4a4220;--code-bg:#0b0f17;--code-ink:#e8e6df}
+:root[data-theme="dark"] .c-avr{--accent:#e2667a;--accent-ink:#10141d;--accent-soft:#35202a;--code-hi:#1f2a44}
+:root[data-theme="dark"] .c-cmp{--accent:#9fa6f0;--accent-ink:#10141d;--accent-soft:#252a4a;--pink:#e2667a;--pink-soft:#35202a;--mark:#4a3d18}
+:root[data-theme="dark"] .c-vhdl{--bg:#10141d;--surface:#171c27;--ink:#e8e6df;--muted:#9aa3b2;--line:#2a3140;--accent:#e0b04a;--accent-soft:#2e2715;--hi:#e0b04a;--lo:#e2667a;--code-bg:#0b0f17;--code-ink:#e8e6df;--kw:#e2667a;--ty:#9fa6f0;--warn-bg:#2a2614;--warn-line:#4a4220}
+.c-avr h1,.c-avr h2,.c-avr .lh h1,.c-avr .hero h1,.c-vhdl h1,.c-vhdl h2,.c-vhdl .lesson h3,.c-cmp h1,.c-cmp h2,.c-cmp .main h3,.c-avr .qhead h3,.c-cmp .quiz-h{font-family:var(--serif);font-weight:700}
+.c-avr .top,.c-cmp .top{border-top:3px solid var(--accent)}
+.c-vhdl{border-top:3px solid var(--accent)}
+.c-avr .note,.c-cmp .margin{border-radius:2px;border-inline-start:3px solid var(--note-line)}
+.c-avr .lab,.c-cmp .tool,.c-avr .quiz,.c-cmp .quiz,.c-vhdl .lesson,.c-avr .card,.c-avr .lcard,.c-avr .stat{border-radius:4px}
+
+.c-avr pre.code code{background:none;border:0;padding:0;white-space:inherit;font-size:inherit;color:inherit;border-radius:0}
+
+/* ===== vivid layer: cool white paper, dark hero, saturated course colours ===== */
+:root{--cbg:#f3f5f9;--csurf:#fff;--cpanel:#eef1f6;--cink:#121a2b;--cnavy:#14213d;--cmuted:#5a6478;--cline:#dfe4ec;--cred:#e8251a;--credsoft:#fde8e6;--mark:#ffe38a;
+  --avr:#d6264f;--avr-band:#d6264f;--avr-ink:#fff;--vhdl:#b07800;--vhdl-band:#f2b705;--vhdl-ink:#1a1300;--cmp:#4f46e5;--cmp-band:#4f46e5;--cmp-ink:#fff;--hw:#e8251a;--warn:#e8251a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cbg:#0b1020;--csurf:#131a2c;--cpanel:#18203a;--cink:#e9edf5;--cnavy:#dbe4ff;--cmuted:#98a3b8;--cline:#252e48;--cred:#ff5a4f;--credsoft:#3a1a1e;--mark:#5a4a12;
+  --avr:#ff6b8a;--avr-band:#b81d43;--vhdl:#ffc933;--vhdl-band:#c99400;--vhdl-ink:#fff;--cmp:#8b85ff;--cmp-band:#4338ca;--hw:#ff5a4f;--warn:#ff5a4f}}
+:root[data-theme="dark"]{--cbg:#0b1020;--csurf:#131a2c;--cpanel:#18203a;--cink:#e9edf5;--cnavy:#dbe4ff;--cmuted:#98a3b8;--cline:#252e48;--cred:#ff5a4f;--credsoft:#3a1a1e;--mark:#5a4a12;
+  --avr:#ff6b8a;--avr-band:#b81d43;--vhdl:#ffc933;--vhdl-band:#c99400;--vhdl-ink:#fff;--cmp:#8b85ff;--cmp-band:#4338ca;--hw:#ff5a4f;--warn:#ff5a4f}
+.ahero{position:relative;overflow:hidden;color:#eef2fb;background:
+  radial-gradient(520px 320px at 88% 0%,rgba(214,38,79,.55),transparent 70%),
+  radial-gradient(560px 360px at 12% 110%,rgba(79,70,229,.6),transparent 70%),
+  radial-gradient(380px 240px at 45% 120%,rgba(242,183,5,.32),transparent 70%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 34px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 34px),#0b1020}
+.ahero h1{color:#fff}.ahero .eye{color:#aab4c9}.ahero .eye b{color:#ff8a80}.ahero p.lede{color:#c9d2e3}
+.ahero .kp{border-top:2px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);backdrop-filter:blur(4px)}
+.ahero .kp div{border-color:rgba(255,255,255,.14)}.ahero .kp dt{color:#aab4c9}.ahero .kp dd{color:#fff}
+.method li:nth-child(1)::before{border-color:var(--avr);color:var(--avr)}
+.method li:nth-child(2)::before{border-color:var(--vhdl);color:var(--vhdl)}
+.method li:nth-child(3)::before{border-color:var(--cmp);color:var(--cmp)}
+.method li:nth-child(4)::before{border-color:var(--hw);color:var(--hw)}
+.method li::before{border-width:2px}
+.shelf-h{border-bottom-color:var(--cink)}
+.cc{border-radius:10px;box-shadow:0 1px 2px rgba(18,26,43,.05);transition:transform .15s,box-shadow .15s}
+.cc:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(18,26,43,.10)}
+.cc-btn,.cc-btn.ghost{border-radius:8px}
+.cc-soon{border-radius:10px}
+.mast{border-top-color:var(--cred)}
+/* courses: cool paper + vivid accents */
+.c-avr,.c-cmp{--bg:#f6f8fb;--surface:#fff;--surface2:#f0f3f8;--ink:#121a2b;--muted:#5a6478;--line:#e1e6ee;--note:#fff6d6;--note-ink:#4a3a00;--note-line:#f0dc8a;--code-bg:#14213d;--code-ink:#eef2fb}
+.c-avr{--accent:#d6264f;--accent-soft:#fde7ec}
+.c-cmp{--accent:#4f46e5;--accent-soft:#ecebfd;--pink:#d6264f;--pink-soft:#fde7ec;--mark:#ffe38a}
+.c-vhdl{--bg:#f6f8fb;--surface:#fff;--ink:#121a2b;--muted:#5a6478;--line:#e1e6ee;--accent:#b07800;--accent-soft:#fff3cc;--hi:#f2b705;--lo:#d6264f;--code-bg:#fff8e1;--code-ink:#121a2b;--kw:#d6264f;--ty:#4f46e5;--warn-bg:#fff6d6;--warn-line:#f0dc8a}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .c-avr,:root:not([data-theme="light"]) .c-cmp{--bg:#0b1020;--surface:#131a2c;--surface2:#18203a;--ink:#e9edf5;--muted:#98a3b8;--line:#252e48;--note:#2a2612;--note-ink:#f6e08e;--note-line:#4d4420;--code-bg:#070b16;--code-ink:#e9edf5}
+:root:not([data-theme="light"]) .c-avr{--accent:#ff6b8a;--accent-ink:#0b1020;--accent-soft:#3a1a26}
+:root:not([data-theme="light"]) .c-cmp{--accent:#8b85ff;--accent-ink:#0b1020;--accent-soft:#25234a;--pink:#ff6b8a;--pink-soft:#3a1a26}
+:root:not([data-theme="light"]) .c-vhdl{--bg:#0b1020;--surface:#131a2c;--ink:#e9edf5;--muted:#98a3b8;--line:#252e48;--accent:#ffc933;--accent-soft:#2f2810;--hi:#ffc933;--lo:#ff6b8a;--code-bg:#070b16;--code-ink:#e9edf5;--kw:#ff6b8a;--ty:#8b85ff;--warn-bg:#2a2612;--warn-line:#4d4420}}
+:root[data-theme="dark"] .c-avr,:root[data-theme="dark"] .c-cmp{--bg:#0b1020;--surface:#131a2c;--surface2:#18203a;--ink:#e9edf5;--muted:#98a3b8;--line:#252e48;--note:#2a2612;--note-ink:#f6e08e;--note-line:#4d4420;--code-bg:#070b16;--code-ink:#e9edf5}
+:root[data-theme="dark"] .c-avr{--accent:#ff6b8a;--accent-ink:#0b1020;--accent-soft:#3a1a26}
+:root[data-theme="dark"] .c-cmp{--accent:#8b85ff;--accent-ink:#0b1020;--accent-soft:#25234a;--pink:#ff6b8a;--pink-soft:#3a1a26}
+:root[data-theme="dark"] .c-vhdl{--bg:#0b1020;--surface:#131a2c;--ink:#e9edf5;--muted:#98a3b8;--line:#252e48;--accent:#ffc933;--accent-soft:#2f2810;--hi:#ffc933;--lo:#ff6b8a;--code-bg:#070b16;--code-ink:#e9edf5;--kw:#ff6b8a;--ty:#8b85ff;--warn-bg:#2a2612;--warn-line:#4d4420}
+.cc:not(.cc-hw) .cc-cover svg{width:430px;max-width:none;height:150px;inset:50% auto auto 50%;transform:translate(-50%,-50%)}
+@media (max-width:760px){.cc:not(.cc-hw) .cc-cover svg{width:100%;height:100%;inset:0;transform:none}}
+
+.ahero .wrapc{grid-template-columns:1fr}
 
 /* ===== field: hardware ===== */
 :root .c-hw{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#e7ebee,#1d2125);--card:light-dark(#fff,#23282d);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4d5760,#9aa5ae);--line:light-dark(#b8c1c8,#343b42);--red:#e8251a;--redt:light-dark(#c41b11,#ff5a4f);--ok:light-dark(#18794e,#3ddc84);--warn:light-dark(#a15c00,#f0a020)}
@@ -1033,8 +1133,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .c-hw .gw{stroke:var(--mute);stroke-width:4;fill:none}
 .c-hw .gw.on{stroke:var(--red)}
 .c-hw .gbody{fill:var(--card);stroke:var(--ink);stroke-width:3}
-.c-hw .gl{font:700 15px 'Inter Tight';fill:var(--ink)}
-.c-hw .gs{font:600 13px 'Inter Tight';fill:var(--mute)}
+.c-hw .gatefig .gl{font:700 15px 'Inter Tight';fill:var(--ink)}
+.c-hw .gatefig .gs{font:600 13px 'Inter Tight';fill:var(--mute)}
 .c-hw .tt{font:15px 'Inter Tight';text-align:center}
 .c-hw .tt th,.c-hw .tt td{border:1px solid var(--line);padding:6px}
 .c-hw .tt th{background:var(--card)}
@@ -1085,77 +1185,89 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 
 <section class="cat" id="catalog" hidden>
-  <header class="site-bar"><div class="site-in">
-    <a class="site-brand" href="#home"><i></i>مرجع</a>
-    <nav class="site-nav"><a href="#sec-courses">درس‌ها</a><a href="#sec-fields">حوزه‌ها</a></nav>
-    <div class="gs" role="search"><input id="gs-q" type="search" autocomplete="off" placeholder="جستجو در همه‌چیز: LL(1)، سون‌سگمنت، رم…" aria-label="جستجو در کل مرجع"><div class="gs-res" id="gs-res"></div></div>
+  <header class="mast"><div class="mast-in">
+    <a class="seal" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width=".6"/><path d="M11 14c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v12c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 14.6v12" stroke="currentColor" stroke-width="1.2"/><rect x="17.5" y="29.5" width="5" height="4" fill="#8c1d2f"/></svg><span><b>مرجع</b><small>منبع آموزشی مهندسی کامپیوتر</small></span></a>
+    <nav class="mnav"><a href="#sec-courses">درس‌ها</a><a href="#sec-fields">حوزه‌ها</a></nav>
+    <div class="gs" role="search"><input id="gs-q" type="search" autocomplete="off" placeholder="جستجو در درس‌ها و دانشنامه: LL(1)، سون‌سگمنت، رم…" aria-label="جستجو در کل مرجع"><div class="gs-res" id="gs-res"></div></div>
   </div></header>
+  <section class="ahero"><div class="wrapc">
+    <div>
+      <p class="eye"><b>ویرایش آذر ۱۴۰۵</b><span>·</span><span>ترم پاییز</span></p>
+      <h1>مرجع آموزشی مهندسی کامپیوتر</h1>
+      <p class="lede">درس‌های دانشگاهی با جزوه‌ی تعاملی، شبیه‌ساز و آزمونک، در کنار حوزه‌های تخصصی با مدخل‌های مرجع. برای فهمیدن، تمرین کردن و مرور پیش از امتحان.</p>
+    </div>
+  </div></section>
+  <section class="method" id="sec-method" aria-label="روش یادگیری"><ol>
+    <li><b>بخوانید</b><span>جزوه‌ی هر جلسه یا مدخل دانشنامه، با حاشیه‌های نظری.</span></li>
+    <li><b>امتحان کنید</b><span>هر مفهوم کلیدی شبیه‌سازی دارد که با آن بازی می‌کنید.</span></li>
+    <li><b>بسنجید</b><span>آزمونک هر جلسه و آزمون پایانی، با توضیح پاسخ.</span></li>
+    <li><b>مرور کنید</b><span>پیشرفت ذخیره می‌شود و جستجو هر مبحث را فوری پیدا می‌کند.</span></li>
+  </ol></section>
   <div class="cat-in">
-    <header class="cat-head">
-      <p class="cat-eye">مرجع شخصی مهندسی کامپیوتر · پاییز ۱۴۰۵</p>
-      <h1>درس‌ها و دانسته‌ها، <span class="mk">یک‌جا</span></h1>
-      <p>درس‌های دانشگاهی با جزوه، شبیه‌ساز و آزمونک، کنار حوزه‌های تخصصی با درسنامه‌های مرجع. هر چیزی را از جستجوی بالا پیدا کن.</p>
-      <dl class="cat-stats" id="cat-stats"></dl>
-    </header>
     <section class="shelf" id="sec-courses">
-      <div class="shelf-h"><h2>درس‌های دانشگاهی</h2><span>ترم پاییز ۱۴۰۵</span><b>پیشرفت هر درس جدا ذخیره می‌شود</b></div>
-    <div class="cat-grid">
+      <div class="shelf-h"><h2>درس‌های دانشگاهی</h2><span>ترم پاییز ۱۴۰۵</span><b>پیشرفت هر درس در همین مرورگر ذخیره می‌شود</b></div>
+      <div class="cat-grid">
       <article class="cc cc-avr">
         <a class="cc-cover" href="#avr" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 430 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"><line x1="0" y1="0" x2="0" y2="150"/><line x1="22" y1="0" x2="22" y2="150"/><line x1="44" y1="0" x2="44" y2="150"/><line x1="66" y1="0" x2="66" y2="150"/><line x1="88" y1="0" x2="88" y2="150"/><line x1="110" y1="0" x2="110" y2="150"/><line x1="132" y1="0" x2="132" y2="150"/><line x1="154" y1="0" x2="154" y2="150"/><line x1="176" y1="0" x2="176" y2="150"/><line x1="198" y1="0" x2="198" y2="150"/><line x1="220" y1="0" x2="220" y2="150"/><line x1="242" y1="0" x2="242" y2="150"/><line x1="264" y1="0" x2="264" y2="150"/><line x1="286" y1="0" x2="286" y2="150"/><line x1="308" y1="0" x2="308" y2="150"/><line x1="330" y1="0" x2="330" y2="150"/><line x1="352" y1="0" x2="352" y2="150"/><line x1="374" y1="0" x2="374" y2="150"/><line x1="396" y1="0" x2="396" y2="150"/><line x1="418" y1="0" x2="418" y2="150"/></g><g transform="translate(70 28)"><rect x="0" y="22" width="300" height="56" rx="5" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.55)"/><path d="M0 40 a10 10 0 0 1 0 20" fill="none" stroke="rgba(255,255,255,.55)"/><rect x="8.0" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="8.0" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="22.6" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="22.6" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="37.2" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="37.2" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="51.8" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="51.8" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="66.4" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="66.4" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="81.0" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="81.0" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="95.6" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="95.6" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="110.2" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="110.2" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="124.8" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="124.8" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="139.4" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="139.4" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="154.0" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="154.0" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="168.6" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="168.6" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="183.2" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="183.2" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="197.8" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="197.8" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="212.4" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="212.4" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="227.0" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="227.0" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="241.6" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="241.6" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="256.2" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="256.2" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="270.8" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="270.8" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="285.4" y="10" width="7" height="12" fill="rgba(255,255,255,.75)"/><rect x="285.4" y="78" width="7" height="12" fill="rgba(255,255,255,.75)"/><text x="150" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="600" fill="#fff">ATmega32</text></g></svg></a>
         <div class="cc-body">
-          <p class="cc-tag">میکروکنترلر AVR · ATmega32 · CodeVision</p>
+          <p class="cc-tag">درس دانشگاهی · پاییز ۱۴۰۵ · ابزار: CodeVision</p>
           <h2>سیستم‌های نهفته و بی‌درنگ</h2>
           <p class="cc-desc">پورت‌ها، فیوزبیت‌ها، سون‌سگمنت، LCD، مودهای خواب و ریست؛ با شبیه‌ساز پورت، شکار باگ در کدهای جزوه و حاشیه‌های معماری و مدار منطقی.</p>
           <div class="cc-meta"><span>۱۲ درس</span><span class="hot" id="cat-avr-exam">میان‌ترم ۱۸ آبان</span><span>آزمون تمرینی</span></div>
           <div class="cc-prog"><div class="tr"><i id="cat-avr-bar"></i></div><small id="cat-avr-txt"></small></div>
           <div class="cc-go" id="cat-avr-go"></div>
-          <details class="cc-more"><summary>فهرست درس‌ها</summary><ol class="cc-ls" id="cat-avr-ls"></ol></details>
+          <details class="cc-more"><summary>سرفصل‌ها</summary><ol class="cc-ls" id="cat-avr-ls"></ol></details>
         </div>
       </article>
       <article class="cc cc-vhdl">
         <a class="cc-cover" href="#vhdl" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 430 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(58,34,0,.14)"><line x1="0" y1="0" x2="0" y2="150"/><line x1="30" y1="0" x2="30" y2="150"/><line x1="60" y1="0" x2="60" y2="150"/><line x1="90" y1="0" x2="90" y2="150"/><line x1="120" y1="0" x2="120" y2="150"/><line x1="150" y1="0" x2="150" y2="150"/><line x1="180" y1="0" x2="180" y2="150"/><line x1="210" y1="0" x2="210" y2="150"/><line x1="240" y1="0" x2="240" y2="150"/><line x1="270" y1="0" x2="270" y2="150"/><line x1="300" y1="0" x2="300" y2="150"/><line x1="330" y1="0" x2="330" y2="150"/><line x1="360" y1="0" x2="360" y2="150"/><line x1="390" y1="0" x2="390" y2="150"/><line x1="420" y1="0" x2="420" y2="150"/></g><path d="M0 46 H15 V20 H45 V46 H75 V20 H105 V46 H135 V20 H165 V46 H195 V20 H225 V46 H255 V20 H285 V46 H315 V20 H345 V46 H375 V20 H405 V46 H435 V20" fill="none" stroke="rgba(58,34,0,.75)" stroke-width="2"/><path d="M0 104 H75 V78 H195 V104 H285 V78 H435" fill="none" stroke="#d6266f" stroke-width="3"/></svg></a>
         <div class="cc-body">
-          <p class="cc-tag">طراحی سیستم دیجیتال · VHDL · ModelSim</p>
+          <p class="cc-tag">درس دانشگاهی · پاییز ۱۴۰۵ · ابزار: ModelSim</p>
           <h2>طراحی سیستم دیجیتال با VHDL</h2>
           <p class="cc-desc">از entity و architecture تا std_logic، فلیپ‌فلاپ، process و پریتی؛ با شبیه‌ساز مدار، شکل موج زنده، جای خالی، اشکال‌یابی و کارت مرور.</p>
           <div class="cc-meta"><span>۱۱ درس</span><span class="hot">مهم امتحانی: پریتی و فلیپ‌فلاپ</span><span>کارت مرور</span></div>
           <div class="cc-prog"><div class="tr"><i id="cat-vhdl-bar"></i></div><small id="cat-vhdl-txt"></small></div>
           <div class="cc-go" id="cat-vhdl-go"></div>
-          <details class="cc-more"><summary>فهرست درس‌ها</summary><ol class="cc-ls" id="cat-vhdl-ls"></ol></details>
+          <details class="cc-more"><summary>سرفصل‌ها</summary><ol class="cc-ls" id="cat-vhdl-ls"></ol></details>
         </div>
       </article>
       <article class="cc cc-cmp">
         <a class="cc-cover" href="#cmp" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 430 150" preserveAspectRatio="xMidYMid slice" direction="ltr" style="direction:ltr" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.12)"><line x1="0" y1="0" x2="0" y2="150"/><line x1="24" y1="0" x2="24" y2="150"/><line x1="48" y1="0" x2="48" y2="150"/><line x1="72" y1="0" x2="72" y2="150"/><line x1="96" y1="0" x2="96" y2="150"/><line x1="120" y1="0" x2="120" y2="150"/><line x1="144" y1="0" x2="144" y2="150"/><line x1="168" y1="0" x2="168" y2="150"/><line x1="192" y1="0" x2="192" y2="150"/><line x1="216" y1="0" x2="216" y2="150"/><line x1="240" y1="0" x2="240" y2="150"/><line x1="264" y1="0" x2="264" y2="150"/><line x1="288" y1="0" x2="288" y2="150"/><line x1="312" y1="0" x2="312" y2="150"/><line x1="336" y1="0" x2="336" y2="150"/><line x1="360" y1="0" x2="360" y2="150"/><line x1="384" y1="0" x2="384" y2="150"/><line x1="408" y1="0" x2="408" y2="150"/></g><g stroke="rgba(255,255,255,.6)" stroke-width="1.4"><line x1="205" y1="46" x2="140" y2="54"/><line x1="205" y1="46" x2="270" y2="54"/><line x1="270" y1="72" x2="215" y2="80"/><line x1="270" y1="72" x2="325" y2="80"/><line x1="325" y1="98" x2="285" y2="106"/><line x1="325" y1="98" x2="365" y2="106"/></g><rect x="189.0" y="27" width="32" height="22" rx="11" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.55)"/><text x="205" y="43" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#fff">:=</text><rect x="119.5" y="53" width="41" height="22" rx="11" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.55)"/><text x="140" y="69" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#fff">id1</text><rect x="256.0" y="53" width="28" height="22" rx="11" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.55)"/><text x="270" y="69" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#fff">+</text><rect x="194.5" y="79" width="41" height="22" rx="11" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.55)"/><text x="215" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#fff">id2</text><rect x="311.0" y="79" width="28" height="22" rx="11" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.55)"/><text x="325" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#fff">*</text><rect x="264.5" y="105" width="41" height="22" rx="11" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.55)"/><text x="285" y="121" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#fff">id3</text><rect x="349.0" y="105" width="32" height="22" rx="11" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.55)"/><text x="365" y="121" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#fff">60</text></svg></a>
         <div class="cc-body">
-          <p class="cc-tag">طراحی کامپایلر · نظریه زبان‌ها در حاشیه</p>
+          <p class="cc-tag">درس دانشگاهی · پاییز ۱۴۰۵ · نظریه‌ی زبان‌ها در حاشیه</p>
           <h2>طراحی کامپایلر</h2>
           <p class="cc-desc">از فازهای کامپایلر و اسکنر تا پارس پایین‌گرد، چپ‌گردی، فاکتورگیری، First و Follow و جدول LL(1)؛ با ردیاب پارس گام‌به‌گام، ماشین‌حساب First و Follow، و DFA و NFA-λ در حاشیه‌ی درس‌ها.</p>
           <div class="cc-meta"><span>۱۴ درس</span><span class="hot">مهم امتحانی: First، Follow و LL(1)</span><span>آزمون نهایی</span></div>
           <div class="cc-prog"><div class="tr"><i id="cat-cmp-bar"></i></div><small id="cat-cmp-txt"></small></div>
           <div class="cc-go" id="cat-cmp-go"></div>
-          <details class="cc-more"><summary>فهرست درس‌ها</summary><ol class="cc-ls" id="cat-cmp-ls"></ol></details>
+          <details class="cc-more"><summary>سرفصل‌ها</summary><ol class="cc-ls" id="cat-cmp-ls"></ol></details>
         </div>
       </article>
-    </div>
+      </div>
     </section>
     <section class="shelf" id="sec-fields">
       <div class="shelf-h"><h2>حوزه‌ها</h2><span>مرجع‌های موضوعی، مستقل از ترم</span></div>
       <div class="cat-grid">
         <article class="cc cc-hw">
-          <a class="cc-cover" href="#hw" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 430 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="direction:ltr"><g stroke="#1e3a2c" stroke-width="1.5" fill="none"><path d="M0 30H60L70 20H140M0 90H90L100 100H200M430 40H330L320 30H260M430 96H300"/></g><rect x="165" y="20" width="80" height="80" rx="6" fill="#c9d1d8"/><rect x="179" y="34" width="52" height="52" rx="5" fill="#8e99a3"/><text x="205" y="65" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="14" font-weight="700" fill="#0b0d0f">CPU</text><g fill="#1a1e22"><rect x="262" y="18" width="8" height="84" rx="2"/><rect x="290" y="18" width="8" height="84" rx="2"/></g><g fill="#e8251a"><rect x="276" y="18" width="8" height="84" rx="2"/><rect x="304" y="18" width="8" height="84" rx="2"/></g><rect x="70" y="58" width="80" height="12" rx="2" fill="#1a1e22" stroke="#e8251a"/><text x="205" y="114" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="rgba(255,255,255,.6)">ATX · PCIe 5.0 · DDR5 · HBM4</text></svg></a>
+          <a class="cc-cover" href="#hw" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 250 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="direction:ltr"><g stroke="#1e3a2c" stroke-width="1.5" fill="none"><path d="M0 30H40L50 20H110M0 140H60L70 150H160M250 40H200L190 30H160M250 130H190"/></g><rect x="60" y="45" width="80" height="80" rx="6" fill="#c9d1d8"/><rect x="74" y="59" width="52" height="52" rx="5" fill="#8e99a3"/><text x="100" y="90" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#0b0d0f">CPU</text><g fill="#1a1e22"><rect x="158" y="40" width="8" height="90" rx="2"/><rect x="186" y="40" width="8" height="90" rx="2"/></g><g fill="#b3263a"><rect x="172" y="40" width="8" height="90" rx="2"/><rect x="200" y="40" width="8" height="90" rx="2"/></g><text x="125" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="rgba(255,255,255,.6)">PCIe 5.0 · DDR5 · HBM4</text></svg></a>
           <div class="cc-body">
-            <p class="cc-tag">مرجع سخت‌افزار · با شبیه‌ساز و نقشه‌ی مادربرد</p>
+            <p class="cc-tag">حوزه · دانشنامه‌ی تعاملی · ویرایش آذر ۱۴۰۵</p>
             <h2>سخت‌افزار کامپیوتر</h2>
-            <p class="cc-desc">از ترانزیستور تا رک هوش مصنوعی: هر قطعه با کاربرد، روش نصب، مشخصات کلیدی و برندها و مدل‌های امروز؛ به‌همراه وضعیت بازار و نقشه‌ی مسیر شغلی.</p>
+            <p class="cc-desc">از ترانزیستور تا رک هوش مصنوعی: هر قطعه با کاربرد، روش نصب، مشخصات کلیدی و برندها و مدل‌های امروز؛ با آزمایشگاه مجازی، یادداشت بازار و برنامه‌ی درسی مسیر شغلی.</p>
             <div class="cc-meta" id="cat-hw-meta"></div>
-            <div class="cc-go"><a class="cc-btn" href="#hw">ورود به حوزه ←</a><a class="cc-btn ghost" href="#hw-lab">آزمایشگاه</a><a class="cc-btn ghost" href="#hw-career">مسیر شغلی</a></div>
-            <p class="cc-rel">درس‌های مرتبط: <a href="#avr">سیستم‌های نهفته</a><a href="#vhdl">VHDL</a></p>
-            <details class="cc-more"><summary>گروه‌ها</summary><ol class="cc-ls" id="cat-hw-ls"></ol></details>
+            <div class="cc-go"><a class="cc-btn" href="#hw">ورود به دانشنامه ←</a><a class="cc-btn ghost" href="#hw-lab">آزمایشگاه مجازی</a><a class="cc-btn ghost" href="#hw-career">برنامه‌ی درسی</a></div>
+            <p class="cc-rel">درس‌های مرتبط: <a href="#avr">سیستم‌های نهفته</a><a href="#vhdl">طراحی دیجیتال با VHDL</a></p>
+            <details class="cc-more"><summary>فصل‌ها</summary><ol class="cc-ls" id="cat-hw-ls"></ol></details>
           </div>
         </article>
-        <div class="cc-soon"><b>حوزه‌ی بعدی</b><span>مثلاً شبکه، سیستم‌عامل یا هوش مصنوعی. هر حوزه‌ی تازه همین‌جا کنار سخت‌افزار می‌نشیند.</span></div>
+        <div class="cc-soon"><b>حوزه‌ی بعدی</b>مثلاً شبکه، سیستم‌عامل یا هوش مصنوعی؛ هر حوزه‌ی تازه با همین قالب این‌جا می‌نشیند.</div>
       </div>
     </section>
+    <footer class="colophon">
+      <div><b>درباره‌ی این مرجع</b><p>مجموعه‌ای شخصی و آموزشی بر پایه‌ی جزوه‌های کلاس و منابع فنی؛ ویرایش آذر ۱۴۰۵.</p></div>
+      <div><b>پیشرفت شما</b><p>نتیجه‌ی آزمونک‌ها و درس‌های تمام‌شده فقط در همین مرورگر ذخیره می‌شود.</p></div>
+      <div><b>دقت مطالب</b><p>اعداد شبیه‌سازها تقریبی‌اند؛ منابع بخش‌های به‌روز در پایان دانشنامه آمده است.</p></div>
+    </footer>
   </div>
 </section>
 
@@ -1163,7 +1275,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 
 <header class="top"><div class="top-in">
-  <a class="backlink" href="#home">→ همه‌ی دوره‌ها</a><a class="brand" href="#avr"><span class="brand-chip" aria-hidden="true"></span>سیستم‌های نهفته و بی‌درنگ</a>
+  <a class="backlink" href="#home">→ مرجع</a><a class="brand" href="#avr"><span class="brand-chip" aria-hidden="true"></span>سیستم‌های نهفته و بی‌درنگ</a>
   <span class="sp"></span>
   <span class="pill warn" id="cd-top">میان‌ترم: ۱۸ آبان</span>
   <span class="pill"><span id="pg-txt">پیشرفت ۰ از ۱۲</span><span class="prog"><i id="pg-bar"></i></span></span>
@@ -2295,7 +2407,7 @@ MCUCSR = 0;</code></pre>
 <div class="course c-vhdl" id="course-vhdl">
 <div class="wrap">
   <div class="hero">
-    <a class="backlink" href="#home">→ همه‌ی دوره‌ها</a>
+    <a class="backlink" href="#home">→ مرجع</a>
     <div class="eyebrow">Digital System Design · VHDL · Mehr 1405</div>
     <h1>طراحی سیستم دیجیتال با <span class="mono">VHDL</span></h1>
     <svg class="trace" viewBox="0 0 520 34" aria-hidden="true"><path d="M0 28 H30 V6 H60 V28 H90 V6 H120 V28 H150 V6 H180 V28 H210 V6 H240 V28 H270 V6 H300 V28 H330 V6 H360 V28 H390 V6 H420 V28 H450 V6 H480 V28 H520" fill="none" style="stroke:var(--hi)" stroke-width="2"/></svg>
@@ -4809,7 +4921,7 @@ VR.querySelectorAll('[data-hunt]').forEach(huntLab);
 </script>
 <div class="course c-cmp" id="course-cmp">
 <header class="top"><div class="top-in">
-  <a class="backlink" href="#home">→ همه‌ی دوره‌ها</a><a class="brand" href="#cmp"><svg class="brand-tree" width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><line x1="15" y1="5" x2="6" y2="17"/><line x1="15" y1="5" x2="24" y2="17"/></g><circle cx="15" cy="5" r="4" fill="var(--accent)"/><circle cx="6" cy="19" r="4" fill="var(--ink)"/><circle cx="24" cy="19" r="4" fill="var(--ink)"/></svg>طراحی کامپایلر</a>
+  <a class="backlink" href="#home">→ مرجع</a><a class="brand" href="#cmp"><svg class="brand-tree" width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><line x1="15" y1="5" x2="6" y2="17"/><line x1="15" y1="5" x2="24" y2="17"/></g><circle cx="15" cy="5" r="4" fill="var(--accent)"/><circle cx="6" cy="19" r="4" fill="var(--ink)"/><circle cx="24" cy="19" r="4" fill="var(--ink)"/></svg>طراحی کامپایلر</a>
   <span class="sp"></span>
   <span class="pill">نظریه زبان‌ها در حاشیه</span>
   <span class="pill"><span id="cmp-ptext">پیشرفت ۰ از ۱۴</span><span class="prog"><i id="cmp-pbar"></i></span></span>
@@ -6712,7 +6824,7 @@ boot();
 <div class="course c-hw" id="course-hw">
 
 <header class="top"><div class="wrap">
-  <a class="backlink" href="#home">→ خانه</a><a class="brand" href="#hw"><i></i>سخت‌افزارنامه</a>
+  <a class="backlink" href="#home">→ مرجع</a><a class="brand" href="#hw"><i></i>سخت‌افزارنامه</a>
   <div class="srch" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="hw-q" type="search" autocomplete="off" placeholder="جستجوی سخت‌افزار: رم، RTX 5090، PCIe، اسیلوسکوپ…" aria-label="جستجوی سخت‌افزار">
@@ -7983,8 +8095,8 @@ function build(){
   if(V)V.lessons.forEach(([id,t])=>I.push({t,s:'VHDL',h:'#vhdl-'+id,c:'var(--vhdl-band)',k:norm(t+' vhdl')}));
   if(K)K.lessons.forEach(([id,t])=>I.push({t,s:'کامپایلر',h:'#'+id,c:'var(--cmp-band)',k:norm(t+' کامپایلر compiler')}));
   if(H){const g=Object.fromEntries(H.groups.map(x=>[x.id,x.fa]));
-    H.groups.forEach(x=>I.push({t:x.fa,s:'گروه سخت‌افزار',h:'#hw-g-'+x.id,c:'var(--hw)',k:norm(x.fa+' '+x.en),grp:1}));
-    H.entries.forEach(e=>I.push({t:e.fa,s:'سخت‌افزار · '+g[e.g],h:'#hw-'+e.id,c:'var(--hw)',k:norm(e.fa+' '+e.en+' '+e.k+' '+e.s),n:norm(e.fa+' '+e.en)}));
+    H.groups.forEach(x=>I.push({t:x.fa,s:'فصل دانشنامه',h:'#hw-g-'+x.id,c:'var(--hw)',k:norm(x.fa+' '+x.en),grp:1}));
+    H.entries.forEach(e=>I.push({t:e.fa,s:'دانشنامه · '+g[e.g],h:'#hw-'+e.id,c:'var(--hw)',k:norm(e.fa+' '+e.en+' '+e.k+' '+e.s),n:norm(e.fa+' '+e.en)}));
     Object.entries(H.sims).forEach(([k,s])=>I.push({t:s.fa,s:'شبیه‌ساز',h:'#hw-lab-'+k,c:'var(--hw)',k:norm(s.fa+' '+s.d)}));}
   I.forEach(x=>{x.nt=norm(x.t)});
   return I;
@@ -8015,10 +8127,10 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!document.getElementById
 window.__homeExtra=function(){
   const A=window.__avr,V=window.__vhdl,K=window.__cmp,H=window.__hw;
   const nl=(A?A.lessons.length:0)+(V?V.lessons.length:0)+(K?K.lessons.length:0);
-  document.getElementById('cat-stats').innerHTML=[[3,'درس دانشگاهی'],[nl,'جلسه با آزمونک'],[1,'حوزه'],[H?H.entries.length:0,'درسنامه‌ی سخت‌افزار'],[H?Object.keys(H.sims).length:0,'شبیه‌ساز سخت‌افزار']].map(([n,t])=>`<div><dt>${t}</dt><dd>${fa(n)}</dd></div>`).join('');
+  const st=document.getElementById('cat-stats');if(st)st.innerHTML=[[3,'درس دانشگاهی'],[nl,'جلسه‌ی درسی'],[H?H.entries.length:0,'مدخل دانشنامه']].map(([n,t])=>`<div><dt>${t}</dt><dd>${fa(n)}</dd></div>`).join('');
   if(H){
     document.getElementById('cat-hw-ls').innerHTML=H.groups.map((g,i)=>`<li><a href="#hw-g-${g.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span>${g.fa}</span><span class="ck">${fa(H.entries.filter(e=>e.g===g.id).length)}</span></a></li>`).join('');
-    document.getElementById('cat-hw-meta').innerHTML=`<span>${fa(H.entries.length)} درسنامه</span><span>${fa(H.groups.length)} گروه</span><span>${fa(Object.keys(H.sims).length)} شبیه‌ساز</span><span class="hot">به‌روز تا آذر ۱۴۰۵</span>`;
+    document.getElementById('cat-hw-meta').innerHTML=`<span>${fa(H.entries.length)} مدخل</span><span>${fa(H.groups.length)} فصل</span><span>${fa(Object.keys(H.sims).length)} شبیه‌ساز</span><span class="hot">به‌روز تا آذر ۱۴۰۵</span>`;
   }
 };
 })();
@@ -8070,7 +8182,7 @@ function renderCatalog(){
   }
 }
 function band(course){
-  let c='';try{c=course==='avr'?getComputedStyle(C.avr.querySelector('.top')).backgroundColor:course==='vhdl'?getComputedStyle(C.vhdl).backgroundColor:course==='cmp'?getComputedStyle(C.cmp.querySelector('.top')).backgroundColor:course==='hw'?'#0b0d0f':''}catch(e){}
+  let c='';try{c=course==='avr'?getComputedStyle(C.avr.querySelector('.top')).backgroundColor:course==='vhdl'?getComputedStyle(C.vhdl).backgroundColor:course==='cmp'?getComputedStyle(C.cmp.querySelector('.top')).backgroundColor:course==='hw'?getComputedStyle(C.hw.querySelector('.top')).backgroundColor:''}catch(e){}
   if(c)document.body.style.setProperty('--band',c);else document.body.style.removeProperty('--band');
 }
 function route(){
