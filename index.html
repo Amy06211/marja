@@ -1113,6 +1113,540 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .c-emb .defs dd{margin:0 0 6px}
 .c-emb #avr-pro .n ul{padding-inline-start:18px}
 
+/* ===== livelier layer: a few vivid colours, used with restraint ===== */
+.c-emb{--c-in:light-dark(#4f46e5,#8b93ff);--c-te:light-dark(#0d9488,#2dd4bf);--c-am:light-dark(#d97706,#fbbf24);--c-vi:light-dark(#7c3aed,#b794ff);
+  --g:var(--ac);
+  background:radial-gradient(1200px 420px at 85% -120px,color-mix(in srgb,var(--ac) 9%,transparent),transparent 70%),
+             radial-gradient(900px 380px at 0% 0%,color-mix(in srgb,var(--c-in) 8%,transparent),transparent 70%),var(--page)}
+.c-emb section[data-g="1"]{--g:var(--ac)}
+.c-emb section[data-g="2"]{--g:var(--c-in)}
+.c-emb section[data-g="3"]{--g:var(--c-te)}
+
+/* header */
+.c-emb .top{border-top:0;box-shadow:0 1px 0 var(--line)}
+.c-emb .top::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--ac),var(--c-vi),var(--c-in),var(--c-te))}
+.c-emb .mini .bar i,.c-emb .hp .bar i{background:linear-gradient(90deg,var(--ac),var(--c-vi))}
+.c-emb .brand svg{background:var(--acs);border-radius:8px;padding:3px;width:30px;height:30px}
+
+/* course home */
+.c-emb .hero{position:relative;margin-top:6px;padding:30px clamp(18px,3vw,36px);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 10%,var(--bg)),var(--bg) 45%,color-mix(in srgb,var(--c-in) 10%,var(--bg)));box-shadow:0 14px 40px rgba(18,26,43,.07)}
+.c-emb .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 12%,transparent) 1px,transparent 1.4px);background-size:18px 18px;
+  -webkit-mask-image:linear-gradient(270deg,#000,transparent 55%);mask-image:linear-gradient(270deg,#000,transparent 55%);pointer-events:none}
+.c-emb .hero>*{position:relative;z-index:1}
+.c-emb .hero svg{filter:drop-shadow(0 10px 18px color-mix(in srgb,var(--ac) 25%,transparent))}
+.c-emb .cta{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--c-vi)));box-shadow:0 8px 20px color-mix(in srgb,var(--ac) 30%,transparent)}
+.c-emb .cta:hover{filter:brightness(1.06)}
+.c-emb .facts span:nth-child(1){border-color:color-mix(in srgb,var(--ac) 35%,var(--line));background:color-mix(in srgb,var(--ac) 7%,var(--bg))}
+.c-emb .facts span:nth-child(2){border-color:color-mix(in srgb,var(--c-in) 35%,var(--line));background:color-mix(in srgb,var(--c-in) 7%,var(--bg))}
+.c-emb .facts span:nth-child(3){border-color:color-mix(in srgb,var(--c-te) 35%,var(--line));background:color-mix(in srgb,var(--c-te) 7%,var(--bg))}
+.c-emb .facts span:nth-child(4){border-color:color-mix(in srgb,var(--c-am) 35%,var(--line));background:color-mix(in srgb,var(--c-am) 7%,var(--bg))}
+.c-emb .grp:nth-child(1){--g:var(--ac)}.c-emb .grp:nth-child(2){--g:var(--c-in)}.c-emb .grp:nth-child(3){--g:var(--c-te)}
+.c-emb .grp h2{display:flex;align-items:center;gap:10px}
+.c-emb .grp h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--g);transform:rotate(45deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,transparent)}
+.c-emb .card{border-inline-start:3px solid var(--g)}
+.c-emb .card .no{background:color-mix(in srgb,var(--g) 13%,var(--bg));color:var(--g)}
+.c-emb .card.done .no{background:var(--g);color:#fff}
+.c-emb .card:hover{border-color:var(--g);border-inline-start-color:var(--g);box-shadow:0 12px 28px color-mix(in srgb,var(--g) 16%,transparent)}
+.c-emb .legend i.rel{background:var(--n-rel);border-inline-start:3px solid var(--c-te)}
+.c-emb .legend i.arch{background:var(--n-arch);border-inline-start:3px solid var(--c-in)}
+.c-emb .legend i.logic{background:var(--n-logic);border-inline-start:3px solid var(--c-vi)}
+.c-emb .legend i.circ{background:var(--n-circ);border-inline-start:3px solid var(--c-am)}
+.c-emb .legend i.p{background:transparent;border:0;border-inline-start:3px solid var(--c-in)}
+
+/* index: each group in its own colour */
+.c-emb #avr-tocl h3:nth-of-type(1),.c-emb #avr-tocl ol:nth-of-type(1){--g:var(--ac)}
+.c-emb #avr-tocl h3:nth-of-type(2),.c-emb #avr-tocl ol:nth-of-type(2){--g:var(--c-in)}
+.c-emb #avr-tocl h3:nth-of-type(3),.c-emb #avr-tocl ol:nth-of-type(3){--g:var(--c-te)}
+.c-emb .side h3{color:var(--g);display:flex;align-items:center;gap:8px}
+.c-emb .side h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g)}
+.c-emb .side a.on{box-shadow:inset -3px 0 0 var(--g),0 4px 14px color-mix(in srgb,var(--g) 12%,transparent)}
+.c-emb .side a.on .no{border-color:var(--g);color:var(--g)}
+.c-emb .side a.done .no{background:var(--g);border-color:var(--g)}
+
+/* chapter header: a tinted band in the group colour */
+.c-emb .chh{background:linear-gradient(270deg,color-mix(in srgb,var(--g) 11%,var(--bg)),var(--bg) 70%);border:1px solid color-mix(in srgb,var(--g) 18%,var(--line));
+  border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px color-mix(in srgb,var(--g) 8%,transparent)}
+.c-emb .chh .pn{background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 55%,var(--c-vi)));color:#fff;border-radius:12px;box-shadow:0 6px 16px color-mix(in srgb,var(--g) 35%,transparent)}
+.c-emb .done-btn[aria-pressed=true]{background:color-mix(in srgb,var(--g) 12%,var(--bg));border-color:var(--g);color:var(--g)}
+.c-emb .m h3{display:flex;align-items:center;gap:10px;border-bottom-color:color-mix(in srgb,var(--g) 22%,var(--line))}
+.c-emb .m h3::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--g);transform:rotate(45deg)}
+.c-emb .m h4{color:color-mix(in srgb,var(--g) 70%,var(--ink))}
+.c-emb th{background:color-mix(in srgb,var(--g) 8%,var(--bg))}
+.c-emb tr:hover td{background:color-mix(in srgb,var(--g) 4%,transparent)}
+.c-emb tr.add td{background:color-mix(in srgb,var(--c-te) 10%,var(--bg))}
+
+/* notes: one tint per kind */
+.c-emb{--n-rel:light-dark(#e7f7f4,#10302c);--n-arch:light-dark(#eceeff,#1c1f45);--n-logic:light-dark(#f3ecff,#2a1d45);--n-circ:light-dark(#fff4dc,#33270f)}
+.c-emb .n.rel{background:var(--n-rel);border-inline-start-color:var(--c-te)}.c-emb .n.rel>b:first-child{color:var(--c-te)}
+.c-emb .n.arch{background:var(--n-arch);border-inline-start-color:var(--c-in)}.c-emb .n.arch>b:first-child{color:var(--c-in)}
+.c-emb .n.logic{background:var(--n-logic);border-inline-start-color:var(--c-vi)}.c-emb .n.logic>b:first-child{color:var(--c-vi)}
+.c-emb .n.circ{background:var(--n-circ);border-inline-start-color:var(--c-am)}.c-emb .n.circ>b:first-child{color:var(--c-am)}
+.c-emb .n.pdf{border-inline-start-color:var(--c-in)}.c-emb .n.pdf>b:first-child{color:var(--c-in)}
+.c-emb .n{border-radius:4px 12px 12px 4px;box-shadow:0 1px 2px rgba(18,26,43,.04)}
+.c-emb .pdf-b{border-inline-start-color:var(--c-in)}.c-emb .pdf-b::before{color:var(--c-in)}
+
+/* examples: tag colour carries through the card */
+.c-emb .ex{--t:var(--ac);border-top:3px solid var(--t)}
+.c-emb .ex:has(.tag.tm){--t:var(--c-in)}.c-emb .ex:has(.tag.pq){--t:var(--c-am)}.c-emb .ex:has(.tag.tk){--t:var(--c-te)}
+.c-emb .ex .tag{background:color-mix(in srgb,var(--t) 13%,var(--bg));color:var(--t);border:0}
+.c-emb .ex .tag.tk{border:0}
+.c-emb details.ans>summary{background:color-mix(in srgb,var(--t,var(--ac)) 12%,var(--bg));color:var(--t,var(--ac))}
+
+/* labs, code, quiz */
+.c-emb .lab{border-top:0;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(18,26,43,.06)}
+.c-emb .lab::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--ac),var(--c-vi),var(--c-in))}
+.c-emb .lab h4::before{background:var(--c-vi);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-vi) 20%,transparent)}
+.c-emb .code{box-shadow:0 8px 22px rgba(20,33,61,.16)}
+.c-emb .code .h span{display:flex;align-items:center;gap:6px}
+.c-emb .code .h span::before{content:"";width:34px;height:10px;flex:none;background:radial-gradient(circle at 5px 5px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 17px 5px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 29px 5px,#28c840 4px,transparent 4.5px)}
+.c-emb .quiz{background:linear-gradient(180deg,color-mix(in srgb,var(--g) 7%,var(--bg)),var(--bg));border:1px solid color-mix(in srgb,var(--g) 18%,var(--line));border-radius:16px;padding:18px 20px}
+.c-emb .quiz h4{color:var(--g)}
+.c-emb .qo button.ok{background:light-dark(#dcf6ea,#123826);border-color:#16a34a;color:light-dark(#166534,#86efac)}
+.c-emb .pager a:hover{border-color:var(--g);box-shadow:0 8px 20px color-mix(in srgb,var(--g) 12%,transparent)}
+.c-emb .pager b{color:var(--g)}
+.c-emb .kpx{--g:var(--c-in)}
+
+.c-emb .kpx pre,.c-emb .kpx .k-scroll{overflow-x:auto}
+.c-emb .kpx .k-scroll a{flex:none}
+.c-emb .kpx code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:.88em}
+.c-emb .kpx h1,.c-emb .kpx h2,.c-emb .kpx h3{line-height:1.25;margin:0 0 .5em}
+.c-emb .kpx h2{font-size:clamp(28px,4.4vw,44px);font-weight:900}
+.c-emb .kpx h3{font-size:20px;font-weight:800}
+.c-emb .kpx .k-w{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+.c-emb .kpx section{padding:64px 0;border-top:3px solid var(--ink)}
+.c-emb .kpx section.k-c{background:var(--con)}
+.c-emb .kpx .k-n{display:inline-block;background:var(--ink);color:var(--bg);font-weight:900;padding:0 12px;margin-bottom:10px;font-size:15px}
+.c-emb .kpx .k-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.c-emb .kpx button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px}
+.c-emb .kpx button:hover{background:var(--y);color:#111}
+.c-emb .kpx button:focus-visible,.c-emb .kpx input:focus-visible,.c-emb .kpx select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.c-emb .kpx button.k-on{background:var(--ink);color:var(--bg)}
+.c-emb .kpx .k-box{border:2px solid var(--ink);background:var(--bg);padding:18px}
+.c-emb .kpx .k-note{border-inline-start:8px solid var(--y);background:var(--card);padding:12px 16px;margin:14px 0}
+.c-emb .kpx .k-warn{border-inline-start-color:var(--red)}
+.c-emb .kpx pre.k-code{direction:ltr;text-align:left;background:#141413;color:#e9e8e2;padding:14px 0;margin:0;font:13.5px/1.65 "JetBrains Mono",monospace;max-height:520px}
+.c-emb .kpx pre.k-code .k-ln{display:block;padding:0 16px;white-space:pre}
+.c-emb .kpx pre.k-code .k-ln.k-on{background:var(--y);color:#111}
+.c-emb .kpx pre.k-code b{color:#ffd84a;font-weight:700}
+.c-emb .kpx pre.k-code i{color:#8fd0ff;font-style:normal}
+.c-emb .kpx pre.k-code u{color:#8a8a84;text-decoration:none}
+.c-emb .kpx pre.k-code .k-on b,.c-emb .kpx pre.k-code .k-on i,.c-emb .kpx pre.k-code .k-on u{color:#111}
+.c-emb .kpx .k-cw{position:relative}
+.c-emb .kpx .k-cp{position:absolute;top:8px;left:8px;min-height:32px;padding:2px 10px;font-size:13px;background:#2b2b29;color:#fff;border-color:#555}
+.c-emb .kpx .k-lcd{direction:ltr;display:inline-grid;grid-template-columns:repeat(16,1fr);gap:3px;background:var(--lcd);padding:12px;border:10px solid #2d2d2b;border-radius:6px;box-shadow:inset 0 0 18px #0003;width:100%;max-width:470px}
+.c-emb .kpx .k-lcd span{font:700 clamp(14px,3.4vw,22px)/1.35 "JetBrains Mono",monospace;color:var(--lcdk);background:#0000000d;text-align:center;min-height:1.4em}
+.c-emb .kpx .k-lcd span.k-cur{box-shadow:inset 0 -3px var(--lcdk)}
+.c-emb .kpx .k-kp{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#222;padding:14px;border-radius:10px;width:min(100%,250px)}
+.c-emb .kpx .k-kp button{background:#3a3a37;color:#fff;border:0;border-radius:6px;font:800 22px "JetBrains Mono",monospace;min-height:54px;touch-action:none;user-select:none;box-shadow:0 4px #000}
+.c-emb .kpx .k-kp button.k-dn{background:var(--y);color:#111;transform:translateY(3px);box-shadow:0 1px #000}
+.c-emb .kpx .k-kp button.k-red{background:#b3001f}
+@media (prefers-reduced-motion:reduce){.c-emb .kpx *::before,.c-emb .kpx *::after{animation:none!important;transition:none!important}}
+.c-emb .kpx .k-hero{padding:40px 0 48px}
+.c-emb .kpx .k-hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.08;margin:6px 0 14px}
+.c-emb .kpx .k-hero p{max-width:60ch;color:var(--mut);font-size:17.5px}
+.c-emb .kpx .k-hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+@media(max-width:860px){.c-emb .kpx .k-hg{grid-template-columns:minmax(0,1fr)}}
+.c-emb .kpx #avr-k-hero svg{width:100%;height:auto;direction:ltr}
+.c-emb .kpx #avr-k-hero svg text{font-family:"JetBrains Mono",monospace}
+.c-emb .kpx .k-hk{cursor:pointer}
+.c-emb .kpx .k-hk:hover rect{fill:#555}
+.c-emb .kpx .k-road{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding:0;list-style:none}
+.c-emb .kpx .k-road li{border:2px solid var(--ink);padding:2px 10px;font-size:14px;font-weight:600}
+.c-emb .kpx .k-road li:nth-child(odd){background:var(--y);color:#111;border-color:#111}
+.c-emb .kpx nav.k-top{position:static;background:var(--ink);z-index:9}
+.c-emb .kpx nav.k-top .k-scroll{display:flex;gap:0;max-width:1240px;margin:auto;padding:0 12px}
+.c-emb .kpx nav.k-top a{color:var(--bg);text-decoration:none;padding:12px 14px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.c-emb .kpx nav.k-top a:hover{background:var(--y);color:#111}
+@media(min-width:900px){.c-emb .kpx nav.k-top{position:sticky;top:0}}
+.c-emb .kpx #avr-k-pin svg{width:100%;height:auto;direction:ltr}
+.c-emb .kpx #avr-k-pin text{font-size:13px;font-family:Vazirmatn,sans-serif}
+.c-emb .kpx .k-tg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.c-emb .kpx .k-big{font-size:22px;font-weight:900}
+.c-emb .kpx .k-st{width:100%;border-collapse:collapse;font-size:15px}
+.c-emb .kpx .k-st td,.c-emb .kpx .k-st th{border:2px solid var(--ink);padding:6px 10px;text-align:center}
+.c-emb .kpx .k-st tr.k-on td{background:var(--y);color:#111}
+.c-emb .kpx #avr-k-scanSvg{width:100%;height:auto;direction:ltr}
+.c-emb .kpx #avr-k-scanSvg text{font-family:"JetBrains Mono",monospace;font-size:13px}
+.c-emb .kpx .k-pins{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.c-emb .kpx .k-pins span{border:2px solid var(--ink);padding:2px 8px;font:700 13px "JetBrains Mono",monospace}
+.c-emb .kpx .k-pins span.k-z{background:var(--y);color:#111;border-color:#111}
+.c-emb .kpx .k-pins span.k-q{background:var(--red);color:#fff;border-color:var(--red)}
+.c-emb .kpx #avr-k-scanRes{font-weight:900;font-size:20px;min-height:1.6em}
+.c-emb .kpx .k-lp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:12px 0}
+.c-emb .kpx .k-lp input{font:16px "JetBrains Mono",monospace;padding:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.c-emb .kpx #avr-k-lcdLog{direction:ltr;text-align:left;font:13px/1.6 "JetBrains Mono",monospace;background:var(--card);padding:8px 12px;min-height:60px;max-height:140px;overflow:auto}
+.c-emb .kpx .k-pt{width:100%;border-collapse:collapse;font-size:14.5px}
+.c-emb .kpx .k-pt td,.c-emb .kpx .k-pt th{border:1px solid var(--ink);padding:4px 8px;text-align:center}
+.c-emb .kpx .k-sim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:620px){.c-emb .kpx .k-sim{grid-template-columns:minmax(0,1fr)}}
+.c-emb .kpx .k-stat{direction:ltr;font:700 14px "JetBrains Mono",monospace;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.c-emb .kpx .k-stat span{background:var(--ink);color:var(--bg);padding:2px 8px}
+.c-emb .kpx .k-stat span.k-y{background:var(--y);color:#111}
+.c-emb .kpx .k-bugs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+.c-emb .kpx .k-bugs div{border:2px solid var(--ink);padding:12px 14px;background:var(--bg)}
+.c-emb .kpx .k-bugs b{display:block}
+.c-emb .kpx .k-mem{direction:ltr;display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font:700 14px "JetBrains Mono",monospace}
+.c-emb .kpx .k-mem span{border:2px solid var(--ink);padding:4px 10px;min-width:40px;text-align:center}
+.c-emb .kpx .k-mem span.k-f{background:var(--y);color:#111;border-color:#111}
+.c-emb .kpx .k-cmp{width:100%;border-collapse:collapse;font-size:15px}
+.c-emb .kpx .k-cmp td,.c-emb .kpx .k-cmp th{border:2px solid var(--ink);padding:6px 10px}
+.c-emb .kpx .k-cmp th{background:var(--ink);color:var(--bg)}
+.c-emb .kpx .k-bits{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:10px 0}
+.c-emb .kpx .k-bits button{padding:4px 2px;min-height:62px;font:700 12px/1.3 "JetBrains Mono",monospace;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c-emb .kpx .k-bits button em{font-style:normal;font-size:20px}
+.c-emb .kpx .k-dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
+.c-emb .kpx .k-dec div{border:2px solid var(--ink);padding:8px 12px;background:var(--bg)}
+.c-emb .kpx .k-dec small{display:block;color:var(--mut);font-size:13px}
+.c-emb .kpx .k-dec b{font-size:19px}
+.c-emb .kpx .k-calc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.c-emb .kpx .k-calc select,.c-emb .kpx .k-calc input[type=number]{font:16px Vazirmatn;padding:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-height:44px}
+.c-emb .kpx #avr-k-tCv,.c-emb .kpx #avr-k-wCv{width:100%;height:220px;display:block;background:var(--bg);border:2px solid var(--ink);color:var(--ink)}
+.c-emb .kpx .k-formula{direction:ltr;font:700 clamp(16px,2.6vw,22px) "JetBrains Mono",monospace;background:var(--ink);color:var(--bg);padding:14px 18px;text-align:center;margin:12px 0}
+.c-emb .kpx #avr-k-isrSvg{width:100%;height:auto;direction:ltr}
+.c-emb .kpx #avr-k-isrSvg text{font-family:Vazirmatn,sans-serif;font-size:13px}
+.c-emb .kpx .k-bytes{direction:ltr;display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;font:700 18px "JetBrains Mono",monospace}
+.c-emb .kpx .k-bytes span{border:3px solid var(--ink);padding:6px 12px;background:var(--bg)}
+.c-emb .kpx .k-bytes span.k-hi{background:var(--y);color:#111}
+.c-emb .kpx #avr-k-atomTxt{min-height:3.4em}
+.c-emb .kpx .k-ring{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.c-emb .kpx .k-bar{flex:1;min-width:140px;height:16px;border:2px solid var(--ink);background:var(--bg)}
+.c-emb .kpx .k-bar i{display:block;height:100%;background:var(--y);width:0}
+.c-emb .kpx .k-led{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:#555;display:inline-block;vertical-align:middle}
+.c-emb .kpx .k-led.k-on{background:var(--red);box-shadow:0 0 14px var(--red)}
+.c-emb .kpx .k-hold{width:130px;height:130px;border-radius:50%;font-size:17px;border:6px solid var(--ink);background:var(--card);touch-action:none;user-select:none}
+.c-emb .kpx .k-hold.k-dn{background:var(--y);color:#111;transform:scale(.96)}
+.c-emb .kpx .k-wl{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.c-emb .kpx .k-bigled{width:70px;height:70px;border-radius:50%;border:4px solid var(--ink);background:#4a1010}
+.c-emb .kpx .k-bigled.k-on{background:var(--red);box-shadow:0 0 40px var(--red)}
+.c-emb .kpx details{border:3px solid var(--ink);padding:12px 16px;background:var(--bg);margin-top:16px}
+.c-emb .kpx summary{font-weight:900;cursor:pointer;font-size:18px}
+.c-emb .kpx .k-q{border:2px solid var(--ink);padding:14px 16px;margin-bottom:14px}
+.c-emb .kpx .k-q p{margin:0 0 8px;font-weight:700}
+.c-emb .kpx .k-q .k-opts{display:grid;gap:6px}
+.c-emb .kpx .k-q .k-opts button{text-align:start;font-weight:600}
+.c-emb .kpx .k-q .k-opts button.k-ok{background:var(--y);color:#111}
+.c-emb .kpx .k-q .k-opts button.k-no{background:var(--red);color:#fff;border-color:var(--red)}
+.c-emb .kpx .k-q .k-ex{margin-top:8px;color:var(--mut);display:none}
+.c-emb .kpx .k-q.k-done .k-ex{display:block}
+.c-emb .kpx #avr-k-score{font-size:26px;font-weight:900}
+.c-emb .kpx .k-sh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.c-emb .kpx .k-sh div{background:var(--bg);border:2px solid var(--ink);padding:14px}
+.c-emb .kpx .k-sh b{display:block;font-size:17px;margin-bottom:4px}
+.c-emb .kpx footer{padding:30px 0;font-size:14px;color:var(--mut)}
+/* ===== keypad · LCD · timer chapter, dressed like the rest of the course ===== */
+.c-emb .kpx{--mut:var(--mute);--con:var(--sf);--card:var(--sf);--y:#ffd43b;--red:#ef2b5b;--lcd:#c6dd3b;--lcdk:#1f2a07;font-size:16.5px}
+.c-emb .kpx .k-w{max-width:none;margin:0;padding:0}
+.c-emb .kpx section{padding:30px 0 10px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.c-emb .kpx section.k-c{background:none}
+.c-emb .kpx h2{font-family:var(--serif);font-size:clamp(21px,2.4vw,26px);font-weight:700;line-height:1.5;margin:4px 0 14px}
+.c-emb .kpx h3{font-size:18px;font-weight:800}
+.c-emb .kpx .k-n{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--g,var(--ac)) 13%,var(--bg));color:var(--g,var(--ac));border-radius:99px;padding:1px 12px;font-size:12.5px;font-weight:800;margin-bottom:6px}
+.c-emb .kpx .k-n::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* intro panel */
+.c-emb .kpx .k-hero{padding:6px 0 18px}
+.c-emb .kpx .k-hero p{font-size:16.5px;max-width:none}
+.c-emb .kpx .k-hg{gap:26px}
+.c-emb .kpx #avr-k-hero{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 6px 20px rgba(18,26,43,.06)}
+.c-emb .kpx .k-road li{border:0;border-radius:99px;padding:2px 12px;font-size:13.5px;background:var(--sf2);color:var(--ink)}
+.c-emb .kpx .k-road li:nth-child(4n+1){background:#fde7ec;color:#b3173f}
+.c-emb .kpx .k-road li:nth-child(4n+2){background:#e8e9ff;color:#4338ca}
+.c-emb .kpx .k-road li:nth-child(4n+3){background:#dcf6f1;color:#0f766e}
+.c-emb .kpx .k-road li:nth-child(4n){background:#fff1d6;color:#a35a00}
+.c-emb .kpx .k-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.c-emb .kpx .k-chips a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--sf)}
+.c-emb .kpx .k-chips a:hover{background:var(--acs);color:var(--ac)}
+
+/* controls */
+.c-emb .kpx button{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600;padding:6px 14px;min-height:40px;transition:background .15s,border-color .15s,color .15s}
+.c-emb .kpx button:hover{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+.c-emb .kpx button.k-on{background:var(--ac);border-color:var(--ac);color:#fff}
+.c-emb .kpx button:focus-visible,.c-emb .kpx input:focus-visible,.c-emb .kpx select:focus-visible{outline:2px solid var(--ac)}
+.c-emb .kpx input,.c-emb .kpx select{border:1px solid var(--line)!important;border-radius:8px;background:var(--bg)!important}
+.c-emb .kpx input[type=range]{accent-color:var(--ac);border:0!important}
+.c-emb .kpx .k-box{border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(18,26,43,.05)}
+.c-emb .kpx .k-note{background:var(--note);border-inline-start:3px solid var(--note-line);border-radius:4px;font-size:15px}
+.c-emb .kpx .k-note.k-warn{background:var(--warns);border-inline-start-color:var(--warn)}
+.c-emb .kpx .k-big{font-size:20px}
+
+/* code: navy, with a yellow running line */
+.c-emb .kpx pre.k-code{background:var(--cbg);color:var(--cink);border-radius:10px;box-shadow:0 8px 22px rgba(20,33,61,.18)}
+.c-emb .kpx pre.k-code b{color:var(--c-kw)}
+.c-emb .kpx pre.k-code i{color:var(--c-nu)}
+.c-emb .kpx pre.k-code u{color:var(--c-cm)}
+.c-emb .kpx pre.k-code .k-ln.k-on{background:var(--y);color:#111}
+.c-emb .kpx .k-cp{background:rgba(255,255,255,.08);color:#d7deed;border-color:rgba(255,255,255,.22);min-height:30px}
+.c-emb .kpx .k-cp:hover{background:rgba(255,255,255,.16);color:#fff;border-color:#fff}
+
+/* simulators */
+.c-emb .kpx .k-lcd{border-color:#262a33;border-radius:10px}
+.c-emb .kpx .k-kp{background:linear-gradient(160deg,#2a2f3a,#161a22);border-radius:14px}
+.c-emb .kpx .k-kp button{background:#3b4250;color:#fff;border:0;border-radius:8px;box-shadow:0 4px #0b0d12}
+.c-emb .kpx .k-kp button:hover{background:#4b5466;color:#fff}
+.c-emb .kpx .k-kp button.k-red{background:#c41d4a}
+.c-emb .kpx .k-kp button.k-dn{background:var(--y);color:#111;box-shadow:0 1px #0b0d12}
+.c-emb .kpx .k-stat span{background:var(--sf2);color:var(--ink);border-radius:6px}
+.c-emb .kpx .k-stat span.k-y{background:var(--y);color:#111}
+.c-emb .kpx .k-pins span,.c-emb .kpx .k-mem span{border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.c-emb .kpx .k-pins span.k-z,.c-emb .kpx .k-mem span.k-f{background:var(--y);border-color:#d9a400}
+.c-emb .kpx .k-pins span.k-q{background:var(--red);border-color:var(--red)}
+.c-emb .kpx .k-bytes span{border:1px solid var(--line);border-radius:8px}
+.c-emb .kpx .k-bytes span.k-hi{background:var(--y);border-color:#d9a400}
+.c-emb .kpx #avr-k-lcdLog{border-radius:8px;border:1px solid var(--line)}
+.c-emb .kpx .k-st,.c-emb .kpx .k-pt,.c-emb .kpx .k-cmp{background:var(--bg);border-radius:8px;overflow:hidden}
+.c-emb .kpx .k-st td,.c-emb .kpx .k-st th,.c-emb .kpx .k-pt td,.c-emb .kpx .k-pt th,.c-emb .kpx .k-cmp td,.c-emb .kpx .k-cmp th{border:1px solid var(--line);text-align:center}
+.c-emb .kpx .k-st th,.c-emb .kpx .k-pt th{background:var(--sf)}
+.c-emb .kpx .k-cmp th{background:var(--ink);color:var(--bg)}
+.c-emb .kpx .k-st tr.k-on td{background:var(--y);color:#111}
+.c-emb .kpx .k-bits button{border-radius:8px}
+.c-emb .kpx .k-dec div{border:1px solid var(--line);border-radius:10px;border-top:3px solid #6366f1}
+.c-emb .kpx .k-formula{background:var(--cbg);color:#fff;border-radius:10px}
+.c-emb .kpx #avr-k-tCv,.c-emb .kpx #avr-k-wCv{border:1px solid var(--line);border-radius:12px;direction:ltr}
+.c-emb .kpx .k-bar{border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.c-emb .kpx .k-bar i{background:linear-gradient(90deg,#ef2b5b,#f59e0b)}
+.c-emb .kpx .k-led{border:2px solid var(--line)}
+.c-emb .kpx .k-hold{border:4px solid var(--ac);background:var(--bg);box-shadow:0 8px 22px rgba(214,38,79,.18)}
+.c-emb .kpx .k-hold:hover{background:var(--acs)}
+.c-emb .kpx .k-hold.k-dn{background:var(--y);color:#111;border-color:#d9a400}
+.c-emb .kpx .k-bigled{border:3px solid var(--line)}
+
+/* cards of tips */
+.c-emb .kpx .k-bugs div,.c-emb .kpx .k-sh div{border:1px solid var(--line);border-radius:12px;background:var(--bg);border-top:3px solid var(--tc,var(--ac));font-size:15px;line-height:1.85}
+.c-emb .kpx .k-bugs div:nth-child(4n+2),.c-emb .kpx .k-sh div:nth-child(4n+2){--tc:#6366f1}
+.c-emb .kpx .k-bugs div:nth-child(4n+3),.c-emb .kpx .k-sh div:nth-child(4n+3){--tc:#14b8a6}
+.c-emb .kpx .k-bugs div:nth-child(4n),.c-emb .kpx .k-sh div:nth-child(4n){--tc:#f59e0b}
+.c-emb .kpx .k-bugs b,.c-emb .kpx .k-sh b{color:var(--ink)}
+.c-emb .kpx details{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.c-emb .kpx summary{color:var(--ac);font-size:17px}
+
+/* quiz like the course's */
+.c-emb .kpx #avr-k-quiz{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 6%,transparent),transparent 220px);border-radius:16px;padding-inline:14px}
+.c-emb .kpx .k-q{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.c-emb .kpx .k-q .k-opts button{border-radius:8px}
+.c-emb .kpx .k-q .k-opts button.k-ok{background:#dcf6ea;border-color:#16a34a;color:#166534}
+.c-emb .kpx .k-q .k-opts button.k-no{background:var(--warns);border-color:var(--warn);color:var(--warn)}
+.c-emb .kpx #avr-k-score{font-family:var(--serif);color:var(--ac);font-size:22px}
+.c-emb .kpx .k-foot{font-size:14px;color:var(--mute);margin:22px 0 0}
+@media (prefers-color-scheme:dark){
+ .c-emb .kpx .k-road li:nth-child(n){background:var(--sf2);color:var(--ink)}
+ .c-emb .kpx .k-q .k-opts button.k-ok{background:#123826;color:#86efac;border-color:#22c55e}
+}
+
+/* ===== home page, soft & light: pastel backdrop, rounded glass cards ===== */
+:root{--hp-ink:#1d1b3a;--hp-mute:#6b6890;--hp-card:rgba(255,255,255,.78);--hp-line:rgba(120,110,200,.16);--hp-shadow:0 14px 38px rgba(60,50,140,.10);
+  --hp-pink:#ff4f81;--hp-amber:#f5a623;--hp-violet:#7b61ff;--hp-teal:#16b497;--hp-track:#ece9fb;
+  --hp-bg:radial-gradient(800px 560px at 92% 0%,#ffd6e3,transparent 70%),radial-gradient(900px 640px at 0% 22%,#dcd9ff,transparent 70%),radial-gradient(800px 560px at 70% 60%,#cff5ec,transparent 70%),radial-gradient(800px 600px at 10% 95%,#ffe9c7,transparent 70%),#f7f6ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hp-ink:#ecebff;--hp-mute:#a9a6cc;--hp-card:rgba(30,28,58,.72);--hp-line:rgba(170,160,255,.16);--hp-shadow:0 14px 38px rgba(0,0,0,.35);--hp-track:#2c2a52;
+  --hp-bg:radial-gradient(800px 560px at 92% 0%,rgba(255,79,129,.18),transparent 70%),radial-gradient(900px 640px at 0% 22%,rgba(123,97,255,.22),transparent 70%),radial-gradient(800px 560px at 70% 60%,rgba(22,180,151,.14),transparent 70%),#12112a}}}
+:root[data-theme="dark"]{--hp-ink:#ecebff;--hp-mute:#a9a6cc;--hp-card:rgba(30,28,58,.72);--hp-line:rgba(170,160,255,.16);--hp-shadow:0 14px 38px rgba(0,0,0,.35);--hp-track:#2c2a52;
+  --hp-bg:radial-gradient(800px 560px at 92% 0%,rgba(255,79,129,.18),transparent 70%),radial-gradient(900px 640px at 0% 22%,rgba(123,97,255,.22),transparent 70%),radial-gradient(800px 560px at 70% 60%,rgba(22,180,151,.14),transparent 70%),#12112a}
+
+.cat{background:var(--hp-bg);background-attachment:fixed;color:var(--hp-ink);padding-top:0;display:flow-root}
+.cat .cc,.cat .gw-card,.cat .colophon,.cat .method li,.cat .cc-soon,.cat .gw-tools input,.cat .gw-fc{background:var(--hp-card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+
+/* floating top bar */
+.mast{position:sticky;top:10px;z-index:30;margin:12px auto 0;max-width:1180px;width:calc(100% - 32px);border:1px solid var(--hp-line)!important;border-radius:18px;
+  background:color-mix(in srgb,var(--hp-card) 85%,transparent)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(60,50,140,.08)}
+.mast::before{display:none}
+.mast .mast-in{padding-inline:14px}
+.seal svg{border-radius:10px}
+.mnav a{color:var(--hp-mute);font-weight:600;border-radius:10px;padding:4px 12px}
+.mnav a:hover{background:color-mix(in srgb,var(--hp-violet) 12%,transparent);color:var(--hp-violet)}
+.gs input{border-radius:12px;border:0!important;box-shadow:inset 0 0 0 1px var(--hp-line);background:var(--hp-card)!important;color:var(--hp-ink)}
+
+/* hero */
+.ahero{background:none!important;color:var(--hp-ink);padding:clamp(40px,6vw,72px) 0 10px;overflow:visible}
+.ahero .wrapc{display:block!important;text-align:center;max-width:1180px}
+.ahero .eye{justify-content:center;color:var(--hp-mute)!important;font-size:14px;margin:0 0 12px}
+.ahero .eye b{color:var(--hp-violet)!important}
+.ahero h1{color:var(--hp-ink)!important;font-family:Vazirmatn,Tahoma,sans-serif;font-weight:900;font-size:clamp(34px,5.2vw,58px);line-height:1.3;margin:0 auto 12px}
+.ahero h1 em{font-style:normal;background:linear-gradient(90deg,var(--hp-pink),var(--hp-violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ahero p.lede{color:var(--hp-mute)!important;margin:0 auto;max-width:36em;font-size:17px}
+.ah-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:clamp(28px,4vw,44px) 0 0;text-align:start}
+.ah-t{--k:var(--hp-violet);display:flex;flex-direction:column;gap:2px;padding:20px;border-radius:24px;text-decoration:none;color:var(--hp-ink);background:var(--hp-card);
+  border:1px solid var(--hp-line);box-shadow:var(--hp-shadow);backdrop-filter:blur(12px);transition:transform .2s,box-shadow .2s}
+.ah-t:hover{transform:translateY(-4px);box-shadow:0 22px 48px color-mix(in srgb,var(--k) 22%,transparent)}
+.ah-t i{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 13px var(--cf-mono,monospace);font-style:normal;color:#fff;direction:ltr;margin-bottom:12px;
+  background:var(--k);box-shadow:0 10px 22px color-mix(in srgb,var(--k) 40%,transparent)}
+.ah-t b{font-size:19px;line-height:1.5}
+.ah-t span{font-size:14px;color:var(--hp-mute);line-height:1.7}
+.ah-t .ring{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--hp-mute);font-style:normal}
+.ah-t .ring u{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--k) var(--p,0%),var(--hp-track) 0)}
+.ah-t .ring u::after{content:"";width:28px;height:28px;border-radius:50%;background:var(--hp-card);backdrop-filter:blur(12px)}
+.ah-t .ring.go u{background:var(--hp-track)}
+.t-avr{--k:var(--hp-pink)}.t-vhdl{--k:var(--hp-amber)}.t-cmp{--k:var(--hp-violet)}.t-hw{--k:var(--hp-teal)}
+
+/* how it works */
+.method{background:none!important;border:0!important;margin:0}
+.method ol{max-width:1180px;padding:26px max(16px,4vw) 0;gap:12px}
+.method li{border:1px solid var(--hp-line);border-radius:20px;padding:14px 16px;color:var(--hp-mute);box-shadow:0 6px 20px rgba(60,50,140,.06)}
+.method li b{color:var(--hp-ink)}
+.method li::before{border:0!important;color:#fff!important;border-radius:12px!important;width:32px!important;height:32px!important;background:var(--k)}
+.method li:nth-child(1){--k:var(--hp-pink)}.method li:nth-child(2){--k:var(--hp-amber)}.method li:nth-child(3){--k:var(--hp-violet)}.method li:nth-child(4){--k:var(--hp-teal)}
+
+/* shelves */
+.cat-in{max-width:1180px;gap:40px;padding-top:30px}
+.shelf-h{border:0!important;padding-bottom:6px;align-items:center}
+.shelf-h::after{display:none}
+.shelf-h h2{color:var(--hp-ink)!important;font-family:Vazirmatn,Tahoma,sans-serif;font-weight:900;font-size:clamp(24px,2.6vw,30px);display:flex;align-items:center;gap:12px}
+.shelf-h h2::before{content:"";width:34px;height:34px;border-radius:11px;background:var(--sk,var(--hp-violet));box-shadow:0 8px 18px color-mix(in srgb,var(--sk,var(--hp-violet)) 35%,transparent)}
+.shelf-h span,.shelf-h b{color:var(--hp-mute)!important}
+#sec-courses{--sk:linear-gradient(135deg,var(--hp-pink),var(--hp-violet))}
+#sec-fields{--sk:var(--hp-teal)}
+#sec-glossary{--sk:var(--hp-amber)}
+
+/* course & field cards */
+.cat-grid{gap:18px}
+.cc{--k:var(--hp-pink);grid-template-columns:230px minmax(0,1fr);gap:0;border:1px solid var(--hp-line)!important;border-radius:28px!important;padding:12px;box-shadow:var(--hp-shadow)!important;
+  transition:transform .2s,box-shadow .2s!important}
+.cc-vhdl{--k:var(--hp-amber)}.cc-cmp{--k:var(--hp-violet)}.cc-hw{--k:var(--hp-teal)}
+.cc:hover{transform:translateY(-3px)!important;box-shadow:0 24px 50px color-mix(in srgb,var(--k) 20%,transparent)!important}
+.cc-cover{border-radius:20px;overflow:hidden;min-height:100%}
+.cc-cover::after{display:none}
+.cc-body{padding:10px 22px 10px 12px}
+.cc-tag{color:var(--k)!important;font-weight:700}
+.cc h2{color:var(--hp-ink)!important;font-family:Vazirmatn,Tahoma,sans-serif;font-weight:800;font-size:24px}
+.cc-desc{color:var(--hp-mute)}
+.cc-meta span{border:0!important;border-radius:10px!important;background:color-mix(in srgb,var(--k) 11%,transparent)!important;color:color-mix(in srgb,var(--k) 70%,var(--hp-ink))!important;padding:2px 12px!important}
+.cc-meta span.hot{background:color-mix(in srgb,var(--hp-pink) 12%,transparent)!important;color:var(--hp-pink)!important}
+.cc-prog .tr{height:8px!important;border-radius:9px!important;background:var(--hp-track)!important}
+.cc-prog i{border-radius:9px;background:var(--k)!important}
+.cc-prog small{color:var(--hp-mute)}
+.cc-btn{border-radius:14px!important;background:var(--k)!important;color:#fff!important;box-shadow:0 8px 20px color-mix(in srgb,var(--k) 32%,transparent)}
+.cc-vhdl .cc-btn:not(.ghost){color:#2a1a00!important}
+.cc-btn.ghost{background:transparent!important;color:var(--hp-ink)!important;box-shadow:inset 0 0 0 1px var(--hp-line)!important}
+.cc-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.cc-more{border-color:var(--hp-line)!important}
+.cc-more summary{color:var(--k)}
+.cc-rel a{border-radius:10px!important;border-color:var(--hp-line)!important}
+.cc-soon{border:1.5px dashed color-mix(in srgb,var(--hp-teal) 45%,transparent)!important;border-radius:24px!important;color:var(--hp-mute)}
+.cc-soon b{color:var(--hp-teal)}
+
+/* glossary */
+.gw-tools input{border-radius:14px!important;border:0!important;box-shadow:inset 0 0 0 1px var(--hp-line);color:var(--hp-ink)}
+.gw-tools .gw-fcb,.gw-more{border-radius:14px!important;background:var(--hp-card)!important;border:1px solid var(--hp-line)!important;color:var(--hp-ink)!important}
+.gw-cats button{border-radius:12px!important;border:0!important;background:var(--hp-card)!important;box-shadow:inset 0 0 0 1px var(--hp-line);color:var(--hp-ink)!important}
+.gw-cats button.on{background:linear-gradient(135deg,var(--hp-pink),var(--hp-violet))!important;color:#fff!important;box-shadow:0 8px 18px rgba(123,97,255,.3)}
+.gw-cats button.on i{color:#fff!important}
+.gw-card{border:1px solid var(--hp-line)!important;border-radius:22px!important;box-shadow:0 8px 24px rgba(60,50,140,.07);transition:transform .2s,box-shadow .2s}
+.gw-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(60,50,140,.14)}
+.gw-card header b{color:var(--hp-ink)}
+.gw-card footer a{border-radius:10px!important}
+
+/* footer */
+.colophon{border:1px solid var(--hp-line)!important;border-radius:24px;padding:22px 24px;box-shadow:var(--hp-shadow);color:var(--hp-mute)}
+.colophon b{color:var(--hp-ink)!important;font-family:Vazirmatn,Tahoma,sans-serif;display:flex;align-items:center;gap:8px}
+.colophon b::before{content:"";width:10px;height:10px;border-radius:4px;background:var(--hp-pink)}
+.colophon div:nth-child(2) b::before{background:var(--hp-violet)}
+.colophon div:nth-child(3) b::before{background:var(--hp-teal)}
+
+@media (max-width:900px){.ah-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.cc{grid-template-columns:1fr;padding:10px}.cc-cover{min-height:130px;height:130px}.cc-body{padding:12px 10px 6px}}
+@media (max-width:520px){.ah-t{padding:14px;border-radius:20px}.ah-t i{width:44px;height:44px;margin-bottom:8px;font-size:11.5px}.ah-t span{display:none}.ah-t b{font-size:15.5px}
+  .method ol{grid-template-columns:repeat(2,minmax(0,1fr))}.method li{grid-template-columns:1fr;font-size:13.5px}.method li::before{grid-row:auto;margin-bottom:4px}
+  .mast{top:6px;width:calc(100% - 16px)}}
+@media (prefers-reduced-motion:reduce){.ah-t,.cc,.gw-card{transition:none!important}}
+.gs input:focus{outline:none!important;border:0!important;box-shadow:0 0 0 2px var(--hp-violet)!important}
+.gs-res{border-radius:16px!important;border:1px solid var(--hp-line)!important;box-shadow:0 18px 40px rgba(60,50,140,.16)!important;overflow:hidden}
+
+/* ===== home: tiles only; glossary on its own page ===== */
+.data-shelf{display:none!important}
+#catalog[data-page="glossary"] .home-only{display:none!important}
+#catalog:not([data-page="glossary"]) #sec-glossary{display:none!important}
+#catalog[data-page="glossary"] .cat-in{padding-top:34px}
+.gw-back{display:inline-flex;align-items:center;gap:6px;width:max-content;margin-bottom:6px;padding:4px 14px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:700;color:var(--hp-violet);background:var(--hp-card);box-shadow:inset 0 0 0 1px var(--hp-line)}
+.gw-back:hover{background:color-mix(in srgb,var(--hp-violet) 12%,var(--hp-card))}
+.ahero{padding-bottom:24px}
+
+.hh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:clamp(34px,5vw,54px) 0 16px;text-align:start;font-weight:900;font-size:clamp(22px,2.4vw,28px);color:var(--hp-ink)}
+.hh::before{content:"";align-self:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--hp-pink),var(--hp-violet));box-shadow:0 8px 18px rgba(123,97,255,.3)}
+#sec-fields::before{background:linear-gradient(135deg,var(--hp-teal),var(--hp-amber));box-shadow:0 8px 18px rgba(22,180,151,.3)}
+.hh small{font-size:14px;font-weight:500;color:var(--hp-mute)}
+.ht-grid{display:grid;gap:18px;text-align:start}
+.ht-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ht-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ht{--k:var(--hp-violet);position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:28px;background:var(--hp-card);border:1px solid var(--hp-line);
+  box-shadow:var(--hp-shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ht::before{content:"";position:absolute;inset:-60px -60px auto auto;width:200px;height:200px;border-radius:50%;background:var(--k);opacity:.13;filter:blur(30px);pointer-events:none}
+.ht:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--k) 40%,transparent);box-shadow:0 24px 52px color-mix(in srgb,var(--k) 22%,transparent)}
+.t-avr{--k:var(--hp-pink)}.t-vhdl{--k:var(--hp-amber)}.t-cmp{--k:var(--hp-violet)}.t-hw{--k:var(--hp-teal)}.t-gl{--k:#3b82f6}
+.ht-top{display:flex;align-items:center;gap:12px}
+.ht-top i{flex:none;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font:800 13.5px var(--cf-mono,monospace);font-style:normal;color:#fff;direction:ltr;
+  background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 70%,#3b1d8f));box-shadow:0 10px 22px color-mix(in srgb,var(--k) 40%,transparent)}
+.ht-top p{margin:0;font-size:13px;font-weight:800;color:var(--k);line-height:1.5}
+.ht-top small{display:block;font-weight:500;color:var(--hp-mute)}
+.ht h3{margin:4px 0 0;font-size:21px;font-weight:900;line-height:1.45}
+.ht-link{color:var(--hp-ink);text-decoration:none}
+.ht-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.ht-d{margin:0;color:var(--hp-mute);font-size:14.5px;line-height:1.85;flex:1}
+.ht-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ht-chips span{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:10px;background:color-mix(in srgb,var(--k) 12%,transparent);color:color-mix(in srgb,var(--k) 72%,var(--hp-ink))}
+.ht-prog{display:grid;gap:4px}
+.ht-prog div{height:8px;border-radius:9px;background:var(--hp-track);overflow:hidden}
+.ht-prog u{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 60%,var(--hp-violet)));transition:width .5s}
+.ht-prog small{font-size:12.5px;color:var(--hp-mute)}
+.ht-go{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ht-btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:14px;text-decoration:none;font-weight:800;font-size:14.5px;color:#fff;background:var(--k);
+  box-shadow:0 8px 20px color-mix(in srgb,var(--k) 32%,transparent);transition:transform .15s,filter .15s}
+.t-vhdl .ht-btn:not(.ghost){color:#2a1a00}
+.ht-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.ht-btn.ghost{background:transparent;color:var(--hp-ink);box-shadow:inset 0 0 0 1px var(--hp-line)}
+.ht-grid.two .ht{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-content:start}
+.ht-grid.two .ht>*{grid-column:2}.ht-grid.two .ht-top{grid-column:1/-1}
+@media (max-width:980px){.ht-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-grid.two{grid-template-columns:1fr}}
+@media (max-width:620px){.ht-grid.three{grid-template-columns:1fr}.ht{padding:18px;border-radius:24px}.ht-grid.two .ht{display:flex}}
+.method ol{padding-top:40px}
+.ahero{padding-top:clamp(14px,2.5vw,26px)}
+.ahero .hh:first-of-type{margin-top:10px}
+
+/* ===== one palette for the whole site: pink · amber · violet · teal on soft pastel ===== */
+:root{--pp-bg:radial-gradient(900px 600px at 100% 0%,#ffe1ea,transparent 70%),radial-gradient(900px 700px at 0% 30%,#e4e0ff,transparent 70%),radial-gradient(800px 600px at 80% 90%,#d8f6ee,transparent 70%),#f8f7ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pp-bg:radial-gradient(900px 600px at 100% 0%,rgba(255,79,129,.14),transparent 70%),radial-gradient(900px 700px at 0% 30%,rgba(123,97,255,.18),transparent 70%),radial-gradient(800px 600px at 80% 90%,rgba(22,180,151,.10),transparent 70%),#12112a}}}
+:root[data-theme="dark"]{--pp-bg:radial-gradient(900px 600px at 100% 0%,rgba(255,79,129,.14),transparent 70%),radial-gradient(900px 700px at 0% 30%,rgba(123,97,255,.18),transparent 70%),radial-gradient(800px 600px at 80% 90%,rgba(22,180,151,.10),transparent 70%),#12112a}
+
+/* embedded systems */
+.c-emb{--bg:light-dark(#ffffff,#1c1a38);--page:light-dark(#f8f7ff,#12112a);--sf:light-dark(#f6f4ff,#211f42);--sf2:light-dark(#eeeafc,#2a2750);
+  --ink:light-dark(#1d1b3a,#ecebff);--mute:light-dark(#6b6890,#a9a6cc);--line:light-dark(#ebe8f7,#2e2b52);
+  --ac:light-dark(#ec3f73,#ff7aa2);--acs:light-dark(#ffe4ee,#3a1a2c);--warn:light-dark(#d92d4c,#ff8a9a);--warns:light-dark(#fff0f2,#3a1a24);
+  --c-in:light-dark(#7b61ff,#a495ff);--c-te:light-dark(#13a58a,#3fd6b8);--c-am:light-dark(#e08a00,#ffc05c);--c-vi:light-dark(#a855f7,#c99bff);
+  --n-rel:light-dark(#e6f8f3,#13302c);--n-arch:light-dark(#efecff,#221f48);--n-logic:light-dark(#f6edff,#2b1f48);--n-circ:light-dark(#fff3dc,#332811);
+  --cbg:light-dark(#1e1b4b,#0d0c22);--led:#ff4f81;
+  background:var(--pp-bg);background-attachment:fixed}
+.c-emb .top{background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(14px)}
+.c-emb .top::before{background:linear-gradient(90deg,#ff4f81,#f5a623,#7b61ff,#16b497)}
+.c-emb .side input{border-radius:14px}
+.c-emb .side a{border-radius:12px}
+.c-emb .chh,.c-emb .hero{border-radius:26px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px)}
+.c-emb .chh{background:linear-gradient(270deg,color-mix(in srgb,var(--g) 13%,transparent),color-mix(in srgb,var(--bg) 82%,transparent) 70%)}
+.c-emb .hero{background:linear-gradient(120deg,color-mix(in srgb,#ff4f81 12%,var(--bg)),color-mix(in srgb,var(--bg) 85%,transparent) 45%,color-mix(in srgb,#7b61ff 12%,var(--bg)))}
+.c-emb .card,.c-emb .ex,.c-emb .lab,.c-emb .tbl,.c-emb .pager a,.c-emb .quiz,.c-emb .kpx .k-box,.c-emb .kpx .k-bugs div,.c-emb .kpx .k-sh div,.c-emb .kpx .k-q,.c-emb .kpx details{border-radius:20px}
+.c-emb .n{border-radius:6px 16px 16px 6px}
+.c-emb .code,.c-emb .kpx pre.k-code{border-radius:16px}
+.c-emb .cta,.c-emb .done-btn,.c-emb .btn,.c-emb .kpx button,.c-emb details.ans>summary{border-radius:12px}
+.c-emb .chh .pn{border-radius:14px}
+
+/* VHDL */
+.c-vhdl{--bg:#f8f7ff;--surface:#ffffff;--ink:#1d1b3a;--muted:#6b6890;--line:#ebe8f7;--accent:#c27a00;--accent-soft:#fff1d6;--hi:#f5a623;--lo:#ff4f81;--code-bg:#fff8e8;--code-ink:#1d1b3a;--kw:#e23a6c;--ty:#7b61ff;--warn-bg:#fff3dc;--warn-line:#f5c66a;
+  background:var(--pp-bg)!important;background-attachment:fixed!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-vhdl{--bg:#12112a;--surface:#1c1a38;--ink:#ecebff;--muted:#a9a6cc;--line:#2e2b52;--accent:#ffc05c;--accent-soft:#33280f;--hi:#ffc05c;--lo:#ff7aa2;--code-bg:#0d0c22;--code-ink:#ecebff;--kw:#ff7aa2;--ty:#a495ff;--warn-bg:#332811;--warn-line:#6b5420}}
+:root[data-theme="dark"] .c-vhdl{--bg:#12112a;--surface:#1c1a38;--ink:#ecebff;--muted:#a9a6cc;--line:#2e2b52;--accent:#ffc05c;--accent-soft:#33280f;--hi:#ffc05c;--lo:#ff7aa2;--code-bg:#0d0c22;--code-ink:#ecebff;--kw:#ff7aa2;--ty:#a495ff;--warn-bg:#332811;--warn-line:#6b5420}
+
+/* compiler */
+.c-cmp{--bg:#f8f7ff;--surface:#ffffff;--surface2:#f3f1ff;--ink:#1d1b3a;--muted:#6b6890;--line:#ebe8f7;--accent:#7b61ff;--accent-soft:#efebff;--pink:#ec3f73;--pink-soft:#ffe4ee;--mark:#ffe38a;--note:#fff6d6;--note-line:#f5d77a;--code-bg:#1e1b4b;--code-ink:#eeeaff;
+  background:var(--pp-bg)!important;background-attachment:fixed!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-cmp{--bg:#12112a;--surface:#1c1a38;--surface2:#211f42;--ink:#ecebff;--muted:#a9a6cc;--line:#2e2b52;--accent:#a495ff;--accent-ink:#12112a;--accent-soft:#2a2552;--pink:#ff7aa2;--pink-soft:#3a1a2c;--code-bg:#0d0c22;--code-ink:#ecebff}}
+:root[data-theme="dark"] .c-cmp{--bg:#12112a;--surface:#1c1a38;--surface2:#211f42;--ink:#ecebff;--muted:#a9a6cc;--line:#2e2b52;--accent:#a495ff;--accent-ink:#12112a;--accent-soft:#2a2552;--pink:#ff7aa2;--pink-soft:#3a1a2c;--code-bg:#0d0c22;--code-ink:#ecebff}
+.c-vhdl .top,.c-cmp .top{background:color-mix(in srgb,var(--surface) 75%,transparent)!important;backdrop-filter:blur(14px)}
+.c-cmp .top{border-top-color:#7b61ff}.c-vhdl .top{border-top-color:#f5a623}
+.c-vhdl section.lesson{border-radius:26px!important;box-shadow:0 14px 38px rgba(60,50,140,.08);border-color:var(--line)!important}
+.c-vhdl .rail button{border-radius:14px!important}
+.c-vhdl .goal,.c-vhdl pre.code{border-radius:16px!important}
+.c-cmp .tool{border-radius:22px!important;box-shadow:0 10px 30px rgba(60,50,140,.07)}
+.c-cmp .phase{border-radius:14px!important}
+.c-cmp aside.margin{border-radius:6px 18px 18px 6px!important}
+.c-cmp pre,.c-cmp .code{border-radius:16px}
+
 /* ===== field: hardware ===== */
 :root .c-hw{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#e7ebee,#1d2125);--card:light-dark(#fff,#23282d);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4d5760,#9aa5ae);--line:light-dark(#b8c1c8,#343b42);--red:#e8251a;--redt:light-dark(#c41b11,#ff5a4f);--ok:light-dark(#18794e,#3ddc84);--warn:light-dark(#a15c00,#f0a020)}
 :root[data-theme=light] .c-hw{color-scheme:light}
@@ -1366,24 +1900,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="cat" id="catalog" hidden>
   <header class="mast"><div class="mast-in">
     <a class="seal" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width=".6"/><path d="M11 14c3-1.4 6-1.4 9 .6 3-2 6-2 9-.6v12c-3-1.4-6-1.4-9 .6-3-2-6-2-9-.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 14.6v12" stroke="currentColor" stroke-width="1.2"/><rect x="17.5" y="29.5" width="5" height="4" fill="#8c1d2f"/></svg><span><b>مرجع</b><small>منبع آموزشی مهندسی کامپیوتر</small></span></a>
-    <nav class="mnav"><a href="#sec-courses">درس‌ها</a><a href="#sec-fields">حوزه‌ها</a><a href="#sec-glossary">واژه‌نامه</a></nav>
+    <nav class="mnav"><a href="#sec-courses">درس‌ها</a><a href="#sec-fields">حوزه‌ها</a><a href="#glossary">واژه‌نامه</a></nav>
     <div class="gs" role="search"><input id="gs-q" type="search" autocomplete="off" placeholder="جستجو در درس‌ها و دانشنامه: LL(1)، سون‌سگمنت، رم…" aria-label="جستجو در کل مرجع"><div class="gs-res" id="gs-res"></div></div>
   </div></header>
-  <section class="ahero"><div class="wrapc">
-    <div>
-      <p class="eye"><b>ویرایش آذر ۱۴۰۵</b><span>·</span><span>ترم پاییز</span></p>
-      <h1>مرجع آموزشی مهندسی کامپیوتر</h1>
-      <p class="lede">درس‌های دانشگاهی با جزوه‌ی تعاملی، شبیه‌ساز و آزمونک، در کنار حوزه‌های تخصصی با مدخل‌های مرجع. برای فهمیدن، تمرین کردن و مرور پیش از امتحان.</p>
+  <section class="ahero home-only"><div class="wrapc">
+    <h2 class="hh" id="sec-courses">درس‌های دانشگاهی<small>ترم پاییز ۱۴۰۵ · پیشرفت در همین مرورگر ذخیره می‌شود</small></h2>
+    <div class="ht-grid three">
+      <article class="ht t-avr"><div class="ht-top"><i>AVR</i><p>درس دانشگاهی<small>CodeVision · ATmega32</small></p></div><h3><a class="ht-link" href="#avr">سیستم‌های نهفته و بی‌درنگ</a></h3><p class="ht-d">پورت، فیوزبیت، سون‌سگمنت، LCD، کی‌پد، وقفه، تایمر و ارتباط سریال؛ هر فصل با شبیه‌ساز و آزمونک.</p><div class="ht-chips"><span>۲۵ فصل</span><span>بانک مثال و تمرین</span></div><div class="ht-prog"><div><u data-bar="cat-avr-bar"></u></div><small data-txt="cat-avr-txt">شروع نشده</small></div><div class="ht-go" data-go="cat-avr-go"><a class="ht-btn" href="#avr">ورود به درس ←</a></div></article>
+      <article class="ht t-vhdl"><div class="ht-top"><i>VHDL</i><p>درس دانشگاهی<small>ModelSim</small></p></div><h3><a class="ht-link" href="#vhdl">طراحی سیستم دیجیتال با VHDL</a></h3><p class="ht-d">از entity و architecture تا std_logic، فلیپ‌فلاپ، process و پریتی؛ با شبیه‌ساز مدار و شکل موج زنده.</p><div class="ht-chips"><span>۱۱ درس</span><span>کارت مرور</span></div><div class="ht-prog"><div><u data-bar="cat-vhdl-bar"></u></div><small data-txt="cat-vhdl-txt">شروع نشده</small></div><div class="ht-go" data-go="cat-vhdl-go"><a class="ht-btn" href="#vhdl">ورود به درس ←</a></div></article>
+      <article class="ht t-cmp"><div class="ht-top"><i>LL(1)</i><p>درس دانشگاهی<small>نظریه‌ی زبان‌ها در حاشیه</small></p></div><h3><a class="ht-link" href="#cmp">طراحی کامپایلر</a></h3><p class="ht-d">فازهای کامپایلر، اسکنر، پارس پایین‌گرد، First و Follow و جدول LL(1)؛ با ردیاب پارس گام‌به‌گام.</p><div class="ht-chips"><span>۱۴ درس</span><span>آزمون نهایی</span></div><div class="ht-prog"><div><u data-bar="cat-cmp-bar"></u></div><small data-txt="cat-cmp-txt">شروع نشده</small></div><div class="ht-go" data-go="cat-cmp-go"><a class="ht-btn" href="#cmp">ورود به درس ←</a></div></article>
+    </div>
+    <h2 class="hh" id="sec-fields">حوزه‌ها و ابزارها<small>مستقل از ترم</small></h2>
+    <div class="ht-grid two">
+      <article class="ht t-hw"><div class="ht-top"><i>CPU</i><p>حوزه<small>دانشنامه‌ی تعاملی</small></p></div><h3><a class="ht-link" href="#hw">سخت‌افزار کامپیوتر</a></h3><p class="ht-d">از ترانزیستور تا رک هوش مصنوعی: کاربرد، نصب، مشخصات و برندهای هر قطعه، با آزمایشگاه مجازی و مسیر شغلی.</p><div class="ht-chips"><span>۷۴ مدخل</span><span>۱۰ شبیه‌ساز</span><span>به‌روز آذر ۱۴۰۵</span></div><div class="ht-go"><a class="ht-btn" href="#hw">ورود به دانشنامه ←</a><a class="ht-btn ghost" href="#hw-lab">آزمایشگاه مجازی</a></div></article>
+      <article class="ht t-gl"><div class="ht-top"><i>Aa</i><p>ابزار<small>انگلیسی · فارسی</small></p></div><h3><a class="ht-link" href="#glossary">واژه‌نامه‌ی فنی</a></h3><p class="ht-d">اصطلاح انگلیسی، معادل مصوب فرهنگستان و اصطلاح رایج کلاس کنار هم، با تعریف کوتاه و پیوند به درس مربوط.</p><div class="ht-chips"><span>۲۶۳ واژه</span><span>۹ دسته</span><span>کارت مرور</span></div><div class="ht-go"><a class="ht-btn" href="#glossary">باز کردن واژه‌نامه ←</a></div></article>
     </div>
   </div></section>
-  <section class="method" id="sec-method" aria-label="روش یادگیری"><ol>
+  <section class="method home-only" id="sec-method" aria-label="روش یادگیری"><ol>
     <li><b>بخوانید</b><span>جزوه‌ی هر جلسه یا مدخل دانشنامه، با حاشیه‌های نظری.</span></li>
     <li><b>امتحان کنید</b><span>هر مفهوم کلیدی شبیه‌سازی دارد که با آن بازی می‌کنید.</span></li>
     <li><b>بسنجید</b><span>آزمونک هر جلسه و آزمون پایانی، با توضیح پاسخ.</span></li>
     <li><b>مرور کنید</b><span>پیشرفت ذخیره می‌شود و جستجو هر مبحث را فوری پیدا می‌کند.</span></li>
   </ol></section>
   <div class="cat-in">
-    <section class="shelf" id="sec-courses">
+    <section class="shelf data-shelf" id="sec-courses-data" aria-hidden="true">
       <div class="shelf-h"><h2>درس‌های دانشگاهی</h2><span>ترم پاییز ۱۴۰۵</span><b>پیشرفت هر درس در همین مرورگر ذخیره می‌شود</b></div>
       <div class="cat-grid">
       <article class="cc cc-avr">
@@ -1392,7 +1932,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <p class="cc-tag">درس دانشگاهی · پاییز ۱۴۰۵ · ابزار: CodeVision</p>
           <h2>سیستم‌های نهفته و بی‌درنگ</h2>
           <p class="cc-desc">از پورت و فیوزبیت تا وقفه، تایمر، ارتباط سریال و صفحه‌کلید؛ هر فصل یک صفحه با شبیه‌ساز، مثال حل‌شده، آزمونک و حاشیه‌های معماری و مدار منطقی، به‌اضافه‌ی بانک مثال و تمرین.</p>
-          <div class="cc-meta"><span>۲۴ فصل</span><span class="hot">پایان‌ترم: کل مباحث</span><span>بانک مثال و تمرین</span></div>
+          <div class="cc-meta"><span>۲۵ فصل</span><span class="hot">پایان‌ترم: کل مباحث</span><span>بانک مثال و تمرین</span></div>
           <div class="cc-prog"><div class="tr"><i id="cat-avr-bar"></i></div><small id="cat-avr-txt"></small></div>
           <div class="cc-go" id="cat-avr-go"></div>
           <details class="cc-more"><summary>سرفصل‌ها</summary><ol class="cc-ls" id="cat-avr-ls"></ol></details>
@@ -1424,7 +1964,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </article>
       </div>
     </section>
-    <section class="shelf" id="sec-fields">
+    <section class="shelf data-shelf" id="sec-fields-data" aria-hidden="true">
       <div class="shelf-h"><h2>حوزه‌ها</h2><span>مرجع‌های موضوعی، مستقل از ترم</span></div>
       <div class="cat-grid">
         <article class="cc cc-hw">
@@ -1443,6 +1983,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </section>
     <section class="shelf" id="sec-glossary">
+      <a class="gw-back" href="#home">→ صفحه‌ی اصلی</a>
       <div class="shelf-h"><h2>واژه‌نامهٔ فنی</h2><span>انگلیسی، معادل مصوب فرهنگستان و اصطلاح رایج کلاس، کنار هم</span></div>
       <div class="gw-tools"><input id="gw-q" type="search" autocomplete="off" placeholder="جستجوی واژه: cache، بن‌بست، پارسر…" aria-label="جستجو در واژه‌نامه"><span id="gw-count"></span><button type="button" class="gw-fcb" id="gw-fcbtn">کارت مرور</button></div>
       <div class="gw-cats" id="gw-cats" role="group" aria-label="دسته‌ها"></div>
@@ -1452,7 +1993,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <button type="button" class="gw-more" id="gw-more" hidden></button>
       <p class="gw-note">ستون «مصوب فرهنگستان» فقط برای واژه‌هایی پر شده که معادل مصوبشان قطعی است؛ برای بقیه، سامانهٔ واژه‌یار فرهنگستان را ببینید: vajeyar.apll.ir</p>
     </section>
-    <footer class="colophon">
+    <footer class="colophon home-only">
       <div><b>درباره‌ی این مرجع</b><p>مجموعه‌ای شخصی و آموزشی بر پایه‌ی جزوه‌های کلاس و منابع فنی؛ ویرایش آذر ۱۴۰۵.</p></div>
       <div><b>پیشرفت شما</b><p>نتیجه‌ی آزمونک‌ها و درس‌های تمام‌شده فقط در همین مرورگر ذخیره می‌شود.</p></div>
       <div><b>دقت مطالب</b><p>اعداد شبیه‌سازها تقریبی‌اند؛ منابع بخش‌های به‌روز در پایان دانشنامه آمده است.</p></div>
@@ -1483,10 +2024,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <svg viewBox="0 0 220 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="62" y="22" width="96" height="176" rx="8"/><path d="M98 22a12 12 0 0 0 24 0"/><circle cx="78" cy="40" r="4"/><g stroke-linecap="round"><path d="M40 44h22M40 64h22M40 84h22M40 104h22M40 124h22M40 144h22M40 164h22M40 184h22M158 44h22M158 64h22M158 84h22M158 104h22M158 124h22M158 144h22M158 164h22M158 184h22"/></g><text x="110" y="118" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="currentColor" stroke="none" transform="rotate(-90 110 112)">ATmega32</text></svg>
  </div>
  <div id="avr-home-groups"></div>
- <div class="legend"><span><i></i>حاشیه: نکته‌ی مرتبط، معماری، مدار منطقی و مدار الکتریکی</span><span><i class="w"></i>اصلاح اشتباه جزوه</span><span><i class="a"></i>مطلب تکمیلی یا از جزوه‌ی PDF</span></div>
+ <div class="legend"><span><i class="rel"></i>نکته‌ی مرتبط</span><span><i class="arch"></i>معماری کامپیوتر</span><span><i class="logic"></i>مدار منطقی</span><span><i class="circ"></i>مدار الکتریکی</span><span><i class="w"></i>اصلاح اشتباه جزوه</span><span><i class="a"></i>مطلب تکمیلی</span><span><i class="p"></i>از جزوه‌ی PDF</span></div>
 </section>
 
-<section class="view ch" id="avr-intro" data-no="1">
+<section class="view ch" data-g="1" id="avr-intro" data-no="1">
 <div class="chh"><span class="pn">1</span><div><h2>انواع سیستم‌های کامپیوتری</h2><p>جزوه ۱، صفحه ۱ · تاریخ جلسه ۱۴۰۵/۰۷/۱۱</p></div><button class="done-btn" type="button">خواندم</button></div>
 
 <div class="row"><div class="m">
@@ -1535,7 +2076,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="quiz" data-q="intro"></div>
 </section>
 
-<section class="view ch" id="avr-mcu" data-no="2">
+<section class="view ch" data-g="1" id="avr-mcu" data-no="2">
 <div class="chh"><span class="pn">2</span><div><h2>میکروکنترلر و میکروپروسسور</h2><p>جزوه ۱، صفحه ۲ · ۱۴۰۵/۰۷/۱۸</p></div><button class="done-btn" type="button">خواندم</button></div>
 
 <div class="row"><div class="m">
@@ -1581,7 +2122,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="quiz" data-q="mcu"></div>
 </section>
 
-<section class="view ch" id="avr-avr" data-no="3">
+<section class="view ch" data-g="1" id="avr-avr" data-no="3">
 <div class="chh"><span class="pn">3</span><div><h2>سخت‌افزار AVR و معماری RISC و CISC</h2><p>جزوه ۱، صفحه ۳</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>در این بخش با سخت‌افزار میکروکنترلرهای شرکت <b>ATMEL</b> آشنا می‌شویم. وقتی با یک میکروکنترلر جدید روبه‌رو می‌شویم، اول باید ظرفیت‌ها و محدودیت‌هایش را بشناسیم (از روی برگه‌ی اطلاعات یا Datasheet).</p>
@@ -1668,7 +2209,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="quiz" data-q="avr"></div>
 </section>
 
-<section class="view ch" id="avr-ports" data-no="4">
+<section class="view ch" data-g="1" id="avr-ports" data-no="4">
 <div class="chh"><span class="pn">4</span><div><h2>پورت‌ها: DDR، PORT و PIN</h2><p>جزوه ۱، صفحه ۴ و ۵ · نرم‌افزارها: CodeVisionAVR برای کد و Proteus برای شبیه‌سازی مدار</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>میکروکنترلر برای ارتباط با محیط اطرافش باید از آن <b>داده بگیرد</b> و به آن <b>فرمان کنترلی، نظارتی یا نمایشی بفرستد</b>. ابزار این ارتباط <b>پورت</b> است: یا از پورت می‌خوانیم یا در پورت می‌نویسیم.</p>
@@ -1763,7 +2304,7 @@ PORTC5=1;</pre></div></details>
 <div class="quiz" data-q="ports"></div>
 </section>
 
-<section class="view ch" id="avr-fuses" data-no="5">
+<section class="view ch" data-g="1" id="avr-fuses" data-no="5">
 <div class="chh"><span class="pn">5</span><div><h2>فیوزبیت‌ها</h2><p>جزوه ۱، صفحه ۵ تا ۷ · ۱۴۰۵/۰۷/۲۰</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>فیوزبیت‌ها مثل <b>تنظیمات BIOS</b> کامپیوتر هستند، برای میکروکنترلر: قبل از اجرای برنامه تعیین می‌کنند تراشه چطور کار کند (منبع کلاک، فعال بودن JTAG، اندازه‌ی بوت…). در خود برنامه نوشته نمی‌شوند؛ موقع پروگرام کردن تراشه با پروگرامر تنظیم می‌شوند.</p>
@@ -1821,7 +2362,7 @@ PORTC5=1;</pre></div></details>
 <div class="quiz" data-q="fuses"></div>
 </section>
 
-<section class="view ch" id="avr-memory" data-no="6">
+<section class="view ch" data-g="1" id="avr-memory" data-no="6">
 <div class="chh"><span class="pn">6</span><div><h2>حافظه‌ها</h2><p>جزوه ۱، صفحه ۶</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <h3>RAM ‏(Random Access Memory)</h3>
@@ -1873,7 +2414,7 @@ void main(void)
 <div class="quiz" data-q="memory"></div>
 </section>
 
-<section class="view ch" id="avr-seg" data-no="7">
+<section class="view ch" data-g="1" id="avr-seg" data-no="7">
 <div class="chh"><span class="pn">7</span><div><h2>سون‌سگمنت (7-Segment)</h2><p>جزوه ۱، صفحه ۷ و ۸</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>سون‌سگمنت یک نمایشگر تک‌رقمی است که از <b>۷ LED</b> تشکیل شده (استانداردش ۷ تاست؛ معمولاً یک LED هشتم هم برای نقطه‌ی اعشار یا DP دارد). هر LED یک <b>دیود نوری</b> است: وقتی ولتاژ آند از کاتد بیشتر باشد (حدود ۲ ولت بیشتر)، روشن می‌شود.</p>
@@ -1918,7 +2459,7 @@ void main(void)
 <div class="quiz" data-q="seg"></div>
 </section>
 
-<section class="view ch" id="avr-keys" data-no="8">
+<section class="view ch" data-g="1" id="avr-keys" data-no="8">
 <div class="chh"><span class="pn">8</span><div><h2>کلید، LED و شمارنده‌ی سون‌سگمنت</h2><p>جزوه ۱، صفحه ۸ تا ۱۱ · ۱۴۰۵/۰۷/۲۵</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <div class="ex" data-t="سون‌سگمنت و کلید" id="avr-ex-updown">
@@ -2165,7 +2706,7 @@ PORTC=d[i];
 <div class="quiz" data-q="keys"></div>
 </section>
 
-<section class="view ch" id="avr-mux" data-no="9">
+<section class="view ch" data-g="1" id="avr-mux" data-no="9">
 <div class="chh"><span class="pn">9</span><div><h2>مالتی‌پلکس نمایشگرها</h2><p>جزوه ۱، صفحه ۹</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>اگر بیش از یک نمایشگر به میکرو وصل باشد، با روش معمولی هر کدام یک پورت کامل می‌خواهد؛ این محدودیت بزرگی است (ATmega32 فقط ۴ پورت دارد). راه‌حل: <b>چند نمایشگر را به یک پورت وصل کنیم</b>؛ مثلاً چهار نمایشگر روی پورت A.</p>
@@ -2274,7 +2815,7 @@ void main(void)
 <div class="quiz" data-q="mux"></div>
 </section>
 
-<section class="view ch" id="avr-lcd" data-no="10">
+<section class="view ch" data-g="1" id="avr-lcd" data-no="10">
 <div class="chh"><span class="pn">10</span><div><h2>نمایشگرها، LCD کاراکتری، کد اسکی و itoa</h2><p>جزوه ۱، صفحه ۱۲ و ۱۳ · ۱۴۰۵/۰۸/۰۲</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>سون‌سگمنت یک محدودیت جدی دارد: فقط ارقام و چند نماد ساده‌ای را نشان می‌دهد که با همان ۷ LED ساخته می‌شوند. اگر بخواهیم رشته‌های طولانی‌تر و حروف مختلف نمایش دهیم، از <b>نمایشگر LCD</b> استفاده می‌کنیم.</p>
@@ -2476,7 +3017,7 @@ lcd_puts(s);</pre></div>
 <div class="quiz" data-q="lcd"></div>
 </section>
 
-<section class="view ch" id="avr-lcdex" data-no="11">
+<section class="view ch" data-g="1" id="avr-lcdex" data-no="11">
 <div class="chh"><span class="pn">11</span><div><h2>مثال‌های LCD</h2><p>جزوه ۱، صفحه ۱۳ تا ۱۵ · آخر مباحث میان‌ترم</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <div class="ex" data-t="LCD" id="avr-ex-name">
@@ -2645,7 +3186,7 @@ Lcd_Puts(s);}}}</pre></div></details>
 <div class="quiz" data-q="lcdex"></div>
 </section>
 
-<section class="view ch" id="avr-sleep" data-no="12">
+<section class="view ch" data-g="2" id="avr-sleep" data-no="12">
 <div class="chh"><span class="pn">12</span><div><h2>مودهای خواب (Sleep)</h2><p>جزوه ۱، صفحه ۱۵ تا ۱۷ و جزوه ۲، صفحه ۱ و ۲ · ۱۴۰۵/۰۸/۰۴</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>در AVR برای <b>صرفه‌جویی در انرژی</b> چند مود خواب وجود دارد که هر کدام در شرایط خاصی مناسب‌اند. در هر مود بخشی از تراشه خاموش می‌شود و بقیه کار می‌کنند تا بتوانند در زمان لازم میکرو را بیدار کنند.</p>
@@ -2679,7 +3220,7 @@ sleep_disable();</pre></div>
 <div class="quiz" data-q="sleep"></div>
 </section>
 
-<section class="view ch" id="avr-reset" data-no="13">
+<section class="view ch" data-g="2" id="avr-reset" data-no="13">
 <div class="chh"><span class="pn">13</span><div><h2>وقفه و ریست</h2><p>جزوه ۱، صفحه ۱۶ تا ۱۹ و جزوه ۲، صفحه ۱ تا ۴</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <h3>وقفه (Interrupt)</h3>
@@ -2841,7 +3382,7 @@ while (1)
 <div class="quiz" data-q="reset"></div>
 </section>
 
-<section class="view ch" id="avr-comm" data-no="14">
+<section class="view ch" data-g="2" id="avr-comm" data-no="14">
 <div class="chh"><span class="pn">14</span><div><h2>ارتباط میکرو با دنیای خارج: UART، SPI، JTAG</h2><p>جزوه ۲، صفحه ۴ و ۵ · جلسه‌های ۵، ۶ و ۹ غایب بودی؛ جاهای خالی تکمیل شده</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>میکروکنترلرها، و به‌طور خاص AVR، برای اینکه بتوانند با دیگر میکروکنترلرها و قطعات در ارتباط باشند باید از روش‌های ارتباط‌دهی استفاده کنند. دو نوع کلی:</p>
@@ -2924,7 +3465,7 @@ void main(void)
 <div class="quiz" data-q="comm"></div>
 </section>
 
-<section class="view ch" id="avr-power" data-no="15">
+<section class="view ch" data-g="2" id="avr-power" data-no="15">
 <div class="chh"><span class="pn">15</span><div><h2>تغذیه‌ی میکروکنترلر AVR</h2><p>جزوه ۲، صفحه ۶</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>خود AVR فقط با ولتاژ <b>DC</b> (جریان مستقیم) و به‌طور پیش‌فرض <b>۵ ولت</b> کار می‌کند. منبع ورودی بُرد می‌تواند DC (مثلاً آداپتور ۹ ولت) یا AC (برق شهر ۲۲۰ ولت) باشد؛ اگر AC باشد باید اول به DC تبدیل شود.</p>
@@ -2963,7 +3504,7 @@ void main(void)
 <div class="quiz" data-q="power"></div>
 </section>
 
-<section class="view ch" id="avr-embedded" data-no="16">
+<section class="view ch" data-g="2" id="avr-embedded" data-no="16">
 <div class="chh"><span class="pn">16</span><div><h2>سیستم نهفته چیست؟</h2><p>جزوه ۲، صفحه ۷ تا ۱۰</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p><b>سیستم نهفته</b> سیستمی است که یک یا چند پردازنده (میکرو) دارد و <b>کنترل یک وظیفه‌ی مشخص</b> دستگاه را بر عهده دارد. مثل ماشین لباسشویی هوشمند، کنترل موتور خودرو، دستگاه خودپرداز (ATM)، تجهیزات پزشکی، تلفن همراه، ربات هوشمند و…</p>
@@ -3043,7 +3584,7 @@ void main(void)
 <div class="quiz" data-q="embedded"></div>
 </section>
 
-<section class="view ch" id="avr-apps" data-no="17">
+<section class="view ch" data-g="2" id="avr-apps" data-no="17">
 <div class="chh"><span class="pn">17</span><div><h2>کاربردها: شبکه‌ی حسگر بی‌سیم و اینترنت اشیا</h2><p>جزوه ۲، صفحه ۱۰ تا ۱۴</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>تقریباً همه‌ی سیستم‌های هوشمند از سیستم نهفته و بی‌درنگ استفاده می‌کنند. دو کاربرد مهم:</p>
@@ -3119,7 +3660,7 @@ void main(void)
 <div class="quiz" data-q="apps"></div>
 </section>
 
-<section class="view ch" id="avr-io" data-no="18">
+<section class="view ch" data-g="2" id="avr-io" data-no="18">
 <div class="chh"><span class="pn">18</span><div><h2>سرکشی (Polling)، وقفه و DMA</h2><p>جزوه ۲، صفحه ۱۴ و ۱۵</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>سرعت CPU، هم در کامپیوتر و هم در میکروکنترلر، خیلی بیشتر از دستگاه‌های جانبی است. برای هماهنگ کردن پردازنده با دستگاه جانبی باید هماهنگی بر اساس شرایط دستگاه جانبی انجام شود؛ طوری که نه CPU دچار اتلاف منابع یا زمان شود و نه دستگاه جانبی نتواند درخواستش را انجام دهد. سه روش کلی برای ارتباط با ورودی/خروجی:</p>
@@ -3154,7 +3695,7 @@ void main(void)
 <div class="quiz" data-q="io"></div>
 </section>
 
-<section class="view ch" id="avr-timer" data-no="19">
+<section class="view ch" data-g="2" id="avr-timer" data-no="19">
 <div class="chh"><span class="pn">19</span><div><h2>تایمر و کانتر: مفاهیم و مودها</h2><p>جزوه ۲، صفحه ۱۵ تا ۱۸ · جلسه‌ی ۱۴۰۵/۰۸/۲۳ غایب بودی؛ تکمیل شده</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p><b>تایمر</b> یک واحد سخت‌افزاری است که با شمردن پالس‌های ساعت، زمان را اندازه می‌گیرد. برخلاف تأخیر نرم‌افزاری (<code>delay_ms</code>) که پردازنده را درگیر انتظار می‌کند، تایمر <b>مستقل از اجرای دستورهای برنامه</b> می‌شمارد و CPU آزاد است.</p>
@@ -3310,7 +3851,7 @@ void main(void)
 <div class="quiz" data-q="timer"></div>
 </section>
 
-<section class="view ch" id="avr-timerreg" data-no="20">
+<section class="view ch" data-g="2" id="avr-timerreg" data-no="20">
 <div class="chh"><span class="pn">20</span><div><h2>ثبات‌ها، محاسبات و مثال‌های تایمر</h2><p>جزوه ۲، صفحه ۱۸ تا ۲۶</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>هر وقت بخواهیم از مودهای تایمر برای کنترل یا مدیریت استفاده کنیم، باید اول ثبات‌های <b>TCNT</b>، <b>OCR</b> و مود تایمر (در <b>TCCR</b>) را مشخص کنیم.</p>
@@ -3996,7 +4537,7 @@ void main(void)
 <div class="quiz" data-q="timerreg"></div>
 </section>
 
-<section class="view ch" id="avr-keypad" data-no="21">
+<section class="view ch" data-g="2" id="avr-keypad" data-no="21">
 <div class="chh"><span class="pn">21</span><div><h2>اتصال صفحه‌کلید به AVR</h2><p>جزوه ۲، صفحه ۲۷</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="row"><div class="m">
 <p>صفحه‌کلید برای اتصال به میکرو از روش <b>پیمایش (جاروب) سطری یا ستونی</b> استفاده می‌کند: کلیدها در یک ماتریس سطر و ستون چیده شده‌اند و هر کلید یک سطر را به یک ستون وصل می‌کند. پایه‌های متصل به <b>سطرها خروجی</b> و پایه‌های متصل به <b>ستون‌ها ورودی</b> (با پول‌آپ) هستند. سطرها <b>یکی‌یکی صفر</b> می‌شوند (بقیه ۱)؛ اگر در این لحظه یکی از ستون‌ها صفر خوانده شود، کلید محل تقاطع همان سطر و ستون فشرده شده است.</p>
@@ -4127,8 +4668,249 @@ void main(void)
 </section>
 
 
-<section class="view ch" id="avr-extra" data-no="22">
-<div class="chh"><span class="pn">22</span><div><h2>مباحث خارج از درس</h2><p>از جزوه‌ی PDF ریزپردازنده: چیزهایی که سر کلاس گفته نشد ولی برای پروژه و درس‌های بعدی لازم می‌شود</p></div><button class="done-btn" type="button">خواندم</button></div>
+<section class="view ch" data-g="2" id="avr-kpl" data-no="22">
+<div class="chh"><span class="pn">22</span><div><h2>کی‌پد، LCD و تایمر؛ از سیم‌کشی تا وقفه</h2><p>پنج جزوه‌ی کلاس: اتصال صفحه‌کلید، مثال رمز، نسخه‌ی ATmega32، مثال شمارنده و مثال تایمر</p></div><button class="done-btn" type="button">خواندم</button></div>
+<div class="kpx">
+<div class="k-hero"><div class="k-w k-hg">
+ <div>
+  <p>هر پنج جزوه در یک مسیر: اول می‌فهمی کی‌پد چطور اسکن می‌شود، بعد رمز چهاررقمی می‌سازی، بعد تایمر صفر و وقفه را باز می‌کنی. هر برنامه یک شبیه‌ساز زنده دارد و خطی از کد که الان اجرا می‌شود زرد می‌شود.</p>
+  <ul class="k-road"><li>پورت و پول‌آپ</li><li>اسکن کی‌پد</li><li>LCD</li><li>برنامه‌ی پایه</li><li>رمز عبور</li><li>نسخه‌ی ATmega32</li><li>تایمر صفر</li><li>وقفه</li><li>شمارنده‌ی ثانیه</li><li>چه می‌کند؟</li><li>آزمون</li></ul>
+  <p style="font-size:15px">همین مدار کنار را امتحان کن: روی کلیدهای کی‌پد بزن. <b>*</b> صفحه را پاک می‌کند.</p>
+ </div>
+ <div id="avr-k-hero"></div>
+</div></div>
+
+<nav class="k-chips" aria-label="بخش‌های این فصل">
+<a href="#avr-k-ports">۱ پورت</a><a href="#avr-k-scan">۲ اسکن</a><a href="#avr-k-lcd">۳ LCD</a><a href="#avr-k-basic">۴ برنامه‌ی پایه</a><a href="#avr-k-pass">۵ رمز</a><a href="#avr-k-m32">۶ ATmega32</a><a href="#avr-k-timer">۷ تایمر</a><a href="#avr-k-isr">۸ وقفه</a><a href="#avr-k-counter">۹ شمارنده</a><a href="#avr-k-what">۱۰ چه می‌کند؟</a><a href="#avr-k-quiz">آزمون</a><a href="#avr-k-sheet">خلاصه</a>
+</nav>
+
+
+<section id="avr-k-ports"><div class="k-w">
+<span class="k-n">بخش ۱</span><h2>هر پایه سه رجیستر دارد؛ پول‌آپ همان چیزی است که کلید را خوانا می‌کند</h2>
+<div class="k-g2">
+<div>
+<p><code>DDRx</code> جهت را تعیین می‌کند: <b>۱ یعنی خروجی</b>، ۰ یعنی ورودی. <code>PORTx</code> اگر پایه خروجی باشد ولتاژ آن را می‌سازد (۱=۵ ولت، ۰=صفر ولت)، و اگر ورودی باشد <b>مقاومت بالاکش داخلی (Pull-up)</b> را روشن یا خاموش می‌کند. <code>PINx</code> فقط خواندنی است: ولتاژ واقعی روی پایه.</p>
+<div class="k-note"><b>پول‌آپ به زبان ساده:</b> یک پایه‌ی ورودی که به هیچ‌جا وصل نیست «معلق» است و مثل یک آنتن نویز می‌گیرد؛ گاهی ۰ می‌خوانی گاهی ۱. مقاومت بالاکش مثل یک فنر ضعیف پایه را آرام به سمت ۵ ولت می‌کشد، پس در حالت عادی <b>۱</b> می‌خوانی. وقتی کلید زده شود، پایه مستقیم به زمین وصل می‌شود و زمین برنده است: <b>۰</b> می‌خوانی. به همین دلیل در همه‌ی این جزوه‌ها «کلید زده شده» یعنی <code>!PINA.x</code> یا <code>PINA.x==0</code> (فعال‌صفر).</div>
+<div class="k-tg"><button id="avr-k-bDdr">DDR = 0</button><button id="avr-k-bPort">PORT = 0</button><button id="avr-k-bSw">کلید: باز</button></div>
+<table class="k-st" id="avr-k-pinTbl"><tr><th>DDR</th><th>PORT</th><th>وضعیت پایه</th></tr>
+<tr data-k="00"><td>0</td><td>0</td><td>ورودی معلق (Hi-Z)</td></tr><tr data-k="01"><td>0</td><td>1</td><td>ورودی با پول‌آپ داخلی</td></tr><tr data-k="10"><td>1</td><td>0</td><td>خروجی صفر</td></tr><tr data-k="11"><td>1</td><td>1</td><td>خروجی یک</td></tr></table>
+</div>
+<div class="k-box" id="avr-k-pin"><svg viewBox="0 0 520 330" id="avr-k-pinSvg"></svg><div id="avr-k-pinOut" class="k-big"></div><div id="avr-k-pinMsg" style="color:var(--mut)"></div></div>
+</div>
+<div class="k-note">در جزوه‌ها می‌بینی: <code>DDRA=0x78</code> یعنی <code dir="ltr">0111 1000</code> ← پایه‌های A3 تا A6 خروجی (سطرها) و A0 تا A2 ورودی (ستون‌ها). <code>PORTA=0x07</code> یعنی <code dir="ltr">0000 0111</code> ← پول‌آپ داخلی سه ستون روشن.</div>
+</div></section>
+
+
+<section id="avr-k-scan" class="k-c"><div class="k-w">
+<span class="k-n">بخش ۲ · جزوه‌ی اتصال صفحه‌کلید</span><h2>کی‌پد ماتریسی: ۱۲ کلید با ۷ سیم، به لطف اسکن</h2>
+<div class="k-g2">
+<div>
+<p>کی‌پد ۳×۴ دوازده کلید دارد ولی فقط ۷ پایه (۴×۴ هم با ۸ پایه). هر کلید در تقاطع یک سطر و یک ستون است؛ با فشردنش آن سطر و ستون به هم وصل می‌شوند.</p>
+<p><b>روش اسکن در جزوه:</b> سطرها (A3 تا A6) خروجی‌اند و ستون‌ها (A0 تا A2) ورودی با پول‌آپ. برنامه هر بار <b>فقط یک سطر را صفر</b> می‌کند و بقیه را یک، بعد ستون‌ها را می‌خواند. اگر ستونی صفر شد، یعنی کلیدِ تقاطع همان سطر و ستون زده شده.</p>
+<ol style="padding-inline-start:20px;margin:0"><li>سطر ۱ صفر، ستون‌ها را بخوان</li><li>اگر چیزی نبود، سطر ۲ صفر…</li><li>تا سطر ۴؛ اگر هیچ ستونی صفر نشد ← <code>return 12</code> یعنی «کلیدی زده نشده».</li></ol>
+<div class="k-note">مثال جزوه: اگر سطر دوم فعال باشد و ستون سوم صفر شود، کلید <b>۶</b> زده شده.</div>
+<p style="margin-bottom:4px"><b>امتحان کن:</b> یک کلید را در شکل انتخاب کن (نگه داشته می‌ماند)، بعد اسکن را پخش کن یا قدم‌به‌قدم جلو برو.</p>
+<div class="k-tg"><button id="avr-k-scPlay">▶ پخش اسکن</button><button id="avr-k-scStep">قدم بعد</button><button id="avr-k-scPull" class="k-on">پول‌آپ: روشن</button></div>
+<div class="k-pins" id="avr-k-scPins"></div>
+<div id="avr-k-scanRes"></div>
+</div>
+<div>
+<div class="k-box" style="padding:10px"><svg id="avr-k-scanSvg" viewBox="0 0 440 330"></svg></div>
+<div class="k-cw" style="margin-top:12px"><pre class="k-code" id="avr-k-scCode"></pre></div>
+</div>
+</div>
+<div class="k-note k-warn"><b>لرزش کلید (Key Bounce):</b> تیغه‌ی فلزی کلید هنگام فشردن چند میلی‌ثانیه می‌لرزد و چند بار وصل و قطع می‌شود. اگر برنامه فوراً دوباره بخواند، یک فشار را چند فشار می‌بیند. برای همین بعد از تشخیص کلید یک تأخیر کوتاه می‌گذارند (در جزوه <code>delay_ms(350)</code>). شکل این لرزش را در بخش ۱۰ زنده می‌بینی.</div>
+</div></section>
+
+
+<section id="avr-k-lcd"><div class="k-w">
+<span class="k-n">بخش ۳</span><h2>LCD کاراکتری ۱۶×۲ روی پورت C در حالت ۴ بیتی</h2>
+<div class="k-g2">
+<div>
+<p>LCD دو سطر دارد و هر سطر ۱۶ خانه. ستون‌ها از <b>۰ تا ۱۵</b> و سطرها <b>۰ و ۱</b> شماره دارند. کتابخانه‌ی <code>alcd.h</code> کدویژن همه‌ی کارهای سخت را می‌کند؛ پورت LCD را در تنظیمات پروژه (CodeWizard ← Alphanumeric LCD) روی پورت C می‌گذاری.</p>
+<div class="k-lcd" id="avr-k-lcdP"></div>
+<div class="k-lp"><input id="avr-k-lx" type="number" min="0" max="15" value="0" aria-label="x"><input id="avr-k-ly" type="number" min="0" max="1" value="0" aria-label="y"><button id="avr-k-lGo">lcd_gotoxy(x,y)</button></div>
+<div class="k-lp"><input id="avr-k-lt" value="Counter: " aria-label="text"><button id="avr-k-lPut">lcd_putsf("…")</button><button id="avr-k-lChar">lcd_putchar('*')</button><button id="avr-k-lClr">lcd_clear()</button></div>
+<div id="avr-k-lcdLog"></div>
+</div>
+<div>
+<table class="k-pt"><tr><th>تابع</th><th>کار</th></tr>
+<tr><td><code>lcd_init(16)</code></td><td>راه‌اندازی LCD با ۱۶ ستون؛ یک بار اول برنامه</td></tr>
+<tr><td><code>lcd_clear()</code></td><td>پاک کردن همه چیز و رفتن مکان‌نما به (۰،۰)</td></tr>
+<tr><td><code>lcd_gotoxy(x,y)</code></td><td>بردن مکان‌نما به ستون x و سطر y</td></tr>
+<tr><td><code>lcd_putsf("…")</code></td><td>چاپ رشته‌ی ثابت که در حافظه‌ی Flash است</td></tr>
+<tr><td><code>lcd_puts(s)</code></td><td>چاپ رشته‌ای که در RAM است</td></tr>
+<tr><td><code>lcd_putchar('*')</code></td><td>چاپ یک کاراکتر</td></tr>
+<tr><td><code>lcd_printf("%u",n)</code></td><td>چاپ عدد با قالب (مثل printf)</td></tr></table>
+<h3 style="margin-top:20px">اتصال پیش‌فرض کدویژن به پورت C</h3>
+<table class="k-pt" dir="ltr"><tr><th>LCD</th><td>RS</td><td>RD (R/W)</td><td>EN</td><td>D4</td><td>D5</td><td>D6</td><td>D7</td></tr><tr><th>AVR</th><td>PC0</td><td>PC1</td><td>PC2</td><td>PC4</td><td>PC5</td><td>PC6</td><td>PC7</td></tr></table>
+<p style="font-size:15px">در حالت ۴ بیتی فقط D4 تا D7 داده می‌برند. جزوه یادآوری می‌کند که پایه‌های تغذیه (VSS، VDD)، کنتراست (V0 با یک پتانسیومتر) و بک‌لایت (A، K) هم باید درست وصل شوند؛ اگر کنتراست غلط باشد، LCD سالم است ولی چیزی نمی‌بینی.</p>
+</div></div>
+</div></section>
+
+
+<section id="avr-k-basic" class="k-c"><div class="k-w">
+<span class="k-n">بخش ۴ · جزوه‌ی اتصال کی‌پد به ATmega16</span><h2>برنامه‌ی پایه: هر کلید روی LCD نوشته می‌شود، ستاره پاک می‌کند</h2>
+<p>پورت A برای کی‌پد و پورت C برای LCD. حلقه‌ی <code>do…while(key==12)</code> آن‌قدر کی‌پد را می‌خواند تا کلیدی زده شود، بعد آن را چاپ می‌کند و ۳۵۰ میلی‌ثانیه صبر می‌کند. کلید را <b>نگه دار</b> تا ببینی هر ۳۵۰ میلی‌ثانیه یک بار تکرار می‌شود.</p>
+<div class="k-sim">
+<div><div class="k-lcd" id="avr-k-bLcd" style="max-width:330px"></div><div style="height:14px"></div><div class="k-kp" id="avr-k-bKp"></div><div class="k-stat" id="avr-k-bStat"></div></div>
+<div class="k-cw"><pre class="k-code" id="avr-k-bCode"></pre></div>
+</div>
+<div class="k-bugs">
+<div><b>۱. چرا * پاک می‌کند؟</b>در سطر چهارم، ستون چپ روی PA2 است؛ کد برای <code>!PINA.2</code> مقدار ۱۰ برمی‌گرداند و تابع <code>lcd</code> برای ۱۰، <code>lcd_clear()</code> را صدا می‌زند.</div>
+<div><b>۲. کلید # کار نمی‌کند</b>در سطر چهارم <code>PINA.0</code> (ستون راست) اصلاً خوانده نمی‌شود، پس # همیشه ۱۲ می‌دهد.</div>
+<div><b>۳. پول‌آپ فراموش شده</b>این برنامه <code>PORTA=0x07</code> ندارد. بدون آن، ستون‌ها معلق‌اند؛ یا باید مقاومت بیرونی گذاشت یا این خط را اضافه کرد (در جزوه‌ی رمز اضافه شده).</div>
+<div><b>۴. غلط تایپی</b><code>Lcd_init(16)</code> با L بزرگ کامپایل نمی‌شود؛ C به بزرگی و کوچکی حروف حساس است. درستش <code>lcd_init(16)</code> است.</div>
+</div>
+</div></section>
+
+
+<section id="avr-k-pass"><div class="k-w">
+<span class="k-n">بخش ۵ · مثال رمز چهاررقمی</span><h2>رمز ۴ رقمی: آرایه‌ی entered با password مقایسه می‌شود</h2>
+<p>همان تابع <code>key_pad</code> (این بار با <code>PORTA=0x07</code> برای پول‌آپ). برنامه چهار بار منتظر کلید می‌ماند، هر رقم را در <code>entered[i]</code> می‌گذارد و به‌جایش یک <b>*</b> در سطر دوم می‌نویسد. بعد با <code>password = {1,2,3,4}</code> مقایسه می‌کند. رمز را بزن: <b>۱۲۳۴</b> یا هر چیز دیگر.</p>
+<div class="k-sim">
+<div><div class="k-lcd" id="avr-k-pLcd" style="max-width:330px"></div><div style="height:14px"></div><div class="k-kp" id="avr-k-pKp"></div>
+<div class="k-mem" id="avr-k-pMem"></div><div class="k-stat" id="avr-k-pStat"></div></div>
+<div class="k-cw"><pre class="k-code" id="avr-k-pCode"></pre></div>
+</div>
+<div class="k-bugs">
+<div><b>متغیر correct چطور کار می‌کند؟</b>اول فرض می‌کنیم درست است (<code>correct=1</code>). اگر حتی یک رقم فرق کند، صفر می‌شود و دیگر یک نمی‌شود. به این الگو «پرچم» می‌گویند.</div>
+<div><b>چرا lcd_gotoxy(i,1)؟</b>ستاره‌ی رقم اول در ستون ۰، دومی در ستون ۱ و… همه در سطر دوم (y=1) زیر عبارت Enter Password.</div>
+<div><b>نگه‌داشتن کلید</b>اگر کلید را بیش از ۳۵۰ میلی‌ثانیه نگه داری، رقم بعدی هم همان ثبت می‌شود. راه بهتر: صبر تا رها شدن کلید با <code>while(key_pad()!=12);</code></div>
+<div><b>* و #</b>این دو کلید در این نسخه ۱۲ برمی‌گردانند، پس نادیده گرفته می‌شوند.</div>
+</div>
+</div></section>
+
+
+<section id="avr-k-m32" class="k-c"><div class="k-w">
+<span class="k-n">بخش ۶ · فایل ورد: کی‌پد و ATmega32</span><h2>همان کار با سیم‌کشی برعکس: ستون‌ها خروجی، سطرها ورودی</h2>
+<p>در این نسخه A0 تا A2 ستون‌اند و <b>خروجی</b>؛ A3 تا A6 سطرند و <b>ورودی</b>. پس برنامه یکی‌یکی ستون‌ها را صفر می‌کند و سطرها را می‌خواند. ایده‌ی اسکن همان است، فقط نقش‌ها جابه‌جا شده.</p>
+<div class="k-sim">
+<div><div class="k-lcd" id="avr-k-mLcd" style="max-width:330px"></div><div style="height:14px"></div><div class="k-kp" id="avr-k-mKp"></div><div class="k-stat" id="avr-k-mStat"></div></div>
+<div class="k-cw"><pre class="k-code" id="avr-k-mCode"></pre></div>
+</div>
+<div style="height:20px"></div>
+<div class="k-g2">
+<table class="k-cmp"><tr><th></th><th>جزوه‌های ATmega16</th><th>نسخه‌ی ATmega32</th></tr>
+<tr><td>خروجی (فعال‌کننده)</td><td>سطرها A3–A6</td><td>ستون‌ها A0–A2</td></tr><tr><td>ورودی (خواندنی)</td><td>ستون‌ها A0–A2</td><td>سطرها A3–A6</td></tr>
+<tr><td>DDRA</td><td><code>0x78</code></td><td><code>0x07</code></td></tr><tr><td>کلید نزده</td><td>12</td><td>هیچ return ای ندارد ⚠</td></tr><tr><td>نمایش</td><td>پشت سر هم</td><td>تک کلید، بعد پاک</td></tr></table>
+<div>
+<div class="k-note k-warn"><b>دو اشکال این کد:</b> (۱) وقتی هیچ کلیدی زده نشده، تابع <code>keypad()</code> به انتها می‌رسد بدون <code>return</code>؛ مقدار برگشتی نامعلوم است. (۲) پول‌آپ سطرها روشن نشده؛ باید <code>PORTA=0x78</code> اضافه شود یا مقاومت بیرونی گذاشت.</div>
+<p style="margin:0 0 6px"><b>نسخه‌ی تمیزتر با جدول و حلقه:</b></p>
+<div class="k-cw"><button class="k-cp" data-c="m32fix">کپی</button><pre class="k-code" id="avr-k-mFix"></pre></div>
+</div></div>
+</div></section>
+
+
+<section id="avr-k-timer"><div class="k-w">
+<span class="k-n">بخش ۷</span><h2>تایمر صفر در حالت CTC: هر ۱ میلی‌ثانیه یک ضربه</h2>
+<div class="k-g2">
+<div>
+<p>تایمر صفر یک شمارنده‌ی ۸ بیتی است به نام <code>TCNT0</code> که با هر پالس ساعت (بعد از تقسیم‌کننده یا Prescaler) یکی زیاد می‌شود. در حالت <b>CTC</b> (پاک شدن در تطابق) وقتی به مقدار <code>OCR0</code> برسد صفر می‌شود و پرچم <code>OCF0</code> در رجیستر <code>TIFR</code> یک می‌شود.</p>
+<p><b>روی بیت‌های TCCR0 بزن</b> و ببین چه حالتی می‌سازند. دکمه‌ی <code>0x0B</code> همان مقدار هر دو جزوه است.</p>
+<div class="k-bits" id="avr-k-bits"></div>
+<div class="k-tg"><button id="avr-k-t0B">TCCR0 = 0x0B</button><button id="avr-k-t00">0x00 (خاموش)</button><span class="k-big" dir="ltr" id="avr-k-tHex"></span></div>
+<div class="k-dec" id="avr-k-tDec"></div>
+</div>
+<div>
+<div class="k-calc"><label>فرکانس کریستال <select id="avr-k-fcpu"><option value="1">1 MHz</option><option value="4">4 MHz</option><option value="8" selected>8 MHz</option><option value="16">16 MHz</option></select></label><label>OCR0 <input type="number" id="avr-k-ocrN" min="0" max="255" value="124" style="width:90px"></label></div>
+<input type="range" id="avr-k-ocrR" min="0" max="255" value="124" style="width:100%" aria-label="OCR0">
+<div class="k-formula" id="avr-k-tForm"></div>
+<canvas id="avr-k-tCv"></canvas>
+<p style="font-size:14.5px;color:var(--mut)">نمودار آهسته شده: خط زرد OCR0 است؛ هر بار که TCNT0 به آن می‌رسد، صفر می‌شود و OCF0 (نوار قرمز پایین) یک می‌شود.</p>
+</div></div>
+<div class="k-note"><b>حساب جزوه:</b> با کریستال ۸ مگاهرتز و تقسیم بر ۶۴، هر شمارش ۸ میکروثانیه است. ۱۲۵ شمارش (۰ تا ۱۲۴) می‌شود <b>۱ میلی‌ثانیه</b>. برای همین <code>OCR0 = 124</code> است، نه ۱۲۵: شمارش از صفر شروع می‌شود. فرمول معکوس: <code dir="ltr">OCR0 = F·T/N − 1 = 8,000,000 × 0.001 / 64 − 1 = 124</code></div>
+<div class="k-note"><b>دو رجیستر کناری:</b> <code>TIFR</code> پرچم‌ها را نگه می‌دارد (بیت ۱ = OCF0، بیت ۰ = TOV0). <b>نکته‌ی عجیب ولی مهم:</b> برای پاک کردن پرچم باید در آن <b>۱ بنویسی</b>؛ پس <code>TIFR=0x02</code> پرچم OCF0 را صفر می‌کند. <code>TIMSK</code> اجازه‌ی وقفه را می‌دهد (بیت ۱ = OCIE0).</div>
+</div></section>
+
+
+<section id="avr-k-isr" class="k-c"><div class="k-w">
+<span class="k-n">بخش ۸</span><h2>وقفه: تایمر کارش را وسط حلقه‌ی اصلی انجام می‌دهد</h2>
+<div class="k-g2">
+<div>
+<p>وقتی <code>OCIE0</code> در <code>TIMSK</code> یک باشد و وقفه‌ها با <code>#asm("sei")</code> روشن شوند، هر بار پرچم OCF0 یک شود، پردازنده هر کاری می‌کند را نگه می‌دارد، تابع <code>interrupt [TIM0_COMP]</code> را اجرا می‌کند و برمی‌گردد. خود سخت‌افزار پرچم را پاک می‌کند.</p>
+<svg id="avr-k-isrSvg" viewBox="0 0 560 170"></svg>
+<div class="k-note"><b>volatile چرا؟</b> متغیری که هم در وقفه و هم در main عوض یا خوانده می‌شود باید <code>volatile</code> باشد، وگرنه کامپایلر ممکن است مقدارش را یک بار در رجیستر نگه دارد و تغییرات وقفه را هرگز نبیند.</div>
+</div>
+<div>
+<h3>چرا دور <code>temp=count</code> را cli/sei گرفته‌اند؟</h3>
+<p><code>count</code> شانزده بیتی است ولی AVR هشت بیتی است؛ خواندنش <b>دو مرحله</b> دارد. اگر وقفه درست وسط این دو مرحله بیاید، عدد قاطی می‌شود. قدم‌به‌قدم ببین:</p>
+<div class="k-bytes"><span>count = <b id="avr-k-aC">0x00FF</b></span><span id="avr-k-aLo">low = ?</span><span id="avr-k-aHi">high = ?</span><span id="avr-k-aT">temp = ?</span></div>
+<div id="avr-k-atomTxt" class="k-note"></div>
+<div class="k-tg"><button id="avr-k-aNext">قدم بعد</button><button id="avr-k-aSafe">با cli/sei</button><button id="avr-k-aReset">از اول</button></div>
+</div></div>
+</div></section>
+
+
+<section id="avr-k-counter"><div class="k-w">
+<span class="k-n">بخش ۹ · مثال شمارنده</span><h2>کلید ۱ شروع، ۲ توقف، ۳ صفر: هر ثانیه یکی اضافه</h2>
+<p>وقفه‌ی تایمر هر ۱ میلی‌ثانیه اجرا می‌شود. اگر <code>run</code> یک باشد، <code>ms</code> زیاد می‌شود و هر ۱۰۰۰ بار یک واحد به <code>count</code> اضافه می‌شود. حلقه‌ی اصلی فقط کی‌پد را می‌خواند و هر ۱۵۰ میلی‌ثانیه LCD را تازه می‌کند.</p>
+<div class="k-sim">
+<div><div class="k-lcd" id="avr-k-cLcd" style="max-width:330px"></div><div style="height:14px"></div><div class="k-kp" id="avr-k-cKp"></div>
+<div class="k-ring"><span>run <span class="k-led" id="avr-k-cRun"></span></span><span dir="ltr" style="font:700 14px 'JetBrains Mono'" id="avr-k-cMs">ms=0</span><div class="k-bar"><i id="avr-k-cBar"></i></div></div>
+<div class="k-tg"><button id="avr-k-cX1" class="k-on">سرعت واقعی</button><button id="avr-k-cX10">۱۰ برابر</button></div></div>
+<div class="k-cw"><pre class="k-code" id="avr-k-cCode"></pre></div>
+</div>
+<div class="k-bugs">
+<div><b>ریزه‌کاری LCD</b>تا ۱۰۰ بشمار (با سرعت ۱۰ برابر) بعد ۳ را بزن. می‌بینی <code>Counter: 0 0</code>! چون <code>"%u "</code> فقط یک فاصله بعد از عدد می‌نویسد و رقم سوم قبلی پاک نمی‌شود. راه حل: <code>"%u   "</code> یا <code>"%5u"</code>.</div>
+<div><b>چرا cli قبل از صفر کردن؟</b>تا وقفه وسط نوشتن دو بایت count و ms نیاید (همان مشکل بخش ۸).</div>
+<div><b>کی‌پد این‌جا</b>همان key_pad جزوه‌ی رمز است؛ ۰ تا ۹ را می‌شناسد ولی فقط ۱، ۲ و ۳ کاری می‌کنند.</div>
+</div>
+</div></section>
+
+
+<section id="avr-k-what" class="k-c"><div class="k-w">
+<span class="k-n">بخش ۱۰ · مثال «برنامه‌ی زیر چه کاری انجام می‌دهد؟»</span><h2>کلید روی PB1، LED روی PB0، و تایمری که بدون وقفه کار می‌کند</h2>
+<div class="k-g2">
+<div class="k-cw"><pre class="k-code" id="avr-k-wCode"></pre></div>
+<div>
+<p>قبل از دیدن جواب، خودت حدس بزن. بعد کلید را <b>نگه دار</b> و رفتار LED را ببین. زمان <b>هزار برابر آهسته</b> شده: هر میلی‌ثانیه‌ی میکرو یک ثانیه طول می‌کشد.</p>
+<div class="k-wl"><button class="k-hold" id="avr-k-wBtn">نگه دار<br>PB1</button><div style="text-align:center"><div class="k-bigled" id="avr-k-wLed"></div><small>LED روی PB0</small></div><button id="avr-k-wBounce">فشار با لرزش</button></div>
+<div class="k-stat" id="avr-k-wStat"></div>
+</div></div>
+<canvas id="avr-k-wCv" style="height:260px;margin-top:16px"></canvas>
+<details><summary>جواب: این برنامه چه می‌کند؟</summary>
+<p><b>LED فقط وقتی روشن می‌شود که کلید دست‌کم ۱ میلی‌ثانیه پشت سر هم نگه داشته شده باشد، و با رها کردن کلید فوراً خاموش می‌شود.</b> یعنی یک «ضدلرزش نرم‌افزاری» ساده با تایمر.</p>
+<ol>
+<li><code>DDRB.0=1</code>: PB0 خروجی (LED). <code>DDRB.1=0; PORTB.1=1</code>: PB1 ورودی با پول‌آپ (کلید).</li>
+<li><code>TCCR0=0x0B</code>: حالت CTC و تقسیم بر ۶۴. با <code>OCR0=124</code> و کریستال ۸ مگاهرتز، هر ۱ میلی‌ثانیه پرچم OCF0 یک می‌شود. وقفه‌ای فعال نشده؛ برنامه خودش پرچم را می‌پاید (Polling).</li>
+<li>وقتی کلید زده می‌شود: <code>TCNT0=0</code> شمارش را از صفر شروع می‌کند و <code>TIFR=0x02</code> پرچم کهنه را پاک می‌کند (نوشتن ۱ پاک می‌کند).</li>
+<li>تا وقتی کلید نگه داشته شده، اگر پرچم یک شد (یعنی ۱ میلی‌ثانیه گذشت)، پرچم پاک و LED روشن می‌شود.</li>
+<li>اگر کلید وسط کار ول شود (لرزش)، حلقه‌ی داخلی تمام می‌شود، LED خاموش می‌ماند و دفعه‌ی بعد شمارش از صفر شروع می‌شود.</li>
+</ol>
+<p style="color:var(--mut)">اگر کریستال ۱ مگاهرتز باشد، همین عدد ۸ میلی‌ثانیه می‌شود. در عمل برای ضدلرزش ۱۰ تا ۲۰ میلی‌ثانیه رایج‌تر است.</p>
+</details>
+</div></section>
+
+
+<section id="avr-k-quiz"><div class="k-w">
+<span class="k-n">آزمون</span><h2>ده سؤال برای این‌که مطمئن شوی جا افتاده</h2>
+<div id="avr-k-score"></div>
+<div id="avr-k-qs"></div>
+<button id="avr-k-qReset">از اول</button>
+</div></section>
+
+
+<section id="avr-k-sheet" class="k-c"><div class="k-w">
+<span class="k-n">برگه‌ی خلاصه</span><h2>همه‌ی چیزی که سر امتحان لازم داری</h2>
+<div class="k-sh">
+<div><b>سه رجیستر پورت</b>DDR جهت (۱=خروجی)، PORT مقدار خروجی یا پول‌آپ، PIN خواندن.</div>
+<div><b>کلید فعال‌صفر</b>با پول‌آپ: آزاد = ۱، فشرده = ۰. پس شرط <code>!PINA.x</code>.</div>
+<div><b>اسکن</b>یک خط خروجی را صفر کن، خطوط ورودی را بخوان، تکرار کن. هیچ = ۱۲.</div>
+<div><b>DDRA=0x78 ، PORTA=0x07</b>A3–A6 خروجی (سطر)، A0–A2 ورودی با پول‌آپ (ستون).</div>
+<div><b>LCD</b>lcd_init(16)، lcd_clear، lcd_gotoxy(x,y)، lcd_putsf، lcd_putchar، lcd_printf.</div>
+<div><b>TCCR0=0x0B</b>WGM01=1 ← CTC؛ CS01=CS00=1 ← تقسیم بر ۶۴.</div>
+<div><b>زمان CTC</b><code dir="ltr">T = (OCR0+1)·N / F</code> ← ۱۲۵×۶۴/۸MHz = ۱ms</div>
+<div><b>پرچم‌ها</b>TIFR بیت ۱ = OCF0. پاک کردن با نوشتن ۱: <code>TIFR=0x02</code>.</div>
+<div><b>وقفه</b>TIMSK|=(1&lt;&lt;OCIE0) و sei. تابع <code>interrupt [TIM0_COMP]</code>.</div>
+<div><b>volatile و cli/sei</b>متغیر مشترک با وقفه volatile؛ خواندن چندبایتی را بین cli و sei بگذار.</div>
+</div>
+</div></section>
+<p class="k-foot">ساخته‌شده از پنج جزوه‌ی درس نهفته: اتصال صفحه‌کلید، مثال رمز، نسخه‌ی ATmega32، مثال شمارنده و مثال تایمر. شبیه‌سازها رفتار کد را تقلید می‌کنند و جای Proteus را نمی‌گیرند.</p>
+</div>
+</section>
+<section class="view ch" data-g="3" id="avr-extra" data-no="23">
+<div class="chh"><span class="pn">23</span><div><h2>مباحث خارج از درس</h2><p>از جزوه‌ی PDF ریزپردازنده: چیزهایی که سر کلاس گفته نشد ولی برای پروژه و درس‌های بعدی لازم می‌شود</p></div><button class="done-btn" type="button">خواندم</button></div>
 <nav class="xnav" aria-label="بخش‌های این فصل"><a href="#avr-x-c">زبان C</a><a href="#avr-x-lib">توابع کتابخانه‌ای</a><a href="#avr-x-design">اصول طراحی</a><a href="#avr-x-cv">کدویژن و دیباگ</a><a href="#avr-x-t1">تایمر ۱ و تسخیر</a><a href="#avr-x-t2">تایمر ۲ و ساعت</a><a href="#avr-x-usart">ثبات‌های USART</a></nav>
 
 <div class="row"><div class="m">
@@ -4704,16 +5486,16 @@ void main(void)
 <div class="quiz" data-q="extra"></div>
 </section>
 
-<section class="view ch" id="avr-bank" data-no="23">
-<div class="chh"><span class="pn">23</span><div><h2>بانک مثال‌ها و تمرین‌ها</h2><p>همه‌ی مثال‌ها، تمرین‌ها و پرسش‌های جزوه‌های کلاس و جزوه‌ی PDF به تفکیک مبحث؛ جواب‌ها بسته‌اند تا اول خودت حل کنی</p></div><button class="done-btn" type="button">خواندم</button></div>
+<section class="view ch" data-g="3" id="avr-bank" data-no="24">
+<div class="chh"><span class="pn">24</span><div><h2>بانک مثال‌ها و تمرین‌ها</h2><p>همه‌ی مثال‌ها، تمرین‌ها و پرسش‌های جزوه‌های کلاس و جزوه‌ی PDF به تفکیک مبحث؛ جواب‌ها بسته‌اند تا اول خودت حل کنی</p></div><button class="done-btn" type="button">خواندم</button></div>
 <div class="bf" id="avr-bk-t"></div>
 <div class="bf" id="avr-bk-k"></div>
 <div class="bf" id="avr-bk-s"></div>
 <p class="bsum" id="avr-bk-n"></p>
 <div class="bk" id="avr-bk"></div>
 </section>
-<section class="view ch" id="avr-pro" data-no="24">
-<div class="chh"><span class="pn">24</span><div><h2>از کلاس تا کار واقعی: کاربرد و پروژه</h2><p>فراتر از جزوه · کاربرد، پروژه و تمرین · برای ATmega32 با زبان C</p></div><button class="done-btn" type="button">خواندم</button></div>
+<section class="view ch" data-g="3" id="avr-pro" data-no="25">
+<div class="chh"><span class="pn">25</span><div><h2>از کلاس تا کار واقعی: کاربرد و پروژه</h2><p>فراتر از جزوه · کاربرد، پروژه و تمرین · برای ATmega32 با زبان C</p></div><button class="done-btn" type="button">خواندم</button></div>
 <p class="lede">خلاصه‌ی کل درس در هشت کارت، اینکه این مهارت در بازار کار به چه دردی می‌خورد، یک پروژه‌ی عملی کامل، سه تمرین فهم کد و راه درست یادگیری با هوش مصنوعی.</p>
 <div class="row">
     <div class="m">
@@ -5178,8 +5960,8 @@ const mkLCD=(el,log)=>{const L={b:[Array(16).fill(' '),Array(16).fill(' ')],x:0,
 /* ---------- pages, index, progress ---------- */
 const DESC={intro:'دسته‌ای، تعاملی و بی‌درنگ؛ همه‌منظوره تا تک‌منظوره',mcu:'تفاوت‌ها، ساختار، تاریخچه، هاروارد و فون‌نویمان',avr:'سری‌های AVR، ATmega32، RISC و CISC، ثبات SREG',ports:'DDR، PORT و PIN؛ پول‌آپ و آزمایشگاه پورت',fuses:'تنظیمات پیش از اجرا و منابع کلاک',memory:'SRAM، DRAM، ROM، EEPROM و Flash',seg:'کاتد و آند مشترک و سازنده‌ی کد',keys:'up و down، حرف E، چشمک LED، کلید Start',mux:'چند رقم روی یک پورت',lcd:'توابع، پایه‌ها، فرمان‌ها، اسکی، itoa و CGRAM',lcdex:'اسم، شمارنده‌ی ۰ تا ۹۹۹، ریشه‌های معادله',sleep:'شش مود خواب و آن‌چه بیدار می‌ماند',reset:'وقفه‌های خارجی، بردارها، ریست و واچ‌داگ',comm:'UART، SPI، I²C و JTAG',power:'رگولاتور 7805، دیود و خازن‌ها',embedded:'تعریف، انواع، اجزا و معیارهای طراحی',apps:'شبکه‌ی حسگر بی‌سیم و اینترنت اشیا',io:'سرکشی، وقفه و DMA',timer:'BOTTOM و TOP، چهار مود و شکل موج‌ها',timerreg:'ثبات‌ها، محاسبه‌ی زمان و تمرین‌ها',keypad:'جاروب سطری ۴×۳ و ۴×۴',extra:'زبان C، کدویژن، تایمر ۱ و ۲، USART',bank:'همه‌ی مثال‌ها و تمرین‌ها به تفکیک مبحث'};
 const GR=[['مباحث میان‌ترم','تا مثال ریشه‌های معادله‌ی درجه دو · ۵ نمره + ۱ ارفاق',['intro','mcu','avr','ports','fuses','memory','seg','keys','mux','lcd','lcdex']],['مباحث پایان‌ترم','۱۵ نمره + ۲ ارفاق',['sleep','reset','comm','power','embedded','apps','io','timer','timerreg','keypad']],['تمرین و فراتر از کلاس','',['bank','extra']]];
-GR[2][2].push('pro');GR.forEach(g=>g[2]=g[2].map(x=>'avr-'+x));
-DESC.pro='پروژه‌ی پایش دما با LM35، ADC و USART؛ بازار کار؛ تمرین فهم کد؛ یادگیری با هوش مصنوعی';
+GR[1][2].splice(GR[1][2].indexOf('keypad')+1,0,'kpl');GR[2][2].push('pro');GR.forEach(g=>g[2]=g[2].map(x=>'avr-'+x));
+DESC.kpl='اسکن کی‌پد، LCD، رمز چهاررقمی، نسخه‌ی ATmega32، تایمر صفر CTC، وقفه، شمارنده‌ی ثانیه و آزمون';DESC.pro='پروژه‌ی پایش دما با LM35، ADC و USART؛ بازار کار؛ تمرین فهم کد؛ یادگیری با هوش مصنوعی';
 const secs=$$('#avr-main section.ch'),home=$('#avr'),views=[home,...secs],tocl=$('#avr-tocl'),side=$('#avr-side'),menu=$('#avr-menu');
 const byId=id=>document.getElementById(id);
 let done=new Set(store.get('done',[]));
@@ -5219,6 +6001,582 @@ window.__avr={route,
   lessons:order.map(id=>[id.slice(4),title(byId(id)),DESC[id.slice(4)]||'']),
   nums:order.map(id=>byId(id).dataset.no),
   progress:()=>({done:done.size,total:secs.length,last:store.get('last',null),isDone:id=>done.has(id)})};
+})();
+</script>
+<script>
+(()=>{
+const KS=document.getElementById('avr-kpl'),KV=()=>KS.offsetParent!==null;
+
+const $=s=>document.querySelector(s),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW=/\b(if|else|while|do|for|return|void|int|unsigned|volatile|bit|interrupt|char|flash)\b/g;
+function fmt(l){let c='',k=l.indexOf('//');if(k>=0){c='<u>'+esc(l.slice(k))+'</u>';l=l.slice(0,k)}return esc(l).replace(KW,'<b>$1</b>').replace(/\b(0x[0-9A-Fa-f]+|\d+)\b/g,'<i>$1</i>')+c}
+function code(el,src){const L=src.replace(/^\n/,'').split('\n');el.innerHTML=L.map(l=>'<span class="k-ln">'+(fmt(l)||' ')+'</span>').join('');const sp=[...el.children];
+ const f=(s,n=0)=>{for(let i=0;i<L.length;i++)if(L[i].includes(s)&&n--===0)return i;return -1};
+ return{L,f,hl(ix){sp.forEach(e=>e.classList.remove('k-on'));ix.filter(i=>i>=0).forEach(i=>sp[i].classList.add('k-on'));const e=sp[ix.find(i=>i>=0)];if(e){const p=el,t=e.offsetTop-p.clientHeight/2;if(t>p.scrollTop+p.clientHeight-60||t<p.scrollTop-40||1)p.scrollTo({top:Math.max(0,t),behavior:'smooth'})}}}}
+const SRC={};
+function lcd(el){el.innerHTML='<span></span>'.repeat(32);const c=[...el.children],o={b:[Array(16).fill(' '),Array(16).fill(' ')],x:0,y:0,
+ r(){c.forEach((s,i)=>{s.textContent=o.b[i>>4][i&15];s.classList.toggle('k-cur',i==o.y*16+o.x)})},
+ clear(){o.b=[Array(16).fill(' '),Array(16).fill(' ')];o.x=o.y=0;o.r()},go(x,y){o.x=Math.min(15,Math.max(0,x));o.y=y?1:0;o.r()},
+ put(s){for(const ch of s){if(o.x>15){o.x=0;o.y^=1}o.b[o.y][o.x++]=ch}if(o.x>15){o.x=0;o.y^=1}o.r()}};o.r();return o}
+const LAB=[['1','2','3'],['4','5','6'],['7','8','9'],['*','0','#']];
+function kpad(el,cb){el.innerHTML=LAB.flat().map((k,i)=>`<button data-i="${i}" class="${k=='*'||k=='#'?'k-red':''}" aria-label="${k}">${k}</button>`).join('');const st={k:null};
+ const up=()=>{if(st.k==null)return;el.children[st.k].classList.remove('k-dn');st.k=null;cb&&cb(null)};
+ el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();up();st.k=+b.dataset.i;b.classList.add('k-dn');cb&&cb(st.k)});
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ el.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&e.target.dataset.i&&st.k==null){e.preventDefault();st.k=+e.target.dataset.i;e.target.classList.add('k-dn');cb&&cb(st.k)}});el.addEventListener('keyup',up);
+ return st}
+/* key value per code variant. k = index r*3+c (c=0 left) */
+const V16a=k=>[1,2,3,4,5,6,7,8,9,10,0,12][k],V16b=k=>[1,2,3,4,5,6,7,8,9,12,0,12][k],V32=k=>[1,2,3,4,5,6,7,8,9,11,10,12][k];
+
+/* ---------- HERO ---------- */
+{const h=$('#avr-k-hero');let s='<svg viewBox="0 0 720 440" role="img" aria-label="مدار ATmega16 با کی‌پد و LCD">';
+const ink='currentColor';
+s+=`<g style="color:var(--ink)" fill="none" stroke="currentColor" stroke-width="2">`;
+s+=`<rect x="20" y="90" width="210" height="270" rx="12" fill="#222" stroke="none"/>`;
+for(let r=0;r<4;r++)for(let c=0;c<3;c++){const k=r*3+c;s+=`<g class="k-hk" data-k="${k}"><rect x="${38+c*62}" y="${108+r*62}" width="52" height="50" rx="7" fill="${(k==9||k==11)?'#b3001f':'#3a3a37'}" stroke="none"/><text x="${64+c*62}" y="${141+r*62}" text-anchor="middle" fill="#fff" stroke="none" font-size="22" font-weight="700">${LAB[r][c]}</text></g>`}
+const PA=[];for(let i=0;i<7;i++)PA.push(130+i*30);
+const lab=['C3 PA0','C2 PA1','C1 PA2','R1 PA3','R2 PA4','R3 PA5','R4 PA6'];
+PA.forEach((y,i)=>{s+=`<path id="avr-k-hw${i}" d="M230 ${y} H300" stroke-width="3"/><text x="265" y="${y-5}" font-size="10" text-anchor="middle" fill="currentColor" stroke="none">${lab[i]}</text>`});
+s+=`<rect x="300" y="100" width="140" height="270" fill="var(--con)"/><text x="370" y="225" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" stroke="none">ATmega16</text><text x="370" y="248" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">8 MHz</text>`;
+PA.forEach((y,i)=>{s+=`<text x="306" y="${y+4}" font-size="10" fill="currentColor" stroke="none">PA${i}</text>`});
+for(let i=0;i<8;i++){if(i==3)continue;const y=160+i*25,x=486+22*i;s+=`<path d="M440 ${y} H${x} V140" stroke-width="2.5"/><text x="434" y="${y+4}" font-size="10" text-anchor="end" fill="currentColor" stroke="none">PC${i}</text>`}
+s+=`<rect x="468" y="20" width="240" height="120" rx="6" fill="#2d2d2b" stroke="none"/><rect x="482" y="36" width="212" height="70" fill="var(--lcd)" stroke="none"/>`;
+s+=`<text id="avr-k-hl0" x="490" y="64" font-size="17" font-weight="700" fill="#1f2a07" stroke="none" xml:space="preserve"></text><text id="avr-k-hl1" x="490" y="94" font-size="17" font-weight="700" fill="#1f2a07" stroke="none" xml:space="preserve"></text>`;
+s+=`<text x="588" y="128" text-anchor="middle" font-size="11" fill="#aaa" stroke="none">LCD 16×2 · PORTC</text>`;
+s+=`<path d="M340 370 V400 M400 370 V392"/><circle cx="340" cy="412" r="12" fill="var(--red)" stroke="none"/><text x="340" y="438" font-size="11" text-anchor="middle" fill="currentColor" stroke="none">LED PB0</text><rect x="386" y="392" width="28" height="22" fill="var(--y)" stroke="none"/><text x="400" y="438" font-size="11" text-anchor="middle" fill="currentColor" stroke="none">KEY PB1</text>`;
+s+='</g></svg>';h.innerHTML=s;
+let txt='';const draw=()=>{$('#avr-k-hl0').textContent=txt.slice(0,16);$('#avr-k-hl1').textContent=txt.slice(16,32)};
+h.addEventListener('click',e=>{const g=e.target.closest('.k-hk');if(!g)return;const k=+g.dataset.k,r=Math.floor(k/3),c=k%3;
+ if(k==9)txt='';else if(k!=11){if(txt.length>=32)txt='';txt+=LAB[r][c]}draw();
+ const w=[$('#avr-k-hw'+(2-c)),$('#avr-k-hw'+(3+r))];w.forEach(p=>{p.style.stroke='var(--y)';p.style.strokeWidth=6});setTimeout(()=>w.forEach(p=>{p.style.stroke='';p.style.strokeWidth=''}),500)});
+txt='KEYPAD+LCD';draw();setTimeout(()=>{txt='';draw()},1800)}
+
+/* ---------- PORTS ---------- */
+{let d=0,p=0,sw=0,ft=null;const svg=$('#avr-k-pinSvg');
+function draw(){const pu=!d&&p,out=!!d;let v,msg='';
+ if(out){v=p;if(sw&&p){v='!';msg='اتصال کوتاه! خروجی ۱ مستقیم به زمین وصل شده؛ جریان زیاد پایه را می‌سوزاند.'}else msg=p?'پایه ۵ ولت می‌دهد؛ LED روشن می‌کند.':'پایه صفر ولت است.'}
+ else{if(sw){v=0;msg='کلید پایه را به زمین وصل کرده؛ PIN صفر می‌خواند.'}else if(pu){v=1;msg='پول‌آپ پایه را به ۵ ولت کشیده؛ کلید آزاد = ۱.'}else{v='?';msg='پایه معلق است؛ هر لحظه ممکن است ۰ یا ۱ بخوانی. کلید را بزن یا پول‌آپ را روشن کن.'}}
+ const Y='var(--y)',K='currentColor',hot=v===1||v==='!'?Y:K;
+ svg.innerHTML=`<g fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--ink)">
+ <rect x="20" y="20" width="300" height="290" stroke-dasharray="8 6" stroke-width="1.5"/><text x="34" y="42" fill="currentColor" stroke="none">داخل میکرو</text>
+ <text x="200" y="38" text-anchor="middle" fill="currentColor" stroke="none">+5V</text><path d="M200 44 V60 l10 6 -20 10 20 10 -20 10 20 10 -10 6 V122" stroke="${pu?Y:'#888'}" stroke-width="${pu?4:2}"/>
+ <text x="222" y="92" fill="currentColor" stroke="none" font-size="12">Pull-up</text>
+ <path d="M200 122 V130 M200 150 V160" stroke="${pu?Y:'#888'}"/><path d="M200 130 L${pu?200:214} 150" stroke="${pu?Y:'#888'}" stroke-width="3"/>
+ <path d="M70 160 H300" stroke="${hot}" stroke-width="${hot==Y?5:2.5}"/>
+ <path d="M70 140 L110 160 L70 180 Z" fill="${out?Y:'none'}"/><text x="34" y="205" fill="currentColor" stroke="none" font-size="12">بافر خروجی (DDR=1)</text>
+ <path d="M200 160 V210 M185 210 H215 L200 236 Z"/><rect x="160" y="250" width="80" height="34" fill="${v===0?'var(--card)':v==='?'?'#8884':Y}"/><text x="200" y="273" text-anchor="middle" fill="${v===0||v==='?'?'currentColor':'#111'}" stroke="none" font-size="15" font-weight="800">PIN</text>
+ <rect x="300" y="150" width="20" height="20" fill="currentColor"/><text x="310" y="194" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">پایه</text>
+ <path d="M320 160 H420 V190"/><path d="M420 ${sw?190:190} L${sw?420:444} ${sw?228:220}" stroke-width="4" stroke="${sw?Y:'currentColor'}"/><path d="M420 228 V266 M400 266 H440 M408 274 H432 M415 282 H425"/>
+ <text x="452" y="214" fill="currentColor" stroke="none" font-size="13">کلید</text><text x="420" y="302" text-anchor="middle" fill="currentColor" stroke="none" font-size="12">زمین</text></g>`;
+ $('#avr-k-pinMsg').textContent=msg;clearInterval(ft);
+ const show=x=>$('#avr-k-pinOut').innerHTML='PINx = <span dir="ltr">'+x+'</span>';
+ if(v==='?'){ft=setInterval(()=>show(Math.random()<.5?0:1),260)}else show(v==='!'?'⚠':v);
+ $('#avr-k-bDdr').textContent='DDR = '+d;$('#avr-k-bPort').textContent='PORT = '+p;$('#avr-k-bSw').textContent='کلید: '+(sw?'فشرده':'باز');
+ $('#avr-k-bDdr').classList.toggle('k-on',!!d);$('#avr-k-bPort').classList.toggle('k-on',!!p);$('#avr-k-bSw').classList.toggle('k-on',!!sw);
+ document.querySelectorAll('#avr-k-pinTbl tr[data-k]').forEach(t=>t.classList.toggle('k-on',t.dataset.k==''+d+p))}
+$('#avr-k-bDdr').onclick=()=>{d^=1;draw()};$('#avr-k-bPort').onclick=()=>{p^=1;draw()};$('#avr-k-bSw').onclick=()=>{sw^=1;draw()};
+document.querySelectorAll('#avr-k-pinTbl tr[data-k]').forEach(t=>t.onclick=()=>{d=+t.dataset.k[0];p=+t.dataset.k[1];draw()});
+p=1;draw()}
+
+/* ---------- SOURCES ---------- */
+SRC.l1=`
+#include <mega16.h>
+#include <delay.h>
+#include <alcd.h>
+
+int key_pad(void)
+{
+PORTA.3=0;PORTA.4=1;PORTA.5=1;PORTA.6=1;
+if(!PINA.0) return 3;
+if(!PINA.1) return 2;
+if(!PINA.2) return 1;
+PORTA.3=1;PORTA.4=0;PORTA.5=1;PORTA.6=1;
+if(!PINA.0) return 6;
+if(!PINA.1) return 5;
+if(!PINA.2) return 4;
+PORTA.3=1;PORTA.4=1;PORTA.5=0;PORTA.6=1;
+if(!PINA.0) return 9;
+if(!PINA.1) return 8;
+if(!PINA.2) return 7;
+PORTA.3=1;PORTA.4=1;PORTA.5=1;PORTA.6=0;
+if(!PINA.1) return 0;
+if(!PINA.2) return 10;
+return 12;
+}
+
+void lcd(int key)
+{
+if(key==1) lcd_putsf("1");
+if(key==2) lcd_putsf("2");
+if(key==3) lcd_putsf("3");
+if(key==4) lcd_putsf("4");
+if(key==5) lcd_putsf("5");
+if(key==6) lcd_putsf("6");
+if(key==7) lcd_putsf("7");
+if(key==8) lcd_putsf("8");
+if(key==9) lcd_putsf("9");
+if(key==0) lcd_putsf("0");
+if(key==10) lcd_clear();
+}
+
+void main(void)
+{
+ int key;
+ DDRA=0x78;
+ DDRC=0xFF;
+ Lcd_init(16);
+ while (1)
+ {
+  do
+   key=key_pad();
+  while(key==12);
+  lcd(key);
+  delay_ms(350);
+ }
+}`;
+const KP16=`
+int key_pad(void)
+{ PORTA.3=0; PORTA.4=1; PORTA.5=1; PORTA.6=1;
+  if(!PINA.0) return 3;
+  if(!PINA.1) return 2;
+  if(!PINA.2) return 1;
+  PORTA.3=1; PORTA.4=0; PORTA.5=1; PORTA.6=1;
+  if(!PINA.0) return 6;
+  if(!PINA.1) return 5;
+  if(!PINA.2) return 4;
+  PORTA.3=1; PORTA.4=1; PORTA.5=0; PORTA.6=1;
+  if(!PINA.0) return 9;
+  if(!PINA.1) return 8;
+  if(!PINA.2) return 7;
+  PORTA.3=1; PORTA.4=1; PORTA.5=1; PORTA.6=0;
+  if(!PINA.1) return 0;
+  return 12;
+}`;
+SRC.pw=`
+#include <mega16.h>
+#include <delay.h>
+#include <alcd.h>
+//keypad`+KP16+`
+
+void main(void)
+{
+  int key;
+  int i;
+  int password[4] = {1,2,3,4};
+  int entered[4];
+  int correct;
+  DDRA = 0x78;
+  PORTA = 0x07;
+  DDRC = 0xFF;
+  lcd_init(16);
+  while(1)
+  {
+    lcd_clear();
+    lcd_gotoxy(0,0);
+    lcd_putsf("Enter Password:");
+    // daryaft ramz
+    for(i=0; i<4; i++)
+    {
+      do
+      {
+        key = key_pad();
+      }
+      while(key == 12);
+      entered[i] = key;
+      lcd_gotoxy(i,1);
+      lcd_putchar('*');
+      // wait
+      delay_ms(350);
+    }
+    // compare
+    correct = 1;
+    for(i=0; i<4; i++)
+    {
+      if(entered[i] != password[i])
+        correct = 0;
+    }
+    lcd_clear();
+    if(correct == 1)
+    {
+      lcd_putsf("Correct Password");
+    }
+    else
+    {
+      lcd_putsf("Wrong Password");
+    }
+    delay_ms(2000);
+  }
+}`;
+SRC.m32=`
+#include <mega32.h>
+#include <delay.h>
+#include <alcd.h>
+
+int keypad()
+{
+PORTA.0 = 0; PORTA.1 = 1; PORTA.2 = 1;
+if (PINA.3 == 0) return(1);
+if (PINA.4 == 0) return(4);
+if (PINA.5 == 0) return(7);
+if (PINA.6 == 0) return(11);
+PORTA.0 = 1; PORTA.1 = 0; PORTA.2 = 1;
+if (PINA.3 == 0) return(2);
+if (PINA.4 == 0) return(5);
+if (PINA.5 == 0) return(8);
+if (PINA.6 == 0) return(10);
+PORTA.0 = 1; PORTA.1 = 1; PORTA.2 = 0;
+if (!PINA.3) return(3);
+if (!PINA.4) return(6);
+if (!PINA.5) return(9);
+if (!PINA.6) return(12);
+}
+
+void Lcd(int Key)
+{
+if (Key == 1) lcd_puts("1");
+if (Key == 2) lcd_puts("2");
+if (Key == 3) lcd_puts("3");
+if (Key == 4) lcd_puts("4");
+if (Key == 5) lcd_puts("5");
+if (Key == 6) lcd_puts("6");
+if (Key == 7) lcd_puts("7");
+if (Key == 8) lcd_puts("8");
+if (Key == 9) lcd_puts("9");
+if (Key == 10) lcd_puts("0");
+if (Key == 11) lcd_puts("*");
+if (Key == 12) lcd_puts("#");
+}
+
+void main()
+{
+int x;
+lcd_init(16);
+DDRC = 0xFF;
+DDRA = 0x07; // 00000111
+while (1)
+{
+x = keypad();
+Lcd(x);
+delay_ms(200);
+lcd_clear();
+}
+}`;
+SRC.m32fix=`
+#include <mega32.h>
+#include <delay.h>
+#include <alcd.h>
+
+flash char keys[4][3] = {
+  {'1','2','3'},
+  {'4','5','6'},
+  {'7','8','9'},
+  {'*','0','#'}
+};
+
+char keypad(void)
+{
+  char c, r;
+  for (c = 0; c < 3; c++)
+  {
+    PORTA = (PORTA | 0x07) & ~(1 << c);  // only column c = 0
+    delay_us(5);
+    for (r = 0; r < 4; r++)
+      if (!(PINA & (1 << (r + 3)))) return keys[r][c];
+  }
+  return 0;                              // no key
+}
+
+void main(void)
+{
+  char k;
+  DDRA  = 0x07;   // A0..A2 out (columns)
+  PORTA = 0x78;   // pull-ups on A3..A6 (rows)
+  lcd_init(16);
+  while (1)
+  {
+    k = keypad();
+    if (k)
+    {
+      lcd_clear();
+      lcd_putchar(k);
+      while (keypad());   // wait for release
+      delay_ms(20);       // debounce
+    }
+  }
+}`;
+SRC.cnt=`
+#include <mega16.h>
+#include <delay.h>
+#include <alcd.h>
+volatile unsigned int ms=0;
+volatile unsigned int count=0;
+volatile bit run=0;
+
+interrupt [TIM0_COMP] void timer0_isr(void)
+{
+  if(run)
+  {
+    ms++;
+    if(ms>=1000)
+    {
+      ms=0;
+      count++;
+    }
+  }
+}
+${KP16.trim()}
+
+void main(void)
+{
+  int key;
+  unsigned int temp;
+  DDRA=0x78;
+  PORTA=0x07;
+  DDRC=0xFF;
+  lcd_init(16);
+  TCCR0=0x00;
+  TCNT0=0;
+  OCR0=124;
+  TCCR0=(1<<WGM01)|(1<<CS01)|(1<<CS00);
+  TIMSK|=(1<<OCIE0);
+  #asm("sei")
+  while(1)
+  {
+    key=key_pad();
+    if(key==1) run=1;
+    if(key==2) run=0;
+    if(key==3)
+    {
+      #asm("cli")
+      count=0;
+      ms=0;
+      #asm("sei")
+    }
+    #asm("cli")
+    temp=count;
+    #asm("sei")
+    lcd_gotoxy(0,0);
+    lcd_putsf("Counter: ");
+    lcd_gotoxy(9,0);
+    lcd_printf("%u ",temp);
+    delay_ms(150);
+  }
+}`;
+SRC.what=`
+#include <mega16.h>
+void main(void)
+{
+  DDRB.0 = 1;
+  DDRB.1 = 0;
+  PORTB.1 = 1;
+  TCCR0 = 0x0B;
+  OCR0 = 124;
+  TCNT0 = 0;
+  while(1)
+  {
+    if(PINB.1 == 0)
+    {
+      TCNT0 = 0;
+      TIFR = 0x02;
+      while(PINB.1 == 0)
+      {
+        if(TIFR & 0x02)
+        {
+          TIFR = 0x02;
+          PORTB.0 = 1;
+        }
+      }
+    }
+    else
+    {
+      PORTB.0 = 0;
+    }
+  }
+}`;
+document.querySelectorAll('#avr-kpl .k-cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(SRC[b.dataset.c].trim());b.textContent='کپی شد'}catch(e){b.textContent='کپی نشد'}setTimeout(()=>b.textContent='کپی',1500)});
+code($('#avr-k-mFix'),SRC.m32fix);
+
+/* ---------- SCAN ---------- */
+{const C=code($('#avr-k-scCode'),SRC.l1.split('void lcd')[0].split('#include <alcd.h>\n\n')[1]);
+const svg=$('#avr-k-scanSvg');let held=null,pull=1,steps=[],si=-1,timer=null,drive=-1,read={},found=null;
+const RX=[90,170,250],RY=[60,120,180,240];/* RX: col x (left,mid,right); col c read on PA(2-c) */
+const RL=['PORTA.3=0;PORTA.4=1;PORTA.5=1;PORTA.6=1;','PORTA.3=1;PORTA.4=0;PORTA.5=1;PORTA.6=1;','PORTA.3=1;PORTA.4=1;PORTA.5=0;PORTA.6=1;','PORTA.3=1;PORTA.4=1;PORTA.5=1;PORTA.6=0;'];
+for(let r=0;r<4;r++){steps.push({t:'d',r});const ch=r<3?[0,1,2]:[1,2];ch.forEach(p=>steps.push({t:'c',r,p}))}steps.push({t:'n'});
+function retv(r,p){return V16a(r*3+(2-p))}
+function draw(){const Y='var(--y)';let s='<g fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)">';
+ for(let r=0;r<4;r++){const z=drive==r;s+=`<path d="M40 ${RY[r]} H330" stroke="${z?Y:'currentColor'}" stroke-width="${z?6:2}"/><text x="338" y="${RY[r]+5}" fill="currentColor" stroke="none">R${r+1} PA${r+3}=${drive<0?'1':z?0:1}</text>`}
+ for(let c=0;c<3;c++){const p=2-c,rv=read[p];const col=rv===0?Y:rv==='?'?'var(--red)':'currentColor';
+  s+=`<path d="M${RX[c]+22} 30 V280" stroke="${col}" stroke-width="${rv===0||rv==='?'?6:2}"/><text x="${RX[c]+22}" y="298" text-anchor="middle" fill="currentColor" stroke="none">C${c+1}</text><text x="${RX[c]+22}" y="316" text-anchor="middle" fill="currentColor" stroke="none">PA${p}${rv===undefined?'':'='+rv}</text>`;
+  if(pull)s+=`<text x="${RX[c]+22}" y="22" text-anchor="middle" fill="currentColor" stroke="none" font-size="11">↑5V</text>`}
+ for(let r=0;r<4;r++)for(let c=0;c<3;c++){const k=r*3+c,h=held==k;s+=`<g data-k="${k}" style="cursor:pointer"><rect x="${RX[c]-8}" y="${RY[r]-18}" width="36" height="36" rx="5" fill="${h?Y:'var(--bg)'}" stroke-width="${h?3:2}"/><text x="${RX[c]+10}" y="${RY[r]+6}" text-anchor="middle" fill="${h?'#111':'currentColor'}" stroke="none" font-size="16" font-weight="700">${LAB[r][c]}</text></g>`}
+ svg.innerHTML=s+'</g>';
+ $('#avr-k-scPins').innerHTML=[0,1,2,3,4,5,6].map(i=>{let v,cl='';if(i>=3){v=drive<0?'1':drive==i-3?'0':'1';if(v=='0')cl='k-z'}else{v=read[i]===undefined?'-':read[i];if(v===0)cl='k-z';if(v==='?')cl='k-q'}return `<span class="${cl}">PA${i}=${v}</span>`}).join('')}
+function step(){if(found!==null){found=null;si=-1;drive=-1;read={};$('#avr-k-scanRes').textContent=''}
+ si=(si+1)%steps.length;const st=steps[si];
+ if(st.t=='d'){drive=st.r;read={};C.hl([C.f(RL[st.r])]);$('#avr-k-scanRes').textContent='سطر '+fa(st.r+1)+' صفر شد؛ ستون‌ها را بخوان…'}
+ else if(st.t=='c'){const c=2-st.p;let v=(held===st.r*3+c)?0:pull?1:'?';if(v==='?')v=Math.random()<.35?0:1,v=v===0?'?':1;read[st.p]=v;
+  const ret=retv(st.r,st.p);C.hl([C.f('if(!PINA.'+st.p+') return '+ret+';')]);
+  if(v===0||v==='?'){found=ret;$('#avr-k-scanRes').textContent=(v==='?'?'⚠ خواندن اشتباه! پایه‌ی معلق صفر خواند: ':'پیدا شد! ')+'return '+ret+(v==='?'?'':' ← کلید '+LAB[st.r][c])}
+  else $('#avr-k-scanRes').textContent='PINA.'+st.p+' = 1 ← کلید '+LAB[st.r][c]+' زده نشده'}
+ else{drive=-1;read={};C.hl([C.f('return 12;')]);found=12;$('#avr-k-scanRes').textContent='هیچ ستونی صفر نشد ← return 12 (کلیدی زده نشده)'}
+ draw()}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(!g)return;const k=+g.dataset.k;held=held===k?null:k;draw()});
+$('#avr-k-scStep').onclick=step;
+let pause=0;$('#avr-k-scPlay').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#avr-k-scPlay').textContent='▶ پخش اسکن';return}timer=setInterval(()=>{if(pause>0){pause--;return}step();if(found!==null)pause=2},650);$('#avr-k-scPlay').textContent='⏸ توقف'};
+$('#avr-k-scPull').onclick=()=>{pull^=1;$('#avr-k-scPull').textContent='پول‌آپ: '+(pull?'روشن':'خاموش');$('#avr-k-scPull').classList.toggle('k-on',!!pull);draw()};
+held=5;draw()}
+
+/* ---------- LCD PLAYGROUND ---------- */
+{const L=lcd($('#avr-k-lcdP')),log=$('#avr-k-lcdLog');const w=s=>{log.textContent+=s+'\n';log.scrollTop=1e5};
+L.clear();L.put('Hello AVR!');L.go(0,1);L.put('16x2 LCD');w('lcd_init(16);\nlcd_putsf("Hello AVR!");\nlcd_gotoxy(0,1);\nlcd_putsf("16x2 LCD");');
+$('#avr-k-lGo').onclick=()=>{const x=+$('#avr-k-lx').value|0,y=+$('#avr-k-ly').value|0;L.go(x,y);w(`lcd_gotoxy(${L.x},${L.y});`)};
+$('#avr-k-lPut').onclick=()=>{const t=$('#avr-k-lt').value;L.put(t);w(`lcd_putsf("${t}");`)};
+$('#avr-k-lChar').onclick=()=>{L.put('*');w(`lcd_putchar('*');`)};$('#avr-k-lClr').onclick=()=>{L.clear();w('lcd_clear();')}}
+
+/* generic loop runner: repeats action while held */
+function runner(kp,fn,period){let last=-1e9;setInterval(()=>{if(kp.k==null)return;const t=performance.now();if(t-last>=period()){last=t;fn(kp.k)}},16)}
+
+/* ---------- BASIC ---------- */
+{const C=code($('#avr-k-bCode'),SRC.l1),L=lcd($('#avr-k-bLcd'));const st=$('#avr-k-bStat');let n=0;
+const kp=kpad($('#avr-k-bKp'),k=>{if(k==null){C.hl([C.f('while(key==12);')]);st.innerHTML='<span>key_pad() = 12</span><span>منتظر کلید…</span>'}});
+runner(kp,k=>{const v=V16a(k);const r=Math.floor(k/3),c=k%3,p=2-c;
+ const ln=v==12?[C.f('return 12;'),C.f('while(key==12);')]:[C.f(RLx(r)),C.f('if(!PINA.'+p+') return '+v+';'),C.f(v==10?'if(key==10) lcd_clear();':'if(key=='+v+') lcd_putsf'),C.f('delay_ms(350);')];
+ C.hl(ln);if(v==10)L.clear();else if(v!=12){L.put(''+v)}n++;
+ st.innerHTML=`<span class="k-y">key = ${v}</span><span>${v==12?'# اسکن نمی‌شود':v==10?'lcd_clear()':'lcd_putsf("'+v+'")'}</span><span>delay 350ms</span>`},()=>350);
+function RLx(r){return ['PORTA.3=0;PORTA.4=1;PORTA.5=1;PORTA.6=1;','PORTA.3=1;PORTA.4=0;PORTA.5=1;PORTA.6=1;','PORTA.3=1;PORTA.4=1;PORTA.5=0;PORTA.6=1;','PORTA.3=1;PORTA.4=1;PORTA.5=1;PORTA.6=0;'][r]}
+L.clear();C.hl([C.f('while(key==12);')]);st.innerHTML='<span>key_pad() = 12</span><span>منتظر کلید…</span>'}
+
+/* ---------- PASSWORD ---------- */
+{const C=code($('#avr-k-pCode'),SRC.pw),L=lcd($('#avr-k-pLcd')),mem=$('#avr-k-pMem'),st=$('#avr-k-pStat');let i=0,ent=[],busy=false;
+const RL16=['PORTA.3=0; PORTA.4=1; PORTA.5=1; PORTA.6=1;','PORTA.3=1; PORTA.4=0; PORTA.5=1; PORTA.6=1;','PORTA.3=1; PORTA.4=1; PORTA.5=0; PORTA.6=1;','PORTA.3=1; PORTA.4=1; PORTA.5=1; PORTA.6=0;'];
+const M=()=>{mem.innerHTML='<span>entered:</span>'+[0,1,2,3].map(j=>`<span class="${j<ent.length?'k-f':''}">${j<ent.length?ent[j]:'_'}</span>`).join('')+'<span>password: 1 2 3 4</span>'};
+function start(){i=0;ent=[];L.clear();L.go(0,0);L.put('Enter Password:');L.go(0,1);C.hl([C.f('lcd_putsf("Enter Password:");'),C.f('while(key == 12);')]);st.innerHTML='<span>i = 0</span><span>منتظر رقم اول</span>';M();busy=false}
+const kp=kpad($('#avr-k-pKp'));
+runner(kp,k=>{if(busy)return;const v=V16b(k);const r=Math.floor(k/3),p=2-k%3;
+ if(v==12){C.hl([C.f('return 12;'),C.f('while(key == 12);')]);st.innerHTML='<span class="k-y">key = 12</span><span>* و # نادیده گرفته می‌شوند</span>';return}
+ ent.push(v);L.go(i,1);L.put('*');C.hl([C.f(RL16[r]),C.f('if(!PINA.'+p+') return '+v+';'),C.f('entered[i] = key;'),C.f('lcd_gotoxy(i,1);'),C.f("lcd_putchar('*');")]);
+ st.innerHTML=`<span class="k-y">entered[${i}] = ${v}</span><span>lcd_gotoxy(${i},1)</span>`;i++;M();
+ if(i==4){busy=true;setTimeout(()=>{const ok=ent.join()=='1,2,3,4';L.clear();L.put(ok?'Correct Password':'Wrong Password');
+  C.hl([C.f('correct = 1;'),C.f('if(entered[i] != password[i])'),C.f(ok?'lcd_putsf("Correct Password");':'lcd_putsf("Wrong Password");'),C.f('delay_ms(2000);')]);
+  st.innerHTML=`<span class="k-y">correct = ${ok?1:0}</span><span>delay 2000ms</span>`;setTimeout(start,2000)},400)}},()=>350);
+start()}
+
+/* ---------- M32 ---------- */
+{const C=code($('#avr-k-mCode'),SRC.m32),L=lcd($('#avr-k-mLcd')),st=$('#avr-k-mStat');
+const DL=['PORTA.0 = 0; PORTA.1 = 1; PORTA.2 = 1;','PORTA.0 = 1; PORTA.1 = 0; PORTA.2 = 1;','PORTA.0 = 1; PORTA.1 = 1; PORTA.2 = 0;'];
+const idle=()=>{L.clear();C.hl([C.f('x = keypad();'),C.f('return(12);')].slice(0,1));st.innerHTML='<span>کلیدی زده نشده</span><span>keypad() = ??? (بدون return)</span>'};
+const kp=kpad($('#avr-k-mKp'),k=>{if(k==null)idle()});
+runner(kp,k=>{const v=V32(k),r=Math.floor(k/3),c=k%3;L.clear();L.put(LAB[r][c]);
+ C.hl([C.f(DL[c]),C.f('return('+v+');'),C.f('if (Key == '+v+')'),C.f('lcd_clear();',1)]);st.innerHTML=`<span class="k-y">x = ${v}</span><span>ستون ${c} صفر، PINA.${r+3}=0</span>`},()=>200);idle()}
+
+/* ---------- TIMER ---------- */
+const probe=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;KS.querySelector('.kpx').append(e);const c=getComputedStyle(e).color;e.remove();return c};
+{let T=0x0B;const names=['CS00','CS01','CS02','WGM01','COM00','COM01','WGM00','FOC0'];const B=$('#avr-k-bits');
+B.innerHTML=[7,6,5,4,3,2,1,0].map(b=>`<button data-b="${b}"><span>${names[b]}</span><em></em><span>bit${b}</span></button>`).join('');
+const PS=[0,1,8,64,256,1024,-1,-2];
+const st={mode:'CTC',N:64};
+function upd(){B.querySelectorAll('button').forEach(x=>{const b=+x.dataset.b,v=T>>b&1;x.querySelector('em').textContent=v;x.classList.toggle('k-on',!!v)});
+ $('#avr-k-tHex').textContent='0x'+T.toString(16).toUpperCase().padStart(2,'0')+'  =  '+T.toString(2).padStart(8,'0').replace(/(\d{4})/,'$1 ');
+ const w=(T>>3&1)*2+(T>>6&1),m=['Normal','PWM Phase Correct','CTC','Fast PWM'][w],cs=T&7,N=PS[cs];st.mode=m;st.N=N;
+ const com=(T>>4)&3;
+ $('#avr-k-tDec').innerHTML=`<div><small>حالت (WGM01:WGM00 = ${w>>1}${w&1})</small><b>${m}</b></div><div><small>تقسیم‌کننده (CS02..CS00 = ${cs.toString(2).padStart(3,'0')})</small><b>${N==0?'تایمر خاموش':N<0?'پالس بیرونی T0':'÷ '+N}</b></div><div><small>پایه OC0 (COM01:COM00)</small><b>${com?'فعال':'قطع (پورت عادی)'}</b></div>`;calc()}
+B.onclick=e=>{const x=e.target.closest('button');if(!x)return;T^=1<<+x.dataset.b;upd()};
+$('#avr-k-t0B').onclick=()=>{T=0x0B;upd()};$('#avr-k-t00').onclick=()=>{T=0;upd()};
+const fmtT=s=>s>=1e-3?fa((s*1e3).toFixed(3).replace(/\.?0+$/,''))+' میلی‌ثانیه':fa((s*1e6).toFixed(2).replace(/\.?0+$/,''))+' میکروثانیه';
+function calc(){const F=+$('#avr-k-fcpu').value*1e6,o=+$('#avr-k-ocrN').value,N=st.N;let h;
+ if(N<=0)h=N==0?'CS = 000 ← تایمر نمی‌شمارد':'ساعت از پایه‌ی T0 می‌آید';
+ else if(st.mode=='CTC')h=`T = (${o}+1) × ${N} / ${F/1e6}MHz = `+'<span dir="rtl">'+fmtT((o+1)*N/F)+'</span>';
+ else h=`T = 256 × ${N} / ${F/1e6}MHz = `+'<span dir="rtl">'+fmtT(256*N/F)+'</span>';
+ $('#avr-k-tForm').innerHTML=h}
+$('#avr-k-fcpu').onchange=calc;$('#avr-k-ocrN').oninput=()=>{$('#avr-k-ocrR').value=$('#avr-k-ocrN').value;calc()};$('#avr-k-ocrR').oninput=()=>{$('#avr-k-ocrN').value=$('#avr-k-ocrR').value;calc()};
+upd();
+const cv=$('#avr-k-tCv'),ctx=cv.getContext('2d');let t0=performance.now();
+function draw(now){if(!KV()){requestAnimationFrame(draw);return}const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;if(cv.width!=W*d){cv.width=W*d;cv.height=H*d}ctx.setTransform(d,0,0,d,0,0);
+ const ink=probe('--ink'),mut=probe('--mut');ctx.clearRect(0,0,W,H);const o=+$('#avr-k-ocrN').value,top=st.mode=='CTC'?o:255,on=st.N!=0;
+ const y=v=>H-30-(v/255)*(H-50),per=top+1,span=Math.max(per*3.2,300),rate=span/6;const tt=on?(now-t0)/1000*rate:0;
+ ctx.font='12px JetBrains Mono';ctx.fillStyle=mut;ctx.fillText('TCNT0',8,14);ctx.fillText('255',W-30,y(255)+4);
+ ctx.strokeStyle='#ffe600';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,y(o));ctx.lineTo(W,y(o));ctx.stroke();ctx.fillStyle=ink;ctx.fillText('OCR0='+o,8,y(o)-6);
+ ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();const st0=tt-span;
+ for(let x=0;x<=W;x+=1){const t=st0+x/W*span;if(t<0)continue;let v;
+  if(st.mode=='PWM Phase Correct'){const q=t%510;v=q<255?q:510-q}else v=t%(per);ctx.lineTo(x,y(v))}
+ ctx.stroke();
+ ctx.fillStyle='#e4002b';for(let k=Math.ceil(Math.max(0,st0)/per);k*per<=tt;k++){const x=(k*per-st0)/span*W;if(k>0)ctx.fillRect(x-2,H-18,5,14)}
+ ctx.fillStyle=mut;ctx.fillText(st.mode=='CTC'?'OCF0':'TOV0',W-44,H-6);
+ if(!on){ctx.fillStyle=ink;ctx.font='bold 16px Vazirmatn';ctx.fillText('تایمر خاموش است',W/2-50,H/2)}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw)}
+
+/* ---------- ISR ---------- */
+{const s=$('#avr-k-isrSvg');let h='<g style="color:var(--ink)" fill="none" stroke="currentColor" stroke-width="2"><text x="0" y="34" fill="currentColor" stroke="none">main</text><text x="0" y="114" fill="currentColor" stroke="none">ISR</text>';
+for(let i=0;i<5;i++){const x=60+i*100;h+=`<rect x="${x}" y="18" width="${i==4?40:86}" height="26" fill="var(--card)"/><path d="M${x+86} 44 L${x+90} 96" stroke-dasharray="4 3"/><rect x="${x+86}" y="96" width="14" height="26" fill="var(--y)" stroke="#111"/><path d="M${x+100} 96 L${x+100} 44" stroke-dasharray="4 3"/>`}
+h+=`<path d="M60 150 H540" /><text x="146" y="166" fill="currentColor" stroke="none" text-anchor="middle">۱ ms</text><text x="246" y="166" fill="currentColor" stroke="none" text-anchor="middle">۲ ms</text><text x="346" y="166" fill="currentColor" stroke="none" text-anchor="middle">۳ ms</text><text x="446" y="166" fill="currentColor" stroke="none" text-anchor="middle">۴ ms</text>`;
+s.innerHTML=h+'</g>';
+let k=0,safe=false;const S=()=>[
+ ['count = 0x00FF (عدد ۲۵۵). main می‌خواهد temp=count را اجرا کند.','?','?','?','0x00FF'],
+ ['main بایت پایین را می‌خواند: 0xFF',safe?'0xFF':'0xFF','?','?','0x00FF'],
+ safe?['وقفه آمد ولی cli جلویش را گرفته؛ منتظر می‌ماند.','0xFF','?','?','0x00FF']:['وقفه می‌آید! count++ ← حالا 0x0100 (۲۵۶)','0xFF','?','?','0x0100'],
+ safe?['main بایت بالا را می‌خواند: 0x00','0xFF','0x00','?','0x00FF']:['main بایت بالا را می‌خواند: 0x01','0xFF','0x01','?','0x0100'],
+ safe?['temp = 0x00FF = ۲۵۵ ✓ درست. بعد از sei وقفه اجرا می‌شود و count = ۲۵۶.','0xFF','0x00','0x00FF','0x0100']:['temp = 0x01FF = ۵۱۱ ✗ نه ۲۵۵ بود نه ۲۵۶! یک عدد بی‌معنی روی LCD می‌رود.','0xFF','0x01','0x01FF','0x0100']][k];
+const R=()=>{const v=S();$('#avr-k-atomTxt').textContent=v[0];$('#avr-k-aLo').textContent='low = '+v[1];$('#avr-k-aHi').textContent='high = '+v[2];$('#avr-k-aT').textContent='temp = '+v[3];$('#avr-k-aC').textContent=v[4];
+ $('#avr-k-aLo').classList.toggle('k-hi',k==1);$('#avr-k-aHi').classList.toggle('k-hi',k==3);$('#avr-k-aT').classList.toggle('k-hi',k==4);$('#avr-k-aSafe').classList.toggle('k-on',safe)};
+$('#avr-k-aNext').onclick=()=>{k=Math.min(4,k+1);R()};$('#avr-k-aReset').onclick=()=>{k=0;R()};$('#avr-k-aSafe').onclick=()=>{safe=!safe;k=0;R()};R()}
+
+/* ---------- COUNTER ---------- */
+{const C=code($('#avr-k-cCode'),SRC.cnt),L=lcd($('#avr-k-cLcd'));let ms=0,count=0,run=0,sp=1,last=performance.now(),acc=0;
+const kp=kpad($('#avr-k-cKp'));L.clear();
+function loop(){if(!KV())return;const v=kp.k==null?12:V16b(kp.k);const hl=[];
+ if(v==1){run=1;hl.push(C.f('if(key==1) run=1;'))}if(v==2){run=0;hl.push(C.f('if(key==2) run=0;'))}
+ if(v==3){count=0;ms=0;hl.push(C.f('count=0;'),C.f('ms=0;',1))}
+ const temp=count;L.go(0,0);L.put('Counter: ');L.go(9,0);L.put(temp+' ');
+ if(hl.length)C.hl(hl);else if(flash>0)C.hl([C.f('count++;')]);else C.hl([C.f('key=key_pad();'),C.f('lcd_printf("%u ",temp);')]);flash--}
+let flash=0;setInterval(loop,150);
+function tick(now){if(!KV()){last=now;requestAnimationFrame(tick);return}let dt=now-last;last=now;if(dt>200)dt=200;acc+=dt*sp;const n=Math.floor(acc);acc-=n;
+ if(run){ms+=n;while(ms>=1000){ms-=1000;count++;flash=3}}
+ $('#avr-k-cMs').textContent='ms='+Math.floor(ms)+'  count='+count;$('#avr-k-cBar').style.width=(ms/10)+'%';$('#avr-k-cRun').classList.toggle('k-on',!!run);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+$('#avr-k-cX1').onclick=()=>{sp=1;$('#avr-k-cX1').classList.add('k-on');$('#avr-k-cX10').classList.remove('k-on')};$('#avr-k-cX10').onclick=()=>{sp=10;$('#avr-k-cX10').classList.add('k-on');$('#avr-k-cX1').classList.remove('k-on')}}
+
+/* ---------- WHAT ---------- */
+{const C=code($('#avr-k-wCode'),SRC.what),cv=$('#avr-k-wCv'),ctx=cv.getContext('2d'),btn=$('#avr-k-wBtn'),st=$('#avr-k-wStat');
+let user=0,seq=null,tc=0,ocf=0,inner=false,led=0,acc=0,last=performance.now(),tk=0;const HIST=750,hist=[];
+const pressed=()=>{if(seq){const e=seq.find(s=>tk<s[0]);return e?e[1]:0}return user};
+function sim(){const p=pressed();
+ tc++;if(tc>=125){tc=0;ocf=1}
+ if(p){if(!inner){inner=true;tc=0;ocf=0}else if(ocf){ocf=0;led=1}}else{inner=false;led=0}
+ hist.push([p,tc,ocf,led]);if(hist.length>HIST)hist.shift();tk++;if(seq&&tk>seq[seq.length-1][0])seq=null}
+function hl(){const p=pressed();C.hl(p?(led?[C.f('PORTB.0 = 1;')]:[C.f('while(PINB.1 == 0)'),C.f('if(TIFR & 0x02)')]):[C.f('PORTB.0 = 0;')])}
+function frame(now){if(!KV()){last=now;requestAnimationFrame(frame);return}let dt=Math.min(100,now-last);last=now;acc+=dt*125/1000;while(acc>=1){acc--;sim()}
+ $('#avr-k-wLed').classList.toggle('k-on',!!led);btn.classList.toggle('k-dn',!!pressed());
+ st.innerHTML=`<span class="${pressed()?'k-y':''}">PINB.1=${pressed()?0:1}</span><span>TCNT0=${tc}</span><span class="${ocf?'k-y':''}">OCF0=${ocf}</span><span class="${led?'k-y':''}">PORTB.0=${led}</span>`;hl();draw();requestAnimationFrame(frame)}
+function draw(){const W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;if(cv.width!=W*d){cv.width=W*d;cv.height=H*d}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+ const ink=probe('--ink'),mut=probe('--mut'),lanes=[['کلید فشرده',0,'#ffe600'],['TCNT0',1,ink],['OCF0',2,'#e4002b'],['LED',3,'#e4002b']],lh=(H-20)/4,x0=90;
+ ctx.font='13px Vazirmatn';
+ lanes.forEach(([n,i,c],j)=>{const yb=10+lh*(j+1)-10,ht=lh-22;ctx.fillStyle=mut;ctx.textAlign='left';ctx.fillText(n,6,yb-ht/2+4);ctx.strokeStyle=mut;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,yb);ctx.lineTo(W,yb);ctx.stroke();
+  ctx.strokeStyle=c;ctx.lineWidth=i==1?1.5:3;ctx.beginPath();hist.forEach((h,k)=>{const x=x0+(k+HIST-hist.length)/HIST*(W-x0),v=i==1?h[1]/124:h[i];const y=yb-v*ht;k?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()});
+ ctx.fillStyle=mut;for(let m=0;m<=6;m++){const x=W-m*125/HIST*(W-x0);if(x<x0)break;ctx.fillRect(x,H-8,1,8)}ctx.textAlign='right';ctx.fillText('هر خط کوچک پایین = ۱ میلی‌ثانیه',W-4,H-10);ctx.textAlign='left'}
+const dn=e=>{e.preventDefault();seq=null;user=1},up=()=>{user=0};
+btn.addEventListener('pointerdown',dn);addEventListener('pointerup',up);addEventListener('pointercancel',up);btn.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter')dn(e)});btn.addEventListener('keyup',up);
+$('#avr-k-wBounce').onclick=()=>{user=0;const pat=[[30,1],[20,0],[45,1],[25,0],[70,1],[30,0],[90,1],[20,0],[400,1],[1,0]];seq=[];let t=tk;pat.forEach(([d,v])=>{t+=d;seq.push([t,v])})};
+requestAnimationFrame(frame)}
+
+/* ---------- QUIZ ---------- */
+{const Q=[
+['DDRA=0x78 یعنی چه؟',['A3 تا A6 خروجی، A0 تا A2 ورودی','A0 تا A2 خروجی، A3 تا A6 ورودی','همه‌ی پورت A خروجی','پول‌آپ A3 تا A6 روشن'],0,'0x78 = 0111 1000؛ بیت‌های ۳ تا ۶ یک‌اند و در DDR یک یعنی خروجی.'],
+['وقتی A0 تا A2 ورودی‌اند، PORTA=0x07 چه می‌کند؟',['آن‌ها را خروجی یک می‌کند','پول‌آپ داخلی آن‌ها را روشن می‌کند','آن‌ها را صفر می‌کند','هیچ اثری ندارد'],1,'روی پایه‌ی ورودی، نوشتن ۱ در PORT مقاومت بالاکش را وصل می‌کند.'],
+['در key_pad جزوه، اگر سطر دوم (PA4) صفر باشد و PINA.0 صفر شود، خروجی چیست؟',['۴','۵','۶','۱۲'],2,'سطر دوم 4،5،6 است و PA0 ستون راست؛ پس ۶. همان مثال متن جزوه.'],
+['در برنامه‌ی پایه، چرا # هیچ کاری نمی‌کند؟',['چون کلید # خراب است','چون در سطر چهارم PINA.0 خوانده نمی‌شود','چون # مقدار ۱۰ دارد','چون DDRA غلط است'],1,'در بلوک سطر چهارم فقط PINA.1 و PINA.2 چک می‌شوند؛ # روی PA0 است.'],
+['در مثال رمز، اگر یکی از رقم‌ها اشتباه باشد، correct چه می‌شود؟',['۱ می‌ماند','صفر می‌شود و صفر می‌ماند','برابر تعداد اشتباه‌ها','بستگی به رقم آخر دارد'],1,'correct اول ۱ است و با اولین اختلاف ۰ می‌شود؛ دیگر کسی آن را ۱ نمی‌کند.'],
+['TCCR0=0x0B چه حالتی است؟',['Normal و ÷۸','CTC و ÷۶۴','Fast PWM و ÷۶۴','CTC و ÷۱۰۲۴'],1,'0000 1011: WGM01=1 ← CTC، و CS01=CS00=1 ← ۶۴.'],
+['با کریستال ۸ مگاهرتز، ÷۶۴ و OCR0=124، دوره‌ی CTC چند است؟',['۱۲۴ میکروثانیه','۸ میکروثانیه','۱ میلی‌ثانیه','۸ میلی‌ثانیه'],2,'(124+1)×64/8MHz = 8000/8,000,000 = 0.001 ثانیه.'],
+['TIFR=0x02 چه می‌کند؟',['پرچم OCF0 را یک می‌کند','پرچم OCF0 را پاک می‌کند','وقفه را روشن می‌کند','تایمر را متوقف می‌کند'],1,'پرچم‌های AVR با نوشتن ۱ پاک می‌شوند.'],
+['چرا temp=count بین cli و sei است؟',['تا تایمر متوقف شود','چون count شانزده بیتی است و خواندنش دو مرحله دارد','چون LCD کند است','چون volatile این را لازم دارد'],1,'اگر وقفه وسط خواندن دو بایت بیاید، عدد قاطی می‌شود (بخش ۸).'],
+['برنامه‌ی آخر (PB1 و PB0) چه می‌کند؟',['LED را هر ۱ms چشمک می‌زند','LED را وقتی کلید دست‌کم ۱ms نگه داشته شده روشن و با رها کردن خاموش می‌کند','LED را با هر فشار روشن و خاموش می‌کند','LED را ۱ ثانیه بعد از رها کردن خاموش می‌کند'],1,'یک ضدلرزش ساده با تایمر و پرچم OCF0، بدون وقفه.']];
+let ans={};const box=$('#avr-k-qs');
+function R(){box.innerHTML=Q.map((q,i)=>`<div class="k-q ${ans[i]!=null?'k-done':''}"><p>${fa(i+1)}. ${q[0]}</p><div class="k-opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${ans[i]!=null?(j==q[2]?'k-ok':j==ans[i]?'k-no':''):''}">${o}</button>`).join('')}</div><div class="k-ex">${q[3]}</div></div>`).join('');
+ const n=Object.keys(ans).length,ok=Object.entries(ans).filter(([i,a])=>Q[i][2]==a).length;$('#avr-k-score').textContent=n?`امتیاز: ${fa(ok)} از ${fa(n)}`+(n==Q.length?(ok>=8?' — عالی!':' — بخش‌های مربوط را دوباره ببین'):''):''}
+box.onclick=e=>{const b=e.target.closest('button');if(!b||ans[b.dataset.q]!=null)return;ans[b.dataset.q]=+b.dataset.o;R()};$('#avr-k-qReset').onclick=()=>{ans={};R()};R()}
+
 })();
 </script>
 
@@ -10399,6 +11757,13 @@ window.__homeExtra=function(){
   }
 };
 })();
+
+;(()=>{const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);const cat=document.getElementById('catalog');
+const mode=()=>{const h=decodeURIComponent(location.hash.slice(1));cat.dataset.page=(h==='glossary'||h==='sec-glossary'||h.startsWith('w-'))?'glossary':'home'};
+const sync=()=>{document.querySelectorAll('.ht u[data-bar]').forEach(u=>{const s=document.getElementById(u.dataset.bar);u.style.width=s?s.style.width:'0'});
+document.querySelectorAll('.ht small[data-txt]').forEach(t=>{const s=document.getElementById(t.dataset.txt);if(s&&s.textContent.trim())t.textContent=s.textContent});
+document.querySelectorAll('.ht-go[data-go]').forEach(g=>{const s=document.getElementById(g.dataset.go),l=s&&s.querySelector('a');if(l){g.innerHTML='';const b=document.createElement('a');b.className='ht-btn';b.href=l.getAttribute('href');b.textContent=l.textContent;g.append(b)}})};
+mode();const f=window.__homeExtra;window.__homeExtra=function(){mode();const r=f&&f.apply(this,arguments);sync();return r};addEventListener('hashchange',()=>{mode();setTimeout(sync,60)});setTimeout(sync,400)})();
 
 </script>
 <script>
